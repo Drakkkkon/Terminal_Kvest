@@ -81,7 +81,7 @@ const path = require('path'), fs = require('fs'), assert = require('assert');
   await home(); await c4(/Подземелье/); await c4(/Вход в пещеру/); await p4.getByText('КАРТИНКИ', { exact: true }).click();
   const [chooser] = await Promise.all([p4.waitForEvent('filechooser'), c4('ИЗ ГАЛЕРЕИ')]);
   await chooser.setFiles(process.env.PHOTO);
-  await p4.locator('#modal canvas[data-ready]').waitFor(); await p4.getByLabel('НАЗВАНИЕ', { exact: true }).fill('Пещера'); await snap('40-new');
+  await p4.locator('#modal canvas[data-ready]').waitFor(); await p4.getByLabel('НАЗВАНИЕ', { exact: true }).fill('Таверна'); await snap('40-new');
   await p4.locator('#modal').getByRole('button', { name: 'СОХРАНИТЬ' }).click(); await p4.locator('#view canvas.pic[data-ready]').waitFor();
   await p4.getByRole('button', { name: 'НАРИСОВАТЬ' }).nth(1).click();
   const box = await p4.locator('canvas.draw').boundingBox();
