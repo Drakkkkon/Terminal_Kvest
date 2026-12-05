@@ -69,3 +69,5 @@ textarea.code{min-height:6rem}
 button.inlink{display:inline;width:auto;min-height:0;padding:0;border:0;background:none;color:var(--link);text-decoration:underline}
 #actions>button{flex:1 1 auto;min-width:0;padding-left:6px;padding-right:6px}
 details.cat details.cat{margin-top:0}
+canvas.pic{display:block;max-width:100%;height:auto;align-self:center;border:2px solid var(--line)}
+canvas.draw{display:block;width:100%;max-width:min(100%,52vh);height:auto;align-self:center;border:2px solid var(--fg);background:#fff;touch-action:none}

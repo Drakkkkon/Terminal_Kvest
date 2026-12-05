@@ -72,7 +72,9 @@ public class MainActivity extends Activity {
             public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
                 if (filePick != null) filePick.onReceiveValue(null);
                 filePick = cb;
-                Intent i = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType("*/*");
+                String[] wanted = p.getAcceptTypes();
+                boolean picture = wanted != null && wanted.length > 0 && wanted[0].startsWith("image/");
+                Intent i = new Intent(Intent.ACTION_GET_CONTENT).addCategory(Intent.CATEGORY_OPENABLE).setType(picture ? "image/*" : "*/*");
                 try {
                     startActivityForResult(i, PICK);
                 } catch (Exception e) {

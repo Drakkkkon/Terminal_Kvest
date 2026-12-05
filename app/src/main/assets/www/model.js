@@ -4,10 +4,10 @@
   var uid = function () { return Date.now().toString(36) + Math.random().toString(36).slice(2, 7); };
   var str = function (v, max) { return String(v == null ? '' : v).slice(0, max || 200000); };
 
-  function scene(num, name, text) { return { id: uid(), num: num, name: name || 'Новая сцена', text: text || '', end: '', give: '', script: '', enemy: '', weakness: '', choices: [] }; }
+  function scene(num, name, text) { return { id: uid(), num: num, name: name || 'Новая сцена', text: text || '', end: '', give: '', script: '', enemy: '', weakness: '', bg: '', who: '', choices: [] }; }
   function quest(name) {
     var s = scene(1, 'Начало', '');
-    return { id: uid(), name: name || 'Новый квест', updated: Date.now(), start: s.id, scenes: [s], items: [], original: '' };
+    return { id: uid(), name: name || 'Новый квест', updated: Date.now(), start: s.id, scenes: [s], items: [], pictures: [], original: '' };
   }
 
   // Любые данные извне (файл, облако) приводим к правильной форме
@@ -23,10 +23,23 @@
     scenes.forEach(function (s) {
       s.choices = s.choices.map(function (c) { c = c || {}; return { text: str(c.text, 500), to: ids.get(String(c.to)) || '', need: str(c.need, 500).trim(), if: str(c.if, 500).trim(), script: str(c.script, 5000), flee: !!c.flee }; });
     });
+    var pictures = [], have = new Set();
+    (Array.isArray(q.pictures) ? q.pictures : []).slice(0, 100).forEach(function (p) {
+      p = p || {};
+      // только встроенные картинки: никаких ссылок наружу из чужих файлов
+      if (!/^[\w-]{1,40}$/.test(p.id) || have.has(p.id) || typeof p.data !== 'string' || p.data.length > 400000 || !/^data:image\/(jpeg|png);base64,[A-Za-z0-9+\/]+=*$/.test(p.data)) return;
+      have.add(p.id);
+      pictures.push({ id: p.id, name: str(p.name, 100) || 'Картинка', style: p.style === 'green' ? 'green' : 'paper', data: p.data });
+    });
+    scenes.forEach(function (s, i) {
+      var raw = q.scenes[i] || {};
+      s.bg = have.has(raw.bg) ? raw.bg : ''; s.who = have.has(raw.who) ? raw.who : '';
+    });
     var items = (Array.isArray(q.items) ? q.items : []).slice(0, 500).map(function (i) { i = i || {}; return { name: str(i.name, 100), weapon: !!i.weapon, info: str(i.info, 1000) }; });
     var original = /^(qsp|urq|ink|twine)$/.test(q.original) ? q.original : '';
     return {
       items: items,
+      pictures: pictures,
       original: original,
       id: /^[\w-]{1,40}$/.test(q.id) && q.id !== '__proto__' ? q.id : uid(),
       name: str(q.name, 200) || 'Квест без названия',

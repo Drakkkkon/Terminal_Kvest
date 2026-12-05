@@ -12,7 +12,7 @@ const path = require('path'), fs = require('fs'), assert = require('assert');
   const click = t => p.getByRole('button', { name: t }).first().click();
   await p.waitForTimeout(300); await shot('1-main');
   await click(/Подземелье/); await shot('2-scenes');
-  await click(/Вход в пещеру/); await shot('3-editor'); assert(!(await p.textContent('#view')).includes('[object')); assert.equal(await p.locator('select').count(), 3); await click('СОХРАНИТЬ');
+  await click(/Вход в пещеру/); await shot('3-editor'); assert(!(await p.textContent('#view')).includes('[object')); assert.equal(await p.locator('select').count(), 5); await click('СОХРАНИТЬ');
   await click(/ИГРАТЬ/); await p.waitForTimeout(100); await shot('4-play');
   await click(/Зажечь/); await click(/Заглянуть/); assert.equal(await p.getByRole('button', { name: /ключом/ }).count(), 0);
   await click(/Тихо/); await click(/плеск/); await click(/Вернуться/); await click(/Заглянуть/); await click(/ключом/);
@@ -77,6 +77,30 @@ const path = require('path'), fs = require('fs'), assert = require('assert');
     await snap(n++ + '-' + name.split('.')[1]); console.log('OK:', name);
   }
   console.log('OK: бой и движки');
+  // картинки: из файла и пальцем, показ в игре, сохранение
+  await home(); await c4(/Подземелье/); await c4(/Вход в пещеру/); await p4.getByText('КАРТИНКИ', { exact: true }).click();
+  const [chooser] = await Promise.all([p4.waitForEvent('filechooser'), c4('ИЗ ГАЛЕРЕИ')]);
+  await chooser.setFiles(process.env.PHOTO);
+  await p4.locator('#modal canvas[data-ready]').waitFor(); await p4.getByLabel('НАЗВАНИЕ', { exact: true }).fill('Пещера'); await snap('40-new');
+  await p4.locator('#modal').getByRole('button', { name: 'СОХРАНИТЬ' }).click(); await p4.locator('#view canvas.pic[data-ready]').waitFor();
+  await p4.getByRole('button', { name: 'НАРИСОВАТЬ' }).nth(1).click();
+  const box = await p4.locator('canvas.draw').boundingBox();
+  const stroke = async (pts) => { await p4.mouse.move(box.x + pts[0][0] * box.width, box.y + pts[0][1] * box.height); await p4.mouse.down(); for (const q of pts.slice(1)) await p4.mouse.move(box.x + q[0] * box.width, box.y + q[1] * box.height, { steps: 8 }); await p4.mouse.up(); };
+  await c4('Толсто'); await stroke([[0.5, 0.35], [0.5, 0.7], [0.3, 0.9]]); await stroke([[0.5, 0.7], [0.7, 0.9]]); await c4('Тёмный'); await stroke([[0.25, 0.55], [0.75, 0.45]]); await stroke([[0.5, 0.22], [0.52, 0.22]]); await snap('41-draw');
+  await p4.evaluate(() => appBack()); assert((await p4.textContent('#modal')).includes('без сохранения')); await p4.locator('#modal').getByRole('button', { name: 'Отмена' }).click();
+  await c4('ГОТОВО'); await p4.locator('#modal canvas[data-ready]').waitFor(); await c4('Зелёная'); await p4.locator('#modal').getByRole('button', { name: 'СОХРАНИТЬ' }).click();
+  await p4.waitForFunction(() => document.querySelectorAll('#view canvas.pic[data-ready]').length === 2);
+  await c4('СОХРАНИТЬ'); await c4(/ИГРАТЬ/); await p4.waitForFunction(() => document.querySelectorAll('#view canvas.pic[data-ready]').length === 2); await snap('42-play');
+  await p4.waitForTimeout(500); await p4.reload(); await c4(/Подземелье/); await c4(/КАРТИНКИ \(2\)/);
+  await p4.waitForFunction(() => document.querySelectorAll('#view canvas.pic[data-ready]').length === 2); await snap('43-library');
+  const saved = await p4.evaluate(() => new Promise(res => { const r = indexedDB.open('terminalkvest', 1); r.onsuccess = () => { const g = r.result.transaction('kv').objectStore('kv').get('data'); g.onsuccess = () => res(g.result.quests.find(q => q.id === 'sample')); }; }));
+  const again = await p4.evaluate(q => Model.normalize(JSON.parse(JSON.stringify(q))), saved);
+  assert.deepStrictEqual(again.pictures, saved.pictures); assert(again.scenes[0].bg && again.scenes[0].who);
+  console.log('Размер квеста с двумя картинками, КБ:', Math.round(JSON.stringify(saved).length / 1000));
+  assert.equal(await p4.evaluate(() => Model.normalize({ scenes: [{ bg: 'x' }], pictures: [{ id: 'x', data: 'https://evil/x.png' }] }).pictures.length), 0);
+  await c4('Удалить'); await p4.locator('#modal').getByRole('button', { name: 'Удалить' }).click(); assert((await p4.textContent('#view')).includes('Размер квеста'));
+  assert.equal(await p4.locator('#view canvas.pic').count(), 1);
+  console.log('OK: картинки');
   // обновление: Android подменён, проверяется весь путь окон
   const p3 = await b.newPage({ viewport: { width: 390, height: 844 }, bypassCSP: true }); p3.on('pageerror', e => errors.push(e.message));
   await p3.route('https://app.test/**', r => {

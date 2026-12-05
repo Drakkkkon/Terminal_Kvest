@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var VERSION = window.Android ? Android.version() : '1.3.0';
+  var VERSION = window.Android ? Android.version() : '1.4.0';
   var M = window.Model;
   var $ = function (id) { return document.getElementById(id); };
 
@@ -349,6 +349,7 @@
       div('stack', rows),
       q.original ? div('accent', 'Импортированная игра ' + Engines.kinds[q.original] + ': «ИГРАТЬ» запускает оригинал со всеми скриптами. Правки в сценах видны в «МЕНЮ» → «Играть по сценам».') : null,
       btn('ПРЕДМЕТЫ И ОРУЖИЕ (' + q.items.length + ')', function () { go({ name: 'items', q: q.id }); }, 'dash'),
+      btn('КАРТИНКИ (' + q.pictures.length + ')', function () { go({ name: 'pictures', q: q.id }); }, 'dash'),
       q.original ? null : problems.length ? div('box err', el('div', { class: 'err' }, 'ПРОВЕРКА:'), problems.slice(0, 12).map(function (p) { return div('err', p); }), problems.length > 12 ? div('err', 'и ещё ' + (problems.length - 12)) : null)
         : q.original ? null : div('accent', 'ПРОВЕРКА: ошибок нет.')
     ], [
@@ -421,6 +422,153 @@
     ], [btn('< СЦЕНЫ', function () { go({ name: 'scenes', q: q.id }); })]);
   }
 
+  // ---------- картинки ----------
+  var SLOTS = { bg: ['МЕСТО (таверна, дорога…)', 'место'], who: ['ПЕРСОНАЖ', 'персонаж'] };
+  var picTarget = null, drawing = null;
+  function picture(q, id) { return id ? q.pictures.find(function (p) { return p.id === id; }) : null; }
+  function viewWidth() { return Math.max(200, $('view').clientWidth - 32); }
+  // куда вернуться и куда поставить новую картинку
+  function target() { return { q: route.q, s: route.name === 'editor' ? route.s : '', slot: '' }; }
+  function back(t) { return t.s ? { name: 'editor', q: t.q, s: t.s } : { name: 'pictures', q: t.q }; }
+  function slotTarget(slot) { var t = target(); t.slot = slot || ''; return t; }
+  function pickPhoto(slot) { picTarget = slotTarget(slot); $('pic').value = ''; $('pic').click(); }
+  $('pic').onchange = function () {
+    var f = this.files[0], t = picTarget; if (!f || !t) return;
+    modal(div('prompt', 'Превращаю в точки…'));
+    Pictures.fromFile(f).then(function (d) { newPicture(t, d); },
+      function (e) { modal(div('err', e.message), btn('ОК', closeModal)); });
+  };
+  // окно «как назвать и в каком стиле», с живым примером
+  function newPicture(t, dataUrl) {
+    var style = settings.picStyle === 'green' ? 'green' : 'paper';
+    var name = el('input', { maxlength: 100, placeholder: t.slot === 'who' ? 'Трактирщик' : 'Таверна', value: '' });
+    var box = div('stack'), styles = div('line');
+    var show = function () {
+      box.replaceChildren(Pictures.view({ name: 'Пример', style: style, data: dataUrl }, Math.min(300, window.innerWidth - 64), window.innerHeight * 0.35));
+      styles.replaceChildren.apply(styles, Object.keys(Pictures.STYLES).map(function (k) {
+        var b = btn(Pictures.STYLES[k].n, function () { style = k; show(); }, style === k ? 'on' : '');
+        b.setAttribute('aria-pressed', style === k); return b;
+      }));
+    };
+    modal(el('h3', {}, 'Новая картинка'), box, styles, field('НАЗВАНИЕ', name),
+      btn('СОХРАНИТЬ', function () {
+        var q = data.quests.find(function (x) { return x.id === t.q; });
+        if (!q) return closeModal();
+        if (q.pictures.length >= 100) return toast('В квесте уже 100 картинок');
+        var p = { id: M.uid(), name: name.value.trim() || (t.slot === 'who' ? 'Персонаж ' : 'Картинка ') + (q.pictures.length + 1), style: style, data: dataUrl };
+        q.pictures.push(p);
+        var s = q.scenes.find(function (x) { return x.id === t.s; });
+        if (s && t.slot) s[t.slot] = p.id;
+        settings.picStyle = style; save('tk.settings', settings);
+        var fromTop = drawing ? drawing.top : route.name === 'editor' ? $('view').scrollTop : 0;
+        drawing = null; touch(q);
+        var top = fromTop;
+        go(back(t)); $('view').scrollTop = top; toast('Картинка сохранена в квесте');
+      }, 'pri'),
+      btn('Отмена', closeModal));
+    show();
+  }
+  function pictureSlot(q, s, slot, redraw) {
+    var p = picture(q, s[slot]);
+    return div('box',
+      field(SLOTS[slot][0], el('select', { value: s[slot], 'aria-label': 'Картинка: ' + SLOTS[slot][1], onchange: function () { s[slot] = this.value; redraw(); } },
+        el('option', { value: '' }, '— без картинки —'), q.pictures.map(function (x) { return el('option', { value: x.id }, x.name); }))),
+      p ? Pictures.view(p, viewWidth() - 40, 220) : null,
+      div('line', btn('ИЗ ГАЛЕРЕИ', function () { pickPhoto(slot); }), btn('НАРИСОВАТЬ', function () { startDrawing(slot); })));
+  }
+  function sizeNote(q) {
+    var n = JSON.stringify(q).length;
+    if (!q.pictures.length) return null;
+    return div(n > 500000 ? 'err' : 'dim', 'Размер квеста: ' + Math.round(n / 1000) + ' КБ.' +
+      (n > 500000 ? ' Больше 500 КБ: этот квест остаётся только на телефоне и в аккаунт не отправляется. Сделайте копию через «Экспорт в файл».' : ' До 500 КБ квест переносится через аккаунт.'));
+  }
+  function picturesScreen() {
+    var q = quest(); if (!q) return go({ name: 'main' });
+    var redraw = function () { var top = $('view').scrollTop; touch(q); render(); $('view').scrollTop = top; };
+    var wide = viewWidth() - 40;
+    screen('Картинки', [
+      prompt_('C:\\' + q.name, 'dir *.pic'),
+      div('dim', 'Картинки хранятся внутри квеста. Поставить их в сцену можно в редакторе, в разделе «КАРТИНКИ».'),
+      grow(),
+      q.pictures.map(function (p, i) {
+        var used = q.scenes.filter(function (s) { return s.bg === p.id || s.who === p.id; }).length;
+        return div('box',
+          Pictures.view(p, wide, 220),
+          field('НАЗВАНИЕ', el('input', { value: p.name, maxlength: 100, oninput: function () { p.name = this.value; touch(q); } })),
+          div('dim', used ? 'Стоит в сценах: ' + used : 'Пока не стоит ни в одной сцене'),
+          div('line',
+            btn('Стиль: ' + Pictures.STYLES[p.style].n, function () { p.style = p.style === 'paper' ? 'green' : 'paper'; redraw(); }),
+            btn('Удалить', function () {
+              ask('Удалить картинку «' + p.name + '»? Она пропадёт из всех сцен.', 'Удалить', function () {
+                q.pictures.splice(i, 1);
+                q.scenes.forEach(function (s) { if (s.bg === p.id) s.bg = ''; if (s.who === p.id) s.who = ''; });
+                redraw();
+              });
+            }, 'danger')));
+      }),
+      sizeNote(q)
+    ], [
+      btn('< СЦЕНЫ', function () { go({ name: 'scenes', q: q.id }); }),
+      btn('ИЗ ГАЛЕРЕИ', function () { pickPhoto(''); }, 'pri'),
+      btn('НАРИСОВАТЬ', function () { startDrawing(''); }, 'pri')
+    ]);
+  }
+
+  // рисование пальцем: серые тона потом превращаются в точки разной крупности
+  function startDrawing(slot) {
+    var t = slotTarget(slot);
+    var c = el('canvas', { class: 'draw', width: 560, height: slot === 'who' ? 700 : 420, 'aria-label': 'Холст для рисования' });
+    var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height);
+    drawing = { t: t, canvas: c, tone: '#000000', size: 8, undo: [], dirty: false, top: $('view').scrollTop };
+    var last = null, finger = null;
+    var at = function (e) { var r = c.getBoundingClientRect(); return [(e.clientX - r.left - 2) * c.width / (r.width - 4), (e.clientY - r.top - 2) * c.height / (r.height - 4)]; };
+    var line = function (a, b) {
+      x.strokeStyle = drawing.tone; x.lineWidth = drawing.size; x.lineCap = 'round'; x.lineJoin = 'round';
+      x.beginPath(); x.moveTo(a[0], a[1]); x.lineTo(b[0], b[1]); x.stroke();
+    };
+    c.onpointerdown = function (e) {
+      if (finger !== null || !drawing) return;
+      finger = e.pointerId; c.setPointerCapture(finger);
+      drawing.undo.push(x.getImageData(0, 0, c.width, c.height)); if (drawing.undo.length > 15) drawing.undo.shift();
+      last = at(e); line(last, [last[0] + 0.1, last[1]]); drawing.dirty = true;
+    };
+    c.onpointermove = function (e) { if (e.pointerId !== finger || !drawing) return; var p = at(e); line(last, p); last = p; };
+    c.onpointerup = c.onpointercancel = function (e) { if (e.pointerId === finger) finger = null; };
+    go({ name: 'draw', q: t.q, s: t.s });
+  }
+  function leaveDrawing() {
+    var d = drawing;
+    var leave = function () { drawing = null; go(back(d.t)); $('view').scrollTop = d.top; };
+    if (d.dirty) ask('Выйти без сохранения рисунка?', 'Выйти', leave); else leave();
+  }
+  function drawScreen() {
+    var d = drawing; if (!d) return go({ name: 'pictures', q: route.q });
+    var choose = function (list, key) {
+      return div('line', list.map(function (o) {
+        var b = btn(o[0], function () { d[key] = o[1]; render(); }, d[key] === o[1] ? 'on' : '');
+        b.setAttribute('aria-pressed', d[key] === o[1]); return b;
+      }));
+    };
+    screen('Рисование', [
+      d.canvas,
+      choose([['Чёрный', '#000000'], ['Тёмный', '#555555'], ['Светлый', '#AAAAAA'], ['Ластик', '#FFFFFF']], 'tone'),
+      choose([['Тонко', 8], ['Средне', 22], ['Толсто', 60]], 'size'),
+      div('line',
+        btn('Отменить штрих', function () { var s = d.undo.pop(); if (s) d.canvas.getContext('2d').putImageData(s, 0, 0); }),
+        btn('Залить фон', function () {
+          var x = d.canvas.getContext('2d'); d.undo.push(x.getImageData(0, 0, d.canvas.width, d.canvas.height));
+          x.fillStyle = d.tone; x.fillRect(0, 0, d.canvas.width, d.canvas.height); d.dirty = true;
+        })),
+      div('dim', 'Рисуйте тонами серого: в квесте они станут точками.')
+    ], [
+      btn('× ОТМЕНА', leaveDrawing),
+      btn('ГОТОВО', function () {
+        if (!d.dirty) return toast('Холст пока пустой');
+        newPicture(d.t, Pictures.pack(d.canvas, d.canvas.width, d.canvas.height, false));
+      }, 'pri')
+    ]);
+  }
+
   function editor() {
     var q = quest(), s = q && q.scenes.find(function (x) { return x.id === route.s; });
     if (!s) return go({ name: 'scenes', q: route.q });
@@ -448,6 +596,7 @@
       prompt_('C:\\' + q.name, 'edit ' + M.pad(s.num) + '.txt'),
       field('НАЗВАНИЕ СЦЕНЫ', el('input', { value: s.name, maxlength: 200, oninput: on(s, 'name') })),
       field('ТЕКСТ', el('textarea', { value: s.text, oninput: on(s, 'text') })),
+      fold('КАРТИНКИ', s.bg || s.who, pictureSlot(q, s, 'bg', redraw), pictureSlot(q, s, 'who', redraw)),
       field('ТИП СЦЕНЫ', el('select', { value: s.end, onchange: function () { s.end = this.value; redraw(); } },
         el('option', { value: '' }, 'Обычная'), el('option', { value: 'win' }, 'Конец: победа'), el('option', { value: 'lose' }, 'Конец: поражение'))),
       field('ДАЁТ ПРЕДМЕТЫ (через запятую)', el('input', { value: s.give, maxlength: 500, oninput: on(s, 'give') })),
@@ -549,6 +698,7 @@
     screen('Прохождение — ' + q.name, [
       prompt_('C:\\' + q.name, 'start квест.exe'),
       el('h2', {}, s.name),
+      [s.bg, s.who].map(function (id, i) { var p = picture(q, id); return p ? Pictures.view(p, viewWidth(), window.innerHeight * (i ? 0.3 : 0.36)) : null; }),
       div('hi pre', Script.fill(s.text, game)),
       fight ? div('box err', 'ВРАГ: ' + s.enemy) : null,
       game.say.map(function (t) { return div('accent', t); }),
@@ -686,6 +836,7 @@
         div('', 'Скрипты, по команде в строке: дать меч · забрать ключ · золото = 5 · золото + 1 · сказать Текст · перейти 3 · победа · смерть.'),
         div('', 'Условия: если есть меч и золото >= 3: перейти 2. Ещё: нет X, убит X, или. Случайное число: удача = случайно 1 6.'),
         div('', 'Значение в тексте: {золото}.'),
+        div('', 'Картинки: в сцене откройте «КАРТИНКИ», выберите фото из галереи или нарисуйте. Есть два места: для локации и для персонажа.'),
         div('', 'Импортированные QSP, URQ, Ink и Twine (.html) играются как в оригинале, со своими скриптами.'),
         div('', '4. Концовку задайте в поле «Тип сцены».'),
         div('', '5. «ИГРАТЬ» запускает прохождение. Ошибки показаны под списком сцен.'),
@@ -695,7 +846,7 @@
     ], [btn('< НАЗАД', function () { go({ name: 'main' }); })]);
   }
 
-  function render() { ({ main: main, scenes: scenes, editor: editor, play: play, items: itemsScreen, engine: engineScreen, settings: settingsScreen, catalog: catalog, site: site })[route.name](); }
+  function render() { ({ main: main, scenes: scenes, editor: editor, play: play, items: itemsScreen, pictures: picturesScreen, draw: drawScreen, engine: engineScreen, settings: settingsScreen, catalog: catalog, site: site })[route.name](); }
 
   // Кнопка «Назад» на телефоне: true — обработали сами
   window.appBack = function () {
@@ -704,8 +855,9 @@
       return true;
     }
     if (route.name === 'engine') stopLive();
+    if (route.name === 'draw' && drawing) { leaveDrawing(); return true; }
     if (route.name === 'main') return false;
-    go(route.name === 'editor' || route.name === 'play' || route.name === 'items' || route.name === 'engine' ? { name: 'scenes', q: route.q } : { name: route.name === 'site' ? 'catalog' : route.name === 'catalog' ? 'settings' : 'main' });
+    go(route.name === 'editor' || route.name === 'play' || route.name === 'items' || route.name === 'pictures' || route.name === 'engine' ? { name: 'scenes', q: route.q } : { name: route.name === 'site' ? 'catalog' : route.name === 'catalog' ? 'settings' : 'main' });
     return true;
   };
 

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://money99774-default-rtdb.firebaseio.com https://*.firebaseio.com">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; connect-src 'self' https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://money99774-default-rtdb.firebaseio.com https://*.firebaseio.com">
 <title>Терминал Квест</title>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -13,6 +13,7 @@
 <footer id="actions"></footer>
 <div id="modal" hidden></div>
 <input id="file" type="file" hidden>
+<input id="pic" type="file" accept="image/*" hidden>
 <script src="script.js"></script>
 <script src="model.js"></script>
 <script src="importers.js"></script>
@@ -20,6 +21,7 @@
 <script src="catalog.js"></script>
 <script src="urq.js"></script>
 <script src="engines.js"></script>
+<script src="pictures.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
