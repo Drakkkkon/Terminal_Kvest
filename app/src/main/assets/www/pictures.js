@@ -52,15 +52,15 @@
     return a;
   }
 
-  // источник (фото или холст рисунка) → строка data:image/jpeg
-  function pack(source, sw, sh, photo) {
+  // фото → строка data:image/jpeg
+  function pack(source, sw, sh) {
     var k = Math.min(1, MAX / Math.max(sw, sh)), w = Math.max(1, Math.round(sw * k)), h = Math.max(1, Math.round(sh * k));
     var c = canvas(w, h), x = c.getContext('2d');
     x.fillStyle = '#fff'; x.fillRect(0, 0, w, h);
     x.imageSmoothingQuality = 'high';
     x.drawImage(source, 0, 0, w, h);
     var img = x.getImageData(0, 0, w, h), a = gray(img.data);
-    if (photo) a = enhance(a, w, h);
+    a = enhance(a, w, h);
     for (var i = 0; i < a.length; i++) { img.data[i * 4] = img.data[i * 4 + 1] = img.data[i * 4 + 2] = a[i]; img.data[i * 4 + 3] = 255; }
     x.putImageData(img, 0, 0);
     return c.toDataURL('image/jpeg', 0.72);
@@ -69,7 +69,7 @@
   function fromFile(file) {
     if (file.size > 25 * 1024 * 1024) return Promise.reject(new Error('Файл больше 25 МБ'));
     return createImageBitmap(file, { imageOrientation: 'from-image' }).then(function (b) {
-      var out = pack(b, b.width, b.height, true); b.close(); return out;
+      var out = pack(b, b.width, b.height); b.close(); return out;
     }, function () { throw new Error('Не получилось открыть это как картинку'); });
   }
 
@@ -119,5 +119,5 @@
     return c;
   }
 
-  g.Pictures = { STYLES: STYLES, fromFile: fromFile, pack: pack, view: view };
+  g.Pictures = { STYLES: STYLES, fromFile: fromFile, view: view };
 })(window);
