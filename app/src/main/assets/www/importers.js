@@ -285,7 +285,8 @@
 
   /* ---------- Архивы: достаём все игры ---------- */
   var STRONG = ['qsp', 'qsps', 'qst', 'twee', 'tw', 'ink', 'json', 'html', 'htm'], WEAK = ['txt', 'md'], NESTED = ['zip', 'qsz', 'rar', '7z'];
-  var MAX_FILE = 15 * 1024 * 1024, MAX_TOTAL = 60 * 1024 * 1024, MAX_GAMES = 30, MAX_ENTRIES = 500, MAX_SCENES = 5000, MAX_CHOICES = 20000;
+  var MAX_FILE = 15 * 1024 * 1024, MAX_INPUT = 40 * 1024 * 1024, MAX_TOTAL = 60 * 1024 * 1024, MAX_GAMES = 30, MAX_ENTRIES = 500, MAX_SCENES = 5000, MAX_CHOICES = 20000;
+  var TOO_LARGE = 'Файл больше 40 МБ';
   var TOO_BIG = 'Архив слишком большой после распаковки';
   var extOf = function (n) { return (n.split('.').pop() || '').toLowerCase(); };
   var useful = function (n) { var e = extOf(n); return (STRONG.indexOf(e) >= 0 || WEAK.indexOf(e) >= 0 || NESTED.indexOf(e) >= 0) && !/readme|license|прочти|прохожд|walkthrough|file_id/i.test(n); };
@@ -358,13 +359,28 @@
     });
   }
   var masks = function () { return STRONG.concat(WEAK, NESTED).map(function (e) { return '-ir!*.' + e; }); };
-  // размеры из оглавления проверяются до распаковки
+  // размеры из оглавления проверяются до распаковки; не прочиталось оглавление — не распаковываем
+  var UNCHECKED = 'Не удалось проверить архив, поэтому он не распакован';
   function checkSizes(bytes, type) {
     var log = [];
     return seven(bytes, type, log).then(function (z) {
-      try { z.callMain(['l', '-slt', '-p-', '/in.' + type].concat(masks())); } catch (e) { /* ошибки покажет распаковка */ }
-      var total = 0, count = 0;
-      log.forEach(function (l) { var m = /^Size = (\d+)/.exec(l); if (m) { total += +m[1]; count++; } });
+      var code;
+      try { code = z.callMain(['l', '-slt', '-p-', '/in.' + type].concat(masks())); } catch (e) { code = -1; }
+      if (code !== 0) throw new Error(log.some(function (l) { return /wrong password|can ?not open encrypted/i.test(l); }) ? 'Архив закрыт паролем' : UNCHECKED);
+      var start = log.indexOf('----------'), total = 0, count = 0, entry = null;
+      var close = function () {
+        if (!entry || entry.folder) return;
+        if (entry.size === null) throw new Error(UNCHECKED);
+        total += entry.size; count++;
+      };
+      // после черты идут записи вида «Path = …», «Size = …»; пустой список (нет подходящих файлов) черты не имеет
+      (start < 0 ? [] : log.slice(start + 1)).forEach(function (l) {
+        var m;
+        if (/^Path = /.test(l)) { close(); entry = { size: null, folder: false }; }
+        else if (entry && (m = /^Size = (\d+)$/.exec(l))) entry.size = +m[1];
+        else if (entry && (/^Folder = \+/.test(l) || /^Attributes = D/.test(l))) entry.folder = true;
+      });
+      close();
       if (total > MAX_TOTAL) throw new Error(TOO_BIG);
       if (count > MAX_ENTRIES) throw new Error('В архиве слишком много файлов');
     });
@@ -393,6 +409,7 @@
   // Возвращает { games: [...], errors: [...] }
   function open(fileName, bytes, depth) {
     return Promise.resolve().then(function () {
+      if (bytes.length > MAX_INPUT) throw new Error(TOO_LARGE);
       if (!kind(bytes)) {
         var r = run(fileName, bytes); return { games: [r], errors: [] };
       }
@@ -488,5 +505,5 @@
     r.format = format;
     return r;
   }
-  g.Importers = { run: run, open: open, decode: decode, decodeQuest: decodeQuest };
+  g.Importers = { tooLarge: function (size) { return size > MAX_INPUT ? TOO_LARGE : ''; }, run: run, open: open, decode: decode, decodeQuest: decodeQuest };
 })(typeof window !== 'undefined' ? window : globalThis);

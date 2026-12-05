@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var VERSION = window.Android ? Android.version() : '1.4.3';
+  var VERSION = window.Android ? Android.version() : '1.4.4';
   var M = window.Model;
   var $ = function (id) { return document.getElementById(id); };
 
@@ -178,6 +178,9 @@
   }
   $('file').onchange = function () {
     var f = this.files[0]; if (!f) return;
+    // размер проверяется до чтения файла в память
+    var big = Importers.tooLarge(f.size);
+    if (big) return modal(div('err', 'Не удалось импортировать: ' + big), btn('ОК', closeModal));
     f.arrayBuffer().then(function (buf) { importBytes(f.name, new Uint8Array(buf)); });
   };
   function importBytes(name, bytes) {

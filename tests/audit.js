@@ -73,6 +73,27 @@ function png(w, h) {
   const seven = async name => p.evaluate(async a => { try { const r = await Importers.open(a[0], new Uint8Array(a[1])); return 'игр ' + r.games.length; } catch (e) { return e.message; } }, [name, Array.from(fs.readFileSync('/tmp/auditz/' + name))]);
   assert.equal(await seven('big.7z'), 'Архив слишком большой после распаковки'); assert.equal(await seven('ok.7z'), 'игр 1');
   console.log('OK 2: архивы');
+  // оглавление не прочиталось — распаковки нет; RAR собран вручную (без сжатия)
+  const vint = n => { const o = []; do { o.push(n % 128 + (n >= 128 ? 128 : 0)); n = Math.floor(n / 128); } while (n); return o; };
+  const crc32 = b => { let c = 0xffffffff; for (const x of b) { c ^= x; for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; } return (c ^ 0xffffffff) >>> 0; };
+  const le = n => [n & 255, (n >>> 8) & 255, (n >>> 16) & 255, n >>> 24];
+  const head = body => { const h = [...vint(body.length), ...body]; return [...le(crc32(h)), ...h]; };
+  const rar = unknown => { const data = [...Buffer.from('# a\nтекст\n')], name = [...Buffer.from('ok.txt')];
+    return [0x52, 0x61, 0x72, 0x21, 0x1a, 7, 1, 0, ...head([1, 0, 0]), ...head([2, 2, ...vint(data.length), unknown ? 12 : 4, ...vint(unknown ? 0 : data.length), 0, ...le(crc32(data)), 0, 1, name.length, ...name]), ...data, ...head([5, 0, 0])]; };
+  const tryOpen = (n, a) => p.evaluate(([n, a]) => Importers.open(n, new Uint8Array(a)).then(r => 'игр ' + r.games.length, e => e.message), [n, a]);
+  assert.equal(await tryOpen('ok.rar', rar(false)), 'игр 1');
+  assert.equal(await tryOpen('unknown.rar', rar(true)), 'Не удалось проверить архив, поэтому он не распакован');
+  const ok7 = Array.from(fs.readFileSync('/tmp/auditz/ok.7z'));
+  assert.equal(await tryOpen('cut.7z', ok7.slice(0, -20)), 'Не удалось проверить архив, поэтому он не распакован');
+  console.log('OK 2б: без оглавления не распаковывается');
+  // большой файл не читается в память
+  fs.writeFileSync('/tmp/auditz/huge.zip', Buffer.concat([Buffer.from('PK\x03\x04'), Buffer.alloc(41 * 1048576)]));
+  await p.evaluate(() => { const o = Blob.prototype.arrayBuffer; window.read = 0; Blob.prototype.arrayBuffer = function () { window.read += this.size; return o.call(this); }; });
+  await p.getByRole('button', { name: 'ИМПОРТ' }).click();
+  const [chooser] = await Promise.all([p.waitForEvent('filechooser'), p.getByRole('button', { name: 'ВЫБРАТЬ ФАЙЛ' }).click()]);
+  await chooser.setFiles('/tmp/auditz/huge.zip'); await p.getByText('Файл больше 40 МБ').waitFor();
+  assert.equal(await p.evaluate(() => window.read), 0); await p.getByRole('button', { name: 'ОК' }).click();
+  console.log('OK 2в: большой файл не читается');
   // 3, 5, 6
   const sizes = await p.evaluate(list => list.map(d => Model.normalize({ scenes: [{}], pictures: [{ id: 'a', data: d }] }).pictures.length), [png(12000, 12000), png(1201, 10), png(560, 700), 'data:image/png;base64,AAAA']);
   assert.deepStrictEqual(sizes, [0, 0, 1, 0]);
