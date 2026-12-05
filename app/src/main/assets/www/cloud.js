@@ -46,12 +46,27 @@
       .then(function (r) { var j = r.body; remember(user.uid, user.email, j.refresh_token, j.id_token, j.expires_in); return token; });
   }
 
+  // квест из старой версии приложения ничего не знает о картинках: берём их из другой копии
+  function keepPictures(to, from) {
+    if (!from.pictures || !from.pictures.length) return;
+    var byId = new Map(from.scenes.map(function (s) { return [s.id, s]; }));
+    to.pictures = from.pictures;
+    to.scenes.forEach(function (s) { var o = byId.get(s.id); if (o) { s.bg = o.bg; s.who = o.who; } });
+    delete to.legacy;
+  }
+
   // Слияние: по каждому квесту побеждает более свежая правка; удаление помнится
   function merge(a, b) {
     var quests = new Map(), del = new Map();
     [a, b].forEach(function (side) {
       Object.keys(side.del || {}).forEach(function (id) { del.set(id, Math.max(del.get(id) || 0, Number(side.del[id]) || 0)); });
-      (side.quests || []).forEach(function (q) { var o = quests.get(q.id); if (!o || q.updated > o.updated) quests.set(q.id, q); });
+      (side.quests || []).forEach(function (q) {
+        var o = quests.get(q.id);
+        if (!o) return quests.set(q.id, q);
+        var win = q.updated > o.updated ? q : o, lose = win === q ? o : q;
+        if (win.legacy) keepPictures(win, lose);
+        quests.set(q.id, win);
+      });
     });
     return {
       quests: Array.from(quests.values()).filter(function (q) { return !del.has(q.id) || q.updated > del.get(q.id); }).sort(function (x, y) { return y.updated - x.updated; }),
@@ -66,16 +81,23 @@
       var uid = user.uid;
       return call(url, { headers: { 'X-Firebase-ETag': 'true' } }).then(function (r) {
         if (!user || user.uid !== uid) return;
-        var remote = { quests: [], del: {} };
+        var remote = { quests: [], del: {} }, stored = new Map();
         if (r.body && r.body.json) {
           var p = JSON.parse(r.body.json);
           remote.del = p.del || {};
-          remote.quests = (p.quests || []).map(g.Model.normalize);
+          remote.quests = (p.quests || []).map(function (raw) {
+            var q = g.Model.normalize(raw);
+            stored.set(q.id, raw);
+            // пометка не сохраняется и не отправляется
+            if (!Array.isArray(raw.pictures)) Object.defineProperty(q, 'legacy', { value: true, configurable: true, writable: false });
+            return q;
+          });
         }
         var merged = merge(getLocal(), remote);
         apply(merged);
-        // квесты больше 500 КБ остаются только на телефоне: у общей базы ограниченный объём
-        var json = JSON.stringify({ quests: merged.quests.filter(function (q) { return JSON.stringify(q).length <= 500000; }), del: merged.del });
+        // квесты больше 500 КБ не отправляются (объём общей базы ограничен), но прежняя копия в облаке остаётся
+        var upload = merged.quests.map(function (q) { return JSON.stringify(q).length <= 500000 ? q : stored.get(q.id); }).filter(Boolean);
+        var json = JSON.stringify({ quests: upload, del: merged.del });
         if (r.body && r.body.json === json) return;
         var etag = r.res.headers.get('ETag');
         var headers = { 'Content-Type': 'application/json' }; if (etag) headers['if-match'] = etag;

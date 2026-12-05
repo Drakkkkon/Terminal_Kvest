@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var VERSION = window.Android ? Android.version() : '1.4.1';
+  var VERSION = window.Android ? Android.version() : '1.4.2';
   var M = window.Model;
   var $ = function (id) { return document.getElementById(id); };
 
@@ -123,10 +123,13 @@
     if (syncing) return syncing.then(scheduleSync);
     setSync('Синхронизация…');
     syncing = Cloud.sync(function () { return data; }, function (merged) {
-      var changed = JSON.stringify(merged.quests) !== JSON.stringify(data.quests);
-      data = merged; data.quests = data.quests.map(M.normalize); persist();
-      // не перерисовываем редактор и игру, чтобы не сбить ввод
-      if (changed && (route.name === 'main' || route.name === 'scenes')) render();
+      var before = quest(), was = JSON.stringify(data.quests);
+      // свои квесты остаются теми же объектами: их держит открытый редактор, иначе правки теряются
+      data.quests = merged.quests; data.del = merged.del; persist();
+      var changed = JSON.stringify(data.quests) !== was;
+      if (route.name === 'main') { if (changed) render(); }
+      // открытый квест заменён более свежим из облака (или удалён): перерисовать, чтобы правки шли в него
+      else if (before && quest() !== before && route.name !== 'play' && route.name !== 'engine') { var top = $('view').scrollTop; render(); $('view').scrollTop = top; }
     }).then(function () { setSync('Синхронизировано в ' + new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })); },
       function (e) { setSync(e.message); }).then(function () { syncing = null; });
     return syncing;
@@ -480,7 +483,7 @@
     var n = JSON.stringify(q).length;
     if (!q.pictures.length) return null;
     return div(n > 500000 ? 'err' : 'dim', 'Размер квеста: ' + Math.round(n / 1000) + ' КБ.' +
-      (n > 500000 ? ' Больше 500 КБ: этот квест остаётся только на телефоне и в аккаунт не отправляется. Сделайте копию через «Экспорт в файл».' : ' До 500 КБ квест переносится через аккаунт.'));
+      (n > 500000 ? ' Больше 500 КБ: изменения этого квеста в аккаунт не отправляются, там остаётся прежняя версия. Сделайте копию через «Экспорт в файл».' : ' До 500 КБ квест переносится через аккаунт.'));
   }
   function picturesScreen() {
     var q = quest(); if (!q) return go({ name: 'main' });
@@ -790,7 +793,7 @@
     ], [btn('< НАЗАД', function () { go({ name: 'main' }); })]);
   }
 
-  function render() { ({ main: main, scenes: scenes, editor: editor, play: play, items: itemsScreen, pictures: picturesScreen, engine: engineScreen, settings: settingsScreen, catalog: catalog, site: site })[route.name](); }
+  function render() { Pictures.forget($('view')); ({ main: main, scenes: scenes, editor: editor, play: play, items: itemsScreen, pictures: picturesScreen, engine: engineScreen, settings: settingsScreen, catalog: catalog, site: site })[route.name](); }
 
   // Кнопка «Назад» на телефоне: true — обработали сами
   window.appBack = function () {

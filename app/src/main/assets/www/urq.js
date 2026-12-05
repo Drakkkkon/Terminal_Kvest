@@ -10,6 +10,9 @@
     return { lines: lines, labels: labels };
   }
 
+  var MAX_STRING = 20000, MAX_TEXT = 200000;
+  var cut = function (v) { return typeof v === 'string' && v.length > MAX_STRING ? v.slice(0, MAX_STRING) : v; };
+
   function Game(source) {
     var q = load(source), vars, inv, stack, pc, steps, queue, self = this;
 
@@ -23,6 +26,7 @@
     };
     var set = function (name, v) {
       var k = low(name);
+      v = cut(v);
       if (k.indexOf('inv_') === 0) { if (v > 0) inv.set(k.slice(4), { name: name.trim().slice(4), n: v }); else inv.delete(k.slice(4)); }
       else vars.set(k, v);
     };
@@ -44,7 +48,7 @@
         return get(name);
       };
       var mul = function () { var v = atom(); while (t[i] === '*' || t[i] === '/') { var op = t[i++], b = atom(); v = op === '*' ? v * b : (b ? v / b : 0); } return v; };
-      var add = function () { var v = mul(); while (t[i] === '+' || t[i] === '-') { var op = t[i++], b = mul(); v = op === '+' ? v + b : v - b; } return v; };
+      var add = function () { var v = mul(); while (t[i] === '+' || t[i] === '-') { var op = t[i++], b = mul(); v = cut(op === '+' ? v + b : v - b); } return v; };
       var cmp = function () {
         var v = add();
         while (/^(<>|>=|<=|==|!=|=|<|>)$/.test(t[i] || '')) {
@@ -69,7 +73,7 @@
           return String(typeof v === 'number' ? Math.round(v * 1000) / 1000 : v);
         });
         if (next === s) break;
-        s = next;
+        s = cut(next);
       }
       return s;
     }
@@ -139,7 +143,12 @@
     function go() {
       while (!self.stopped && !self.wait) {
         if (++steps > 20000) { self.error = 'Квест зациклился.'; self.stopped = true; break; }
-        if (queue.length) { command(queue.shift()); continue; }
+        if (queue.length) {
+          command(queue.shift());
+          if (self.text.length > MAX_TEXT) self.text = self.text.slice(-MAX_TEXT);
+          if (self.buttons.length > 200) self.buttons.length = 200;
+          continue;
+        }
         if (pc >= q.lines.length) { self.stopped = true; break; }
         queue = split(q.lines[pc++]);
       }

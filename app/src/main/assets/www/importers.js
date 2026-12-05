@@ -285,7 +285,8 @@
 
   /* ---------- Архивы: достаём все игры ---------- */
   var STRONG = ['qsp', 'qsps', 'qst', 'twee', 'tw', 'ink', 'json', 'html', 'htm'], WEAK = ['txt', 'md'], NESTED = ['zip', 'qsz', 'rar', '7z'];
-  var MAX_FILE = 15 * 1024 * 1024, MAX_TOTAL = 60 * 1024 * 1024, MAX_GAMES = 30;
+  var MAX_FILE = 15 * 1024 * 1024, MAX_TOTAL = 60 * 1024 * 1024, MAX_GAMES = 30, MAX_ENTRIES = 500;
+  var TOO_BIG = 'Архив слишком большой после распаковки';
   var extOf = function (n) { return (n.split('.').pop() || '').toLowerCase(); };
   var useful = function (n) { var e = extOf(n); return (STRONG.indexOf(e) >= 0 || WEAK.indexOf(e) >= 0 || NESTED.indexOf(e) >= 0) && !/readme|license|прочти|прохожд|walkthrough|file_id/i.test(n); };
   function kind(b) {
@@ -294,12 +295,14 @@
     if (b[0] === 0x37 && b[1] === 0x7A && b[2] === 0xBC && b[3] === 0xAF) return '7z';
     return '';
   }
-  function inflate(data) {
+  function inflate(data, budget) {
     var reader = new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(), parts = [], total = 0;
     var pump = function () {
       return reader.read().then(function (x) {
         if (x.done) return new Blob(parts).arrayBuffer().then(function (b) { return new Uint8Array(b); });
-        total += x.value.length; if (total > MAX_FILE) throw new Error('файл в архиве слишком большой');
+        total += x.value.length; budget.used += x.value.length;
+        if (total > MAX_FILE) throw new Error('файл в архиве слишком большой');
+        if (budget.used > MAX_TOTAL) { reader.cancel(); throw new Error(TOO_BIG); }
         parts.push(x.value); return pump();
       });
     };
@@ -310,6 +313,7 @@
     for (var i = bytes.length - 22; i >= 0 && i > bytes.length - 66000; i--) if (v.getUint32(i, true) === 0x06054b50) { end = i; break; }
     if (end < 0) throw new Error('Архив повреждён');
     var n = v.getUint16(end + 10, true), p = v.getUint32(end + 16, true), files = [], total = 0;
+    var budget = { used: 0 };
     for (var k = 0; k < n; k++) {
       var flags = v.getUint16(p + 8, true), method = v.getUint16(p + 10, true), size = v.getUint32(p + 20, true), full = v.getUint32(p + 24, true), nl = v.getUint16(p + 28, true), off = v.getUint32(p + 42, true);
       var raw = bytes.subarray(p + 46, p + 46 + nl), fn;
@@ -319,13 +323,21 @@
       if (!name || !useful(name) || full > MAX_FILE || (total += full) > MAX_TOTAL) continue;
       files.push({ name: name, method: method, size: size, off: off, locked: flags & 1 });
     }
-    return Promise.all(files.map(function (f) {
-      if (f.locked) throw new Error('Архив закрыт паролем');
-      var start = f.off + 30 + v.getUint16(f.off + 26, true) + v.getUint16(f.off + 28, true), data = bytes.slice(start, start + f.size);
-      if (f.method === 0) return { name: f.name, bytes: data };
-      if (f.method !== 8) throw new Error('Такое сжатие архива не поддерживается');
-      return inflate(data).then(function (b) { return { name: f.name, bytes: b }; });
-    }));
+    if (files.length > MAX_ENTRIES) throw new Error('В архиве слишком много файлов');
+    // по одному, чтобы память не росла от параллельной распаковки
+    var out = [];
+    return files.reduce(function (chain, f) {
+      return chain.then(function () {
+        if (f.locked) throw new Error('Архив закрыт паролем');
+        var start = f.off + 30 + v.getUint16(f.off + 26, true) + v.getUint16(f.off + 28, true), data = bytes.slice(start, start + f.size);
+        if (f.method === 0) {
+          if ((budget.used += data.length) > MAX_TOTAL) throw new Error(TOO_BIG);
+          out.push({ name: f.name, bytes: data }); return;
+        }
+        if (f.method !== 8) throw new Error('Такое сжатие архива не поддерживается');
+        return inflate(data, budget).then(function (b) { out.push({ name: f.name, bytes: b }); });
+      });
+    }, Promise.resolve()).then(function () { return out; });
   }
 
   // RAR и 7z распаковывает 7-Zip, собранный в WebAssembly; всё происходит в памяти
@@ -339,12 +351,28 @@
     });
     return sevenLoad;
   }
-  function un7z(bytes, type) {
-    var log = [];
+  function seven(bytes, type, log) {
     return sevenFactory().then(function (F) { return F({ print: function (l) { log.push(l); }, printErr: function (l) { log.push(l); }, stdin: function () { return null; } }); }).then(function (z) {
       z.FS.writeFile('/in.' + type, bytes); z.FS.mkdir('/out'); z.FS.chdir('/out');
-      var masks = STRONG.concat(WEAK, NESTED).map(function (e) { return '-ir!*.' + e; });
-      try { z.callMain(['x', '/in.' + type, '-y', '-p-', '-o/out'].concat(masks)); } catch (e) { /* код выхода проверяем по результату */ }
+      return z;
+    });
+  }
+  var masks = function () { return STRONG.concat(WEAK, NESTED).map(function (e) { return '-ir!*.' + e; }); };
+  // размеры из оглавления проверяются до распаковки
+  function checkSizes(bytes, type) {
+    var log = [];
+    return seven(bytes, type, log).then(function (z) {
+      try { z.callMain(['l', '-slt', '-p-', '/in.' + type].concat(masks())); } catch (e) { /* ошибки покажет распаковка */ }
+      var total = 0, count = 0;
+      log.forEach(function (l) { var m = /^Size = (\d+)/.exec(l); if (m) { total += +m[1]; count++; } });
+      if (total > MAX_TOTAL) throw new Error(TOO_BIG);
+      if (count > MAX_ENTRIES) throw new Error('В архиве слишком много файлов');
+    });
+  }
+  function un7z(bytes, type) {
+    var log = [];
+    return checkSizes(bytes, type).then(function () { return seven(bytes, type, log); }).then(function (z) {
+      try { z.callMain(['x', '/in.' + type, '-y', '-p-', '-o/out'].concat(masks())); } catch (e) { /* код выхода проверяем по результату */ }
       var files = [], total = 0;
       (function walk(dir) {
         z.FS.readdir(dir).forEach(function (n) {
@@ -404,12 +432,19 @@
     return t;
   }
 
+  // скомпилированный .qsp (новый или старый формат) либо исходник, названный .qsp
+  function looksQsp(bytes) {
+    if (bytes.length > MAX_FILE) return false;
+    var wide = new TextDecoder('utf-16le').decode(bytes.subarray(0, 64));
+    return /^QSPGAME\r\n/.test(wide) || /^\d{1,5}\r\n/.test(wide) || /^\d{1,5}\r\n/.test(decode(bytes.subarray(0, 16))) || /^\uFEFF?\s*#/.test(decode(bytes.subarray(0, 200)));
+  }
+
   // Преобразует в сцены для редактора и, если есть родной движок, сохраняет оригинал для игры
   function run(fileName, bytes) {
     var name = fileName.replace(/\.[^.]+$/, '') || 'Импорт', r, failed;
     try { r = convert(fileName, bytes); } catch (e) { failed = e; }
     var ext = (fileName.split('.').pop() || '').toLowerCase(), kind = '', head = bytes.length <= MAX_FILE ? decode(bytes) : '';
-    if (ext === 'qsp' || (r && r.format === 'QSP')) kind = 'qsp';
+    if ((ext === 'qsp' && looksQsp(bytes)) || (r && r.format === 'QSP')) kind = 'qsp';
     else if (/<tw-storydata\b/.test(head)) kind = 'twine';
     else if (r && r.format === 'URQ') kind = 'urq';
     else if ((r && r.format === 'Ink') || /^\s*\{\s*"inkVersion"/.test(head)) kind = 'ink';

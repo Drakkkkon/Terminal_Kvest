@@ -91,6 +91,7 @@
     x.fillStyle = st.bg; x.fillRect(0, 0, W, H);
     x.fillStyle = st.fg;
     var c = Math.SQRT1_2, n = Math.ceil((W + H) / step) + 2;   // сетка повёрнута на 45°
+    var batch = 0;
     x.beginPath();
     for (var i = -n; i < n; i++) for (var j = -n; j < n; j++) {
       var px = (i - j) * step * c, py = (i + j) * step * c;
@@ -98,26 +99,65 @@
       var l = a[Math.min(H - 1, Math.max(0, py | 0)) * W + Math.min(W - 1, Math.max(0, px | 0))] / 255;
       var k = st.light ? Math.pow(Math.min(1, Math.max(0, (l - 0.5) * 1.2 + 0.5)), 1.5) : Math.pow(1 - l, 1.25);
       var r = step * (0.564 * Math.sqrt(k) + 0.14 * k * k * k * k);
-      if (r > 0.3) { x.moveTo(px + r, py); x.arc(px, py, r, 0, 2 * Math.PI); }
+      if (r > 0.3) {
+        x.moveTo(px + r, py); x.arc(px, py, r, 0, 2 * Math.PI);
+        // порциями рисуется в разы быстрее, чем одним огромным контуром
+        if (++batch === 400) { x.fill(); x.beginPath(); batch = 0; }
+      }
     }
     x.fill();
   }
 
+  var ready = new Map(), queue = [], working = false, jobs = new WeakMap();
+
+  function next() {
+    if (working) return;
+    var c = queue.shift(); if (!c) return;
+    var job = jobs.get(c);
+    if (!c.isConnected || !job || !job.visible || c.dataset.ready) return next();
+    working = true;
+    var done = function () { working = false; setTimeout(next, 0); };
+    load(job.pic.data).then(function (img) {
+      var dpr = Math.min(3, window.devicePixelRatio || 1);
+      var w = Math.max(1, Math.round(job.w * dpr)), h = Math.max(1, Math.round(job.h * dpr));
+      var key = job.style + ' ' + w + 'x' + h + ' ' + job.pic.data, made = ready.get(key);
+      if (made) ready.delete(key);
+      else { made = canvas(w, h); dots(made, img, job.style, Math.max(3.5, w / DOTS)); }
+      ready.set(key, made);
+      if (ready.size > 8) ready.delete(ready.keys().next().value);
+      c.width = w; c.height = h; c.getContext('2d').drawImage(made, 0, 0);
+      c.dataset.ready = '1';
+      done();
+    }, function () { c.replaceWith(document.createTextNode('[картинка повреждена]')); done(); });
+  }
+
+  // ушедшие за экран освобождают память
+  var watcher = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) {
+      var c = e.target, job = jobs.get(c); if (!job) return;
+      job.visible = e.isIntersecting;
+      if (job.visible) queue.push(c);
+      else if (c.dataset.ready) { c.width = 1; c.height = 1; delete c.dataset.ready; }
+    });
+    setTimeout(next, 0);
+  });
+
+  // перед перерисовкой экрана перестаём следить за старыми картинками
+  function forget(box) { box.querySelectorAll('canvas.pic').forEach(function (c) { watcher.unobserve(c); }); queue = []; }
+
   // элемент-картинка, вписанный в maxW × maxH (в пикселях страницы)
   function view(pic, maxW, maxH, label) {
+    var size = g.Model.imageSize(pic.data);
+    if (!size) return document.createTextNode('[картинка повреждена]');
+    var k = Math.min(maxW / size.w, maxH / size.h), w = Math.round(size.w * k), h = Math.round(size.h * k);
     var c = canvas(1, 1);
     c.className = 'pic'; c.setAttribute('role', 'img'); c.setAttribute('aria-label', label || pic.name);
     c.dataset.style = pic.style;
-    load(pic.data).then(function (img) {
-      var k = Math.min(maxW / img.width, maxH / img.height), cw = Math.round(img.width * k), ch = Math.round(img.height * k);
-      var dpr = Math.min(3, window.devicePixelRatio || 1);
-      c.style.width = cw + 'px'; c.style.aspectRatio = img.width + ' / ' + img.height;
-      c.width = Math.max(1, Math.round(cw * dpr)); c.height = Math.max(1, Math.round(ch * dpr));
-      dots(c, img, pic.style, Math.max(3.5, c.width / DOTS));
-      c.dataset.ready = '1';
-    }, function () { c.replaceWith(document.createTextNode('[картинка повреждена]')); });
+    c.style.width = w + 'px'; c.style.aspectRatio = size.w + ' / ' + size.h;
+    jobs.set(c, { pic: pic, style: pic.style, w: w, h: h, visible: false });
+    watcher.observe(c);
     return c;
   }
 
-  g.Pictures = { STYLES: STYLES, fromFile: fromFile, view: view };
+  g.Pictures = { STYLES: STYLES, fromFile: fromFile, view: view, forget: forget };
 })(window);

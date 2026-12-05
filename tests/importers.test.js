@@ -37,7 +37,8 @@ assert.deepStrictEqual(Model.check(Model.sample()), []);
 r = Importers.run('w.qst', Uint8Array.from([0x3a,0x61,0x0a,0x70,0x6c,0x6e,0x20,0xcf,0xf0,0xe8]));
 assert.equal(r.quest.scenes[0].text, 'При');
 // нечитаемую для редактора игру всё равно можно запустить родным движком
-r = run('x.qsp', 'x'); assert.equal(r.quest.original, 'qsp'); assert(r.original.bytes.length);
+r = Importers.run('x.qsp', new Uint8Array(Buffer.from('12\r\nстарый формат', 'utf16le'))); assert.equal(r.quest.original, 'qsp'); assert(r.original.bytes.length);
+assert.throws(() => run('x.qsp', 'x'));
 // скомпилированный .qsp
 const enc = s => Array.from(s, c => String.fromCharCode(c.charCodeAt(0) === 5 ? 0xFFFB : (c.charCodeAt(0) - 5) & 0xFFFF)).join('');
 const qsp = pass => new Uint8Array(Buffer.from(['QSPGAME', '5.8', enc(pass), enc('2'), enc('a'), enc('Раз'), enc(''), enc('1'), enc(''), enc('Идти'), enc("gt 'b'"), enc('b'), enc('Два'), enc(''), enc('0'), ''].join('\r\n'), 'utf16le'));

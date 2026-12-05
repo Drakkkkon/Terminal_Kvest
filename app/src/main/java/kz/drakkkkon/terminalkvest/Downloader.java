@@ -55,6 +55,8 @@ class Downloader {
 
     private String fetch(URL url, File target, String agent) throws IOException {
         for (int hop = 0; hop < 6; hop++) {
+            // незащищённые ссылки открываются по https
+            if (url.getProtocol().equals("http")) url = new URL("https", url.getHost(), url.getPort() == 80 ? -1 : url.getPort(), url.getFile());
             check(url);
             HttpURLConnection c = (HttpURLConnection) url.openConnection();
             c.setInstanceFollowRedirects(false);
@@ -96,9 +98,12 @@ class Downloader {
 
     /** Только обычные сайты: никаких файлов и адресов домашней сети. */
     private static void check(URL url) throws IOException {
-        if (!url.getProtocol().equals("http") && !url.getProtocol().equals("https")) throw new IOException("такую ссылку скачать нельзя");
+        if (!url.getProtocol().equals("https")) throw new IOException("такую ссылку скачать нельзя");
         for (InetAddress a : InetAddress.getAllByName(url.getHost())) {
-            if (a.isLoopbackAddress() || a.isSiteLocalAddress() || a.isLinkLocalAddress() || a.isAnyLocalAddress())
+            byte[] b = a.getAddress();
+            boolean privateV6 = b.length == 16 && (b[0] & 0xfe) == 0xfc;                   // fc00::/7
+            boolean carrier = b.length == 4 && (b[0] & 255) == 100 && (b[1] & 0xc0) == 64;  // 100.64.0.0/10
+            if (a.isLoopbackAddress() || a.isSiteLocalAddress() || a.isLinkLocalAddress() || a.isAnyLocalAddress() || a.isMulticastAddress() || privateV6 || carrier)
                 throw new IOException("адрес локальной сети");
         }
     }

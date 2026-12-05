@@ -10,6 +10,30 @@
     return { id: uid(), name: name || 'Новый квест', updated: Date.now(), start: s.id, scenes: [s], items: [], pictures: [], original: '' };
   }
 
+  // ширина и высота PNG или JPEG из самого файла; null, если это не они
+  function imageSize(url) {
+    var m = /^data:image\/(?:jpeg|png);base64,([A-Za-z0-9+\/]+=*)$/.exec(url), b;
+    if (!m) return null;
+    try { b = atob(m[1]); } catch (e) { return null; }
+    var n = function (i) { return b.charCodeAt(i); };
+    var u16 = function (i) { return n(i) * 256 + n(i + 1); };
+    if (b.slice(0, 8) === '\x89PNG\r\n\x1a\n' && b.slice(12, 16) === 'IHDR') return { w: u16(16) * 65536 + u16(18), h: u16(20) * 65536 + u16(22) };
+    if (n(0) !== 0xFF || n(1) !== 0xD8) return null;
+    for (var i = 2; i + 9 < b.length;) {
+      if (n(i) !== 0xFF) return null;
+      var code = n(i + 1);
+      if (code === 0xFF) { i++; continue; }
+      if (code >= 0xC0 && code <= 0xCF && code !== 0xC4 && code !== 0xC8 && code !== 0xCC) return { w: u16(i + 7), h: u16(i + 5) };
+      i += 2 + u16(i + 2);
+    }
+    return null;
+  }
+  function safePicture(url) {
+    if (typeof url !== 'string' || url.length > 400000) return false;
+    var s = imageSize(url);
+    return !!s && s.w > 0 && s.h > 0 && s.w <= 1200 && s.h <= 1200;
+  }
+
   // Любые данные извне (файл, облако) приводим к правильной форме
   function normalize(q) {
     if (!q || !Array.isArray(q.scenes) || !q.scenes.length) throw new Error('В файле нет сцен');
@@ -27,7 +51,7 @@
     (Array.isArray(q.pictures) ? q.pictures : []).slice(0, 100).forEach(function (p) {
       p = p || {};
       // только встроенные картинки: никаких ссылок наружу из чужих файлов
-      if (!/^[\w-]{1,40}$/.test(p.id) || have.has(p.id) || typeof p.data !== 'string' || p.data.length > 400000 || !/^data:image\/(jpeg|png);base64,[A-Za-z0-9+\/]+=*$/.test(p.data)) return;
+      if (!/^[\w-]{1,40}$/.test(p.id) || have.has(p.id) || !safePicture(p.data)) return;
       have.add(p.id);
       pictures.push({ id: p.id, name: str(p.name, 100) || 'Картинка', style: p.style === 'green' ? 'green' : 'paper', data: p.data });
     });
@@ -119,5 +143,5 @@
         { id: 'c', name: 'Сундук', text: 'В сундуке золото. Ты победил!', end: 'win', script: 'монеты + 100' }
       ] });
   }
-  g.Model = { demo: demo, uid: uid, scene: scene, quest: quest, normalize: normalize, check: check, pad: pad, renumber: renumber, sample: sample };
+  g.Model = { imageSize: imageSize, demo: demo, uid: uid, scene: scene, quest: quest, normalize: normalize, check: check, pad: pad, renumber: renumber, sample: sample };
 })(typeof window !== 'undefined' ? window : globalThis);
