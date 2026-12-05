@@ -41,6 +41,7 @@
     };
     var self = {
       start: function () {
+        if (g.OLD_WEBVIEW) return Promise.reject(new Error(g.OLD_WEBVIEW));
         if (api) { safe(api.restartGame()); return Promise.resolve(); }
         var compiled = /^QSPGAME/.test(new TextDecoder('utf-16le').decode(bytes.subarray(0, 14)));
         return Promise.all([import('./qsp/wasm-engine.modern.js'), compiled ? null : import('./qsp/converters.js'),
@@ -108,31 +109,43 @@
 
   function ink(bytes, name, ui) {
     var story, log = '', error = '', load;
+    var stuck = false, source;
+    // шаг ограничен по времени: бесконечный переход в чужой игре не подвесит приложение
     var advance = function () {
       log = ''; error = '';
       try {
-        for (var n = 0; story.canContinue && n < 500; n++) log += story.Continue();
+        var end = Date.now() + 2000;
+        for (var n = 0; story.canContinue && n < 500; n++) {
+          story.ContinueAsync(Math.max(1, end - Date.now()));
+          if (!story.asyncContinueComplete) { stuck = true; error = 'Квест зациклился.'; return; }
+          log += story.currentText;
+          if (Date.now() > end) break;
+        }
       } catch (e) { error = e.message; }
+    };
+    var create = function () {
+      story = /^\s*\{\s*"inkVersion"/.test(source) ? new g.inkjs.Story(source) : new g.inkjs.Compiler(source).Compile();
+      story.allowExternalFunctionFallbacks = true;
+      story.onError = function (m) { error = m; };
+      stuck = false;
     };
     return {
       start: function () {
-        if (story) { story.ResetState(); advance(); return Promise.resolve(); }
+        if (story) { if (stuck) create(); else story.ResetState(); advance(); return Promise.resolve(); }
         load = load || new Promise(function (res, rej) {
           if (g.inkjs) return res();
           var s = document.createElement('script'); s.src = 'ink.js'; s.onload = res; s.onerror = function () { load = null; rej(new Error('Движок Ink не загрузился')); }; document.head.appendChild(s);
         });
         return load.then(function () {
-          var text = g.Importers.decode(bytes);
-          story = /^\s*\{\s*"inkVersion"/.test(text) ? new g.inkjs.Story(text) : new g.inkjs.Compiler(text).Compile();
-          story.allowExternalFunctionFallbacks = true;
-          story.onError = function (m) { error = m; };
+          source = g.Importers.decode(bytes);
+          create();
           advance();
         });
       },
       view: function () {
         var body = [node('hi pre', log.replace(/\n+$/, ''))];
         if (error) body.push(node('err', error));
-        var choices = story ? story.currentChoices.map(function (c, i) { return { label: c.text, run: function () { try { story.ChooseChoiceIndex(i); advance(); } catch (e) { error = e.message; } ui.update(); } }; }) : [];
+        var choices = story && !stuck ? story.currentChoices.map(function (c, i) { return { label: c.text, run: function () { try { story.ChooseChoiceIndex(i); advance(); } catch (e) { error = e.message; } ui.update(); } }; }) : [];
         if (story && !choices.length) body.push(node('prompt', '*** КОНЕЦ ***'));
         return { body: body, choices: choices, tools: [] };
       },

@@ -141,8 +141,9 @@
     }
 
     function go() {
+      var deadline = Date.now() + 1500;
       while (!self.stopped && !self.wait) {
-        if (++steps > 20000) { self.error = 'Квест зациклился.'; self.stopped = true; break; }
+        if (++steps > 20000 || (!(steps % 16) && Date.now() > deadline)) { self.error = 'Квест зациклился.'; self.stopped = true; break; }
         if (queue.length) {
           command(queue.shift());
           if (self.text.length > MAX_TEXT) self.text = self.text.slice(-MAX_TEXT);

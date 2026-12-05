@@ -42,8 +42,12 @@
   function fresh() {
     if (!user) return Promise.reject(new Error('Вы не вошли в аккаунт.'));
     if (token && Date.now() < exp) return Promise.resolve(token);
+    var mine = user;
     return call('https://securetoken.googleapis.com/v1/token?key=' + KEY, { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: 'grant_type=refresh_token&refresh_token=' + encodeURIComponent(user.refresh) })
-      .then(function (r) { var j = r.body; remember(user.uid, user.email, j.refresh_token, j.id_token, j.expires_in); return token; });
+      .then(function (r) { var j = r.body;
+        // пока ждали ответ, вышли или вошли в другой аккаунт
+        if (user !== mine) throw new Error('Вы вышли из аккаунта.');
+        remember(mine.uid, mine.email, j.refresh_token, j.id_token, j.expires_in); return token; });
   }
 
   // квест из старой версии приложения ничего не знает о картинках: берём их из другой копии
@@ -81,22 +85,23 @@
       var uid = user.uid;
       return call(url, { headers: { 'X-Firebase-ETag': 'true' } }).then(function (r) {
         if (!user || user.uid !== uid) return;
-        var remote = { quests: [], del: {} }, stored = new Map();
+        var remote = { quests: [], del: {} }, stored = new Map(), broken = [];
         if (r.body && r.body.json) {
           var p = JSON.parse(r.body.json);
           remote.del = p.del || {};
           remote.quests = (p.quests || []).map(function (raw) {
-            var q = g.Model.normalize(raw);
+            var q;
+            try { q = g.Model.normalize(raw); } catch (e) { broken.push(raw); return null; }
             stored.set(q.id, raw);
             // пометка не сохраняется и не отправляется
             if (!Array.isArray(raw.pictures)) Object.defineProperty(q, 'legacy', { value: true, configurable: true, writable: false });
             return q;
-          });
+          }).filter(Boolean);
         }
         var merged = merge(getLocal(), remote);
         apply(merged);
         // квесты больше 500 КБ не отправляются (объём общей базы ограничен), но прежняя копия в облаке остаётся
-        var upload = merged.quests.map(function (q) { return JSON.stringify(q).length <= 500000 ? q : stored.get(q.id); }).filter(Boolean);
+        var upload = merged.quests.map(function (q) { return JSON.stringify(q).length <= 500000 ? q : stored.get(q.id); }).filter(Boolean).concat(broken);   // нечитаемые остаются в облаке как есть
         var json = JSON.stringify({ quests: upload, del: merged.del });
         if (r.body && r.body.json === json) return;
         var etag = r.res.headers.get('ETag');

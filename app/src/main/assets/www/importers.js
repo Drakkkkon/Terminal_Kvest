@@ -285,7 +285,7 @@
 
   /* ---------- Архивы: достаём все игры ---------- */
   var STRONG = ['qsp', 'qsps', 'qst', 'twee', 'tw', 'ink', 'json', 'html', 'htm'], WEAK = ['txt', 'md'], NESTED = ['zip', 'qsz', 'rar', '7z'];
-  var MAX_FILE = 15 * 1024 * 1024, MAX_TOTAL = 60 * 1024 * 1024, MAX_GAMES = 30, MAX_ENTRIES = 500;
+  var MAX_FILE = 15 * 1024 * 1024, MAX_TOTAL = 60 * 1024 * 1024, MAX_GAMES = 30, MAX_ENTRIES = 500, MAX_SCENES = 5000, MAX_CHOICES = 20000;
   var TOO_BIG = 'Архив слишком большой после распаковки';
   var extOf = function (n) { return (n.split('.').pop() || '').toLowerCase(); };
   var useful = function (n) { var e = extOf(n); return (STRONG.indexOf(e) >= 0 || WEAK.indexOf(e) >= 0 || NESTED.indexOf(e) >= 0) && !/readme|license|прочти|прохожд|walkthrough|file_id/i.test(n); };
@@ -387,7 +387,8 @@
       return files;
     });
   }
-  function extract(bytes) { var t = kind(bytes); return t === 'zip' ? unzip(bytes) : un7z(bytes, t); }
+  function extract(bytes) { var t = kind(bytes);
+    if (g.OLD_WEBVIEW) return Promise.reject(new Error(g.OLD_WEBVIEW)); return t === 'zip' ? unzip(bytes) : un7z(bytes, t); }
 
   // Возвращает { games: [...], errors: [...] }
   function open(fileName, bytes, depth) {
@@ -443,6 +444,8 @@
   function run(fileName, bytes) {
     var name = fileName.replace(/\.[^.]+$/, '') || 'Импорт', r, failed;
     try { r = convert(fileName, bytes); } catch (e) { failed = e; }
+    // слишком большой квест подвесил бы редактор
+    if (r && (r.quest.scenes.length > MAX_SCENES || r.quest.scenes.reduce(function (n, s) { return n + s.choices.length; }, 0) > MAX_CHOICES)) { failed = new Error('Квест слишком большой: больше ' + MAX_SCENES + ' сцен или ' + MAX_CHOICES + ' выборов'); r = null; }
     var ext = (fileName.split('.').pop() || '').toLowerCase(), kind = '', head = bytes.length <= MAX_FILE ? decode(bytes) : '';
     if ((ext === 'qsp' && looksQsp(bytes)) || (r && r.format === 'QSP')) kind = 'qsp';
     else if (/<tw-storydata\b/.test(head)) kind = 'twine';

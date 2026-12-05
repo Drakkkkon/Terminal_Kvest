@@ -37,10 +37,11 @@
   // Любые данные извне (файл, облако) приводим к правильной форме
   function normalize(q) {
     if (!q || !Array.isArray(q.scenes) || !q.scenes.length) throw new Error('В файле нет сцен');
-    var ids = new Map();
+    var ids = new Map(), used = new Set();
     var scenes = q.scenes.map(function (s, i) {
       s = s || {};
-      var id = /^[\w-]{1,40}$/.test(s.id) && !Array.from(ids.values()).includes(s.id) ? s.id : uid();
+      var id = /^[\w-]{1,40}$/.test(s.id) && !used.has(s.id) ? s.id : uid();
+      used.add(id);
       ids.set(String(s.id), id);
       return { id: id, num: i + 1, name: str(s.name, 200) || 'Сцена ' + (i + 1), text: str(s.text), end: s.end === 'win' || s.end === 'lose' ? s.end : '', give: str(s.give, 500).trim(), script: str(s.script, 5000), enemy: str(s.enemy, 100).trim(), weakness: str(s.weakness, 300).trim(), choices: Array.isArray(s.choices) ? s.choices : [] };
     });

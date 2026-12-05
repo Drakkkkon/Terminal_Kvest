@@ -103,9 +103,17 @@ class Downloader {
             byte[] b = a.getAddress();
             boolean privateV6 = b.length == 16 && (b[0] & 0xfe) == 0xfc;                   // fc00::/7
             boolean carrier = b.length == 4 && (b[0] & 255) == 100 && (b[1] & 0xc0) == 64;  // 100.64.0.0/10
-            if (a.isLoopbackAddress() || a.isSiteLocalAddress() || a.isLinkLocalAddress() || a.isAnyLocalAddress() || a.isMulticastAddress() || privateV6 || carrier)
+            boolean reserved = b.length == 4 && (b[0] == 0 || ((b[0] & 255) == 198 && (b[1] & 0xfe) == 18));
+            boolean nat64 = b.length == 16 && b[0] == 0 && b[1] == 100 && (b[2] & 255) == 0xff && (b[3] & 255) == 0x9b && isLocal(b);
+            if (reserved || nat64 || a.isLoopbackAddress() || a.isSiteLocalAddress() || a.isLinkLocalAddress() || a.isAnyLocalAddress() || a.isMulticastAddress() || privateV6 || carrier)
                 throw new IOException("адрес локальной сети");
         }
+    }
+
+    /** Внутри NAT64 спрятан обычный адрес IPv4: локальные не пропускаем. */
+    private static boolean isLocal(byte[] v6) throws UnknownHostException {
+        InetAddress a = InetAddress.getByAddress(new byte[]{v6[12], v6[13], v6[14], v6[15]});
+        return a.isLoopbackAddress() || a.isSiteLocalAddress() || a.isLinkLocalAddress() || a.isAnyLocalAddress();
     }
 
     private static String name(URL url, String disposition) {

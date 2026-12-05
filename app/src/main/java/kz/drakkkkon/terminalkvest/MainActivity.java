@@ -61,6 +61,14 @@ public class MainActivity extends Activity {
                 }
             }
 
+            // страница интерфейса упала (например, кончилась память): открываем заново, а не закрываем приложение
+            @Override
+            public boolean onRenderProcessGone(WebView v, android.webkit.RenderProcessGoneDetail detail) {
+                toast("Не хватило памяти, экран открыт заново");
+                recreate();
+                return true;
+            }
+
             // Мост Android виден только своим страницам: никуда наружу этот WebView не уходит
             @Override
             public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {

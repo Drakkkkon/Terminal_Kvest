@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var VERSION = window.Android ? Android.version() : '1.4.2';
+  var VERSION = window.Android ? Android.version() : '1.4.3';
   var M = window.Model;
   var $ = function (id) { return document.getElementById(id); };
 
@@ -153,6 +153,7 @@
     screen('Терминал Квест', [
       div('', 'Терминал Квест [Версия ' + VERSION + ']', el('br'), 'Редактор текстовых квестов.'),
       el('h2', {}, 'ТЕРМИНАЛ', el('br'), 'КВЕСТ_'),
+      window.OLD_WEBVIEW ? div('box err', OLD_WEBVIEW) : null,
       grow(),
       prompt_('C:\\Квесты', 'dir'),
       div('stack', list),
@@ -814,7 +815,9 @@
       if (!data.quests.some(function (q) { return q.id === 'demo-fight'; }) && !data.del['demo-fight']) data.quests.push(M.demo());
       settings.demoFight = true; save('tk.settings', settings);
     }
-    data.quests.forEach(function (q, i) { data.quests[i] = M.normalize(q); });
+    // испорченный квест не должен оставлять пустой экран: откладываем его, не удаляя
+    data.broken = data.broken || [];
+    data.quests = data.quests.map(function (q) { try { return M.normalize(q); } catch (e) { data.broken.push(q); return null; } }).filter(Boolean);
     flush(); render(); syncNow();
     if (window.Android && settings.autoUpdate !== false) checkUpdate(false);
   });
