@@ -1,6 +1,6 @@
 (function () {
   'use strict';
-  var VERSION = window.Android ? Android.version() : '1.4.4';
+  var VERSION = window.Android ? Android.version() : '1.5.0';
   var M = window.Model;
   var $ = function (id) { return document.getElementById(id); };
 
@@ -66,7 +66,11 @@
     var e = el('div', { id: 'toast', class: 'box', role: 'status', style: 'position:fixed;left:16px;right:16px;top:56px;background:var(--bg);z-index:8;pointer-events:none' }, t);
     document.body.append(e); clearTimeout(toastTimer); toastTimer = setTimeout(function () { e.remove(); }, 2800);
   }
-  function closeModal() { $('modal').hidden = true; $('modal').textContent = ''; delete $('modal').dataset.locked; }
+  var afterModal = null;
+  function closeModal() {
+    $('modal').hidden = true; $('modal').textContent = ''; delete $('modal').dataset.locked;
+    var f = afterModal; afterModal = null; if (f) f();
+  }
   function modal() {
     var m = $('modal'); m.textContent = ''; delete m.dataset.locked;
     m.append(div.apply(null, ['win'].concat(Array.prototype.slice.call(arguments)))); m.hidden = false;
@@ -139,6 +143,7 @@
   function go(r) { route = r; closeModal(); render(); $('view').scrollTop = 0; }
   function screen(title, body, actions) {
     $('title').textContent = title;
+    $('view').classList.toggle('board', route.name === 'board');
     $('view').replaceChildren.apply($('view'), body.flat(Infinity).filter(Boolean));
     $('actions').replaceChildren.apply($('actions'), (actions || []).filter(Boolean));
   }
@@ -362,6 +367,7 @@
     ], [
       btn('< НАЗАД', function () { go({ name: 'main' }); }),
       btn('+ СЦЕНА', function () { var s = M.scene(q.scenes.length + 1); q.scenes.push(s); touch(q); go({ name: 'editor', q: q.id, s: s.id }); }),
+      btn('ЛОГИКА', function () { go({ name: 'board', q: q.id }); }),
       btn('▶ ИГРАТЬ', function () { playQuest(q); }, 'pri'),
       btn('МЕНЮ', function () { questMenu(q); })
     ]);
@@ -520,6 +526,33 @@
     ]);
   }
 
+  // удаление сцены: номера в «перейти N» сдвигаются вместе со сценами
+  function removeScene(q, s) {
+    q.scenes = q.scenes.filter(function (x) { return x !== s; });
+    q.scenes.forEach(function (x) {
+      x.script = Script.renumber(x.script, s.num);
+      x.choices.forEach(function (c) { if (c.to === s.id) c.to = ''; c.script = Script.renumber(c.script, s.num); });
+    });
+    if (q.start === s.id) q.start = q.scenes[0].id;
+    M.renumber(q); touch(q);
+  }
+
+  // ---------- доска логики ----------
+  var helpSeen = false;
+  function boardScreen() {
+    var q = quest(); if (!q) return go({ name: 'main' });
+    var b = Board.view(q, {
+      M: M, Script: Script, el: el, div: div, btn: btn, field: field, fold: fold, scriptBox: scriptBox,
+      modal: modal, closeModal: closeModal, ask: ask, toast: toast, touch: touch, removeScene: removeScene,
+      afterModal: function (f) { afterModal = f; },
+      openEditor: function (id) { go({ name: 'editor', q: q.id, s: id }); },
+      back: function () { go({ name: 'scenes', q: q.id }); },
+      seenHelp: function () { return helpSeen || settings.boardHelp; },
+      markHelp: function () { helpSeen = true; settings.boardHelp = true; save('tk.settings', settings); }
+    });
+    screen('Логика — ' + q.name, [b.node], b.actions);
+  }
+
   function editor() {
     var q = quest(), s = q && q.scenes.find(function (x) { return x.id === route.s; });
     if (!s) return go({ name: 'scenes', q: route.q });
@@ -559,15 +592,7 @@
       s.end ? null : [div('dim', 'ВЫБОРЫ ИГРОКА'), choices, btn('+ ДОБАВИТЬ ВЫБОР', function () { s.choices.push({ text: '', to: '', need: '', if: '', script: '', flee: false }); redraw(); }, 'dash')],
       q.start === s.id ? div('accent', 'Это стартовая сцена.') : btn('Сделать стартовой', function () { q.start = s.id; redraw(); }),
       q.scenes.length > 1 ? btn('Удалить сцену', function () {
-        ask('Удалить сцену «' + s.name + '»?', 'Удалить', function () {
-          q.scenes = q.scenes.filter(function (x) { return x !== s; });
-          q.scenes.forEach(function (x) {
-            x.script = Script.renumber(x.script, s.num);
-            x.choices.forEach(function (c) { if (c.to === s.id) c.to = ''; c.script = Script.renumber(c.script, s.num); });
-          });
-          if (q.start === s.id) q.start = q.scenes[0].id;
-          M.renumber(q); touch(q); go({ name: 'scenes', q: q.id });
-        });
+        ask('Удалить сцену «' + s.name + '»?', 'Удалить', function () { removeScene(q, s); go({ name: 'scenes', q: q.id }); });
       }, 'danger') : null
     ], [
       btn('< СЦЕНЫ', function () { go({ name: 'scenes', q: q.id }); }),
@@ -797,7 +822,7 @@
     ], [btn('< НАЗАД', function () { go({ name: 'main' }); })]);
   }
 
-  function render() { Pictures.forget($('view')); ({ main: main, scenes: scenes, editor: editor, play: play, items: itemsScreen, pictures: picturesScreen, engine: engineScreen, settings: settingsScreen, catalog: catalog, site: site })[route.name](); }
+  function render() { Pictures.forget($('view')); ({ main: main, scenes: scenes, editor: editor, play: play, items: itemsScreen, pictures: picturesScreen, board: boardScreen, engine: engineScreen, settings: settingsScreen, catalog: catalog, site: site })[route.name](); }
 
   // Кнопка «Назад» на телефоне: true — обработали сами
   window.appBack = function () {
@@ -807,7 +832,7 @@
     }
     if (route.name === 'engine') stopLive();
     if (route.name === 'main') return false;
-    go(route.name === 'editor' || route.name === 'play' || route.name === 'items' || route.name === 'pictures' || route.name === 'engine' ? { name: 'scenes', q: route.q } : { name: route.name === 'site' ? 'catalog' : route.name === 'catalog' ? 'settings' : 'main' });
+    go(route.name === 'editor' || route.name === 'play' || route.name === 'items' || route.name === 'pictures' || route.name === 'board' || route.name === 'engine' ? { name: 'scenes', q: route.q } : { name: route.name === 'site' ? 'catalog' : route.name === 'catalog' ? 'settings' : 'main' });
     return true;
   };
 

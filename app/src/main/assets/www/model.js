@@ -7,7 +7,7 @@
   function scene(num, name, text) { return { id: uid(), num: num, name: name || 'Новая сцена', text: text || '', end: '', give: '', script: '', enemy: '', weakness: '', bg: '', who: '', choices: [] }; }
   function quest(name) {
     var s = scene(1, 'Начало', '');
-    return { id: uid(), name: name || 'Новый квест', updated: Date.now(), start: s.id, scenes: [s], items: [], pictures: [], original: '' };
+    return { id: uid(), name: name || 'Новый квест', updated: Date.now(), start: s.id, scenes: [s], items: [], pictures: [], notes: [], original: '' };
   }
 
   // ширина и высота PNG или JPEG из самого файла; null, если это не они
@@ -34,6 +34,8 @@
     return !!s && s.w > 0 && s.h > 0 && s.w <= 1200 && s.h <= 1200;
   }
 
+  var coord = function (v) { return typeof v === 'number' && isFinite(v) ? Math.max(-50000, Math.min(50000, Math.round(v))) : null; };
+
   // Любые данные извне (файл, облако) приводим к правильной форме
   function normalize(q) {
     if (!q || !Array.isArray(q.scenes) || !q.scenes.length) throw new Error('В файле нет сцен');
@@ -43,7 +45,10 @@
       var id = /^[\w-]{1,40}$/.test(s.id) && !used.has(s.id) ? s.id : uid();
       used.add(id);
       ids.set(String(s.id), id);
-      return { id: id, num: i + 1, name: str(s.name, 200) || 'Сцена ' + (i + 1), text: str(s.text), end: s.end === 'win' || s.end === 'lose' ? s.end : '', give: str(s.give, 500).trim(), script: str(s.script, 5000), enemy: str(s.enemy, 100).trim(), weakness: str(s.weakness, 300).trim(), choices: Array.isArray(s.choices) ? s.choices : [] };
+      var out = { id: id, num: i + 1, name: str(s.name, 200) || 'Сцена ' + (i + 1), text: str(s.text), end: s.end === 'win' || s.end === 'lose' ? s.end : '', give: str(s.give, 500).trim(), script: str(s.script, 5000), enemy: str(s.enemy, 100).trim(), weakness: str(s.weakness, 300).trim(), choices: Array.isArray(s.choices) ? s.choices : [] };
+      // место карточки на доске логики
+      if (coord(s.x) != null && coord(s.y) != null) { out.x = coord(s.x); out.y = coord(s.y); }
+      return out;
     });
     scenes.forEach(function (s) {
       s.choices = s.choices.map(function (c) { c = c || {}; return { text: str(c.text, 500), to: ids.get(String(c.to)) || '', need: str(c.need, 500).trim(), if: str(c.if, 500).trim(), script: str(c.script, 5000), flee: !!c.flee }; });
@@ -61,10 +66,18 @@
       s.bg = have.has(raw.bg) ? raw.bg : ''; s.who = have.has(raw.who) ? raw.who : '';
     });
     var items = (Array.isArray(q.items) ? q.items : []).slice(0, 500).map(function (i) { i = i || {}; return { name: str(i.name, 100), weapon: !!i.weapon, info: str(i.info, 1000) }; });
+    var notes = [], noteIds = new Set();
+    (Array.isArray(q.notes) ? q.notes : []).slice(0, 200).forEach(function (n) {
+      n = n || {};
+      var id = /^[\w-]{1,40}$/.test(n.id) && !noteIds.has(n.id) ? n.id : uid();
+      noteIds.add(id);
+      notes.push({ id: id, x: coord(n.x) || 0, y: coord(n.y) || 0, text: str(n.text, 1000) });
+    });
     var original = /^(qsp|urq|ink|twine)$/.test(q.original) ? q.original : '';
     return {
       items: items,
       pictures: pictures,
+      notes: notes,
       original: original,
       id: /^[\w-]{1,40}$/.test(q.id) && q.id !== '__proto__' ? q.id : uid(),
       name: str(q.name, 200) || 'Квест без названия',
