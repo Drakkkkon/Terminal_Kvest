@@ -1,400 +1,400 @@
-12-31 12:40:06.771 I/AndroidRuntime( 6448): Using default boot image
-12-31 12:40:06.771 I/AndroidRuntime( 6448): Leaving lock profiling enabled
-12-31 12:40:06.832 D/nativeloader( 6448): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-31 12:40:06.859 D/AndroidRuntime( 6448): Calling main entry com.android.commands.uiautomator.Launcher
-12-31 12:40:07.887 D/AndroidRuntime( 6448): Shutting down VM
-12-31 12:40:08.455 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{b08fed0 com.google.android.contacts/10153} BLOCKED
-12-31 12:40:09.327 D/ActivityManager(  519): freezing 1749 com.google.android.youtube
-12-31 12:40:10.962 D/AndroidRuntime( 6490): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-31 12:40:10.966 I/AndroidRuntime( 6490): Using default boot image
-12-31 12:40:10.966 I/AndroidRuntime( 6490): Leaving lock profiling enabled
-12-31 12:40:11.030 D/nativeloader( 6490): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-31 12:40:11.089 D/AndroidRuntime( 6490): Calling main entry com.android.commands.uiautomator.Launcher
-12-31 12:40:12.118 D/AndroidRuntime( 6490): Shutting down VM
-12-31 12:40:15.377 D/AndroidRuntime( 6520): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-31 12:40:15.381 I/AndroidRuntime( 6520): Using default boot image
-12-31 12:40:15.381 I/AndroidRuntime( 6520): Leaving lock profiling enabled
-12-31 12:40:15.440 D/nativeloader( 6520): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-31 12:40:15.467 D/AndroidRuntime( 6520): Calling main entry com.android.commands.uiautomator.Launcher
-12-31 12:40:16.502 D/AndroidRuntime( 6520): Shutting down VM
-12-31 12:40:18.414 D/AndroidRuntime( 6540): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-31 12:40:18.418 I/AndroidRuntime( 6540): Using default boot image
-12-31 12:40:18.418 I/AndroidRuntime( 6540): Leaving lock profiling enabled
-12-31 12:40:18.478 D/nativeloader( 6540): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-31 12:40:18.521 D/AndroidRuntime( 6540): Calling main entry com.android.commands.uiautomator.Launcher
-12-31 12:40:18.707 D/ActivityManager(  519): freezing 2029 com.google.android.as.oss
-12-31 12:40:19.557 D/AndroidRuntime( 6540): Shutting down VM
-12-31 12:40:21.481 D/AndroidRuntime( 6559): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-31 12:40:21.485 I/AndroidRuntime( 6559): Using default boot image
-12-31 12:40:21.485 I/AndroidRuntime( 6559): Leaving lock profiling enabled
-12-31 12:40:21.544 D/nativeloader( 6559): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-31 12:40:21.572 D/AndroidRuntime( 6559): Calling main entry com.android.commands.uiautomator.Launcher
-12-31 12:40:22.606 D/AndroidRuntime( 6559): Shutting down VM
-12-31 12:40:24.565 D/AndroidRuntime( 6584): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-31 12:40:24.569 I/AndroidRuntime( 6584): Using default boot image
-12-31 12:40:24.569 I/AndroidRuntime( 6584): Leaving lock profiling enabled
-12-31 12:40:24.629 D/nativeloader( 6584): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-31 12:40:24.657 D/AndroidRuntime( 6584): Calling main entry com.android.commands.uiautomator.Launcher
-12-31 12:40:25.699 D/AndroidRuntime( 6584): Shutting down VM
-12-31 12:40:26.607 D/ActivityManager(  519): sync unfroze 3121 com.google.android.gms.unstable for 6
-12-31 12:40:26.863 D/ActivityManager(  519): sync unfroze 4032 com.google.android.rkpdapp for 6
-12-31 12:40:27.635 D/AndroidRuntime( 6654): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-31 12:40:27.639 I/AndroidRuntime( 6654): Using default boot image
-12-31 12:40:27.639 I/AndroidRuntime( 6654): Leaving lock profiling enabled
-12-31 12:40:27.703 D/nativeloader( 6654): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-31 12:40:27.729 D/AndroidRuntime( 6654): Calling main entry com.android.commands.uiautomator.Launcher
-12-31 12:40:27.820 D/ActivityManager(  519): freezing 2262 com.google.android.contacts
-12-31 12:40:27.941 D/ActivityManager(  519): sync unfroze 2262 com.google.android.contacts for 6
-12-31 12:40:28.804 D/AndroidRuntime( 6654): Shutting down VM
-12-31 12:40:29.910 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{a20490d com.google.android.contacts/10153} BLOCKED
-12-31 12:40:30.730 D/AndroidRuntime( 6675): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-31 12:40:30.734 I/AndroidRuntime( 6675): Using default boot image
-12-31 12:40:30.734 I/AndroidRuntime( 6675): Leaving lock profiling enabled
-12-31 12:40:30.792 D/nativeloader( 6675): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-31 12:40:30.819 D/AndroidRuntime( 6675): Calling main entry com.android.commands.uiautomator.Launcher
-12-31 12:40:31.854 D/AndroidRuntime( 6675): Shutting down VM
-12-31 12:40:33.767 D/AndroidRuntime( 6695): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-31 12:40:33.770 I/AndroidRuntime( 6695): Using default boot image
-12-31 12:40:33.770 I/AndroidRuntime( 6695): Leaving lock profiling enabled
-12-31 12:40:33.829 D/nativeloader( 6695): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-31 12:40:33.858 D/AndroidRuntime( 6695): Calling main entry com.android.commands.uiautomator.Launcher
-12-31 12:40:34.882 D/AndroidRuntime( 6695): Shutting down VM
-12-31 12:40:36.809 D/AndroidRuntime( 6714): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-31 12:40:36.814 I/AndroidRuntime( 6714): Using default boot image
-12-31 12:40:36.814 I/AndroidRuntime( 6714): Leaving lock profiling enabled
-12-31 12:40:36.882 D/nativeloader( 6714): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-31 12:40:36.911 D/ActivityManager(  519): freezing 4032 com.google.android.rkpdapp
-12-31 12:40:36.933 D/AndroidRuntime( 6714): Calling main entry com.android.commands.uiautomator.Launcher
-12-31 12:40:37.487 D/ActivityManager(  519): freezing 3121 com.google.android.gms.unstable
-12-31 12:40:37.971 D/AndroidRuntime( 6714): Shutting down VM
-12-31 12:40:39.885 D/AndroidRuntime( 6776): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-31 12:40:39.889 I/AndroidRuntime( 6776): Using default boot image
-12-31 12:40:39.889 I/AndroidRuntime( 6776): Leaving lock profiling enabled
-12-31 12:40:39.931 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{7fbeba0 com.google.android.contacts/10153} BLOCKED
-12-31 12:40:39.960 D/nativeloader( 6776): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-31 12:40:39.998 D/AndroidRuntime( 6776): Calling main entry com.android.commands.uiautomator.Launcher
-12-31 12:40:41.194 D/AndroidRuntime( 6776): Shutting down VM
-12-31 12:40:43.180 D/AndroidRuntime( 6808): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-31 12:40:43.184 I/AndroidRuntime( 6808): Using default boot image
-12-31 12:40:43.184 I/AndroidRuntime( 6808): Leaving lock profiling enabled
-12-31 12:40:43.244 D/nativeloader( 6808): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-31 12:40:43.271 D/AndroidRuntime( 6808): Calling main entry com.android.commands.uiautomator.Launcher
-12-31 12:40:44.310 D/AndroidRuntime( 6808): Shutting down VM
-12-31 12:40:46.232 D/AndroidRuntime( 6827): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-31 12:40:46.236 I/AndroidRuntime( 6827): Using default boot image
-12-31 12:40:46.236 I/AndroidRuntime( 6827): Leaving lock profiling enabled
-12-31 12:40:46.296 D/nativeloader( 6827): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-31 12:40:46.325 D/AndroidRuntime( 6827): Calling main entry com.android.commands.uiautomator.Launcher
-12-31 12:40:47.361 D/AndroidRuntime( 6827): Shutting down VM
-12-31 12:40:49.280 D/AndroidRuntime( 6846): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-31 12:40:49.284 I/AndroidRuntime( 6846): Using default boot image
-12-31 12:40:49.284 I/AndroidRuntime( 6846): Leaving lock profiling enabled
-12-31 12:40:49.342 D/nativeloader( 6846): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-31 12:40:49.370 D/AndroidRuntime( 6846): Calling main entry com.android.commands.uiautomator.Launcher
-12-31 12:40:50.395 D/AndroidRuntime( 6846): Shutting down VM
-12-31 12:40:52.309 D/AndroidRuntime( 6865): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-31 12:40:52.313 I/AndroidRuntime( 6865): Using default boot image
-12-31 12:40:52.313 I/AndroidRuntime( 6865): Leaving lock profiling enabled
-12-31 12:40:52.372 D/nativeloader( 6865): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-31 12:40:52.399 D/AndroidRuntime( 6865): Calling main entry com.android.commands.uiautomator.Launcher
-12-31 12:40:53.442 D/AndroidRuntime( 6865): Shutting down VM
-12-31 12:40:56.471 D/WindowManagerShell(  838): onActivityRestartAttempt: ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
-12-31 12:40:56.471 I/ActivityTaskManager(  519): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=3
-12-31 12:40:56.491 D/ActivityManager(  519): freezing 2262 com.google.android.contacts
-12-31 12:40:59.484 W/ActivityTaskManager(  519): callingPackage for (uid=2000, pid=6902) has no WPC
-12-31 12:40:59.488 V/SplashScreenExceptionList(  519): SplashScreen checking exception for package kz.drakkkkon.terminalkvest (target sdk:35) -> false
-12-31 12:40:59.498 I/ActivityTaskManager(  519): START u0 {flg=0x10000000 cmp=kz.drakkkkon.terminalkvest/.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
-12-31 12:40:59.503 V/WindowManagerShell(  838): Transition requested: android.os.BinderProxy@2e978e7 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=kz.drakkkkon.terminalkvest/.MainActivity } baseActivity=ComponentInfo{kz.drakkkkon.terminalkvest/kz.drakkkkon.terminalkvest.MainActivity} topActivity=ComponentInfo{kz.drakkkkon.terminalkvest/kz.drakkkkon.terminalkvest.MainActivity} origActivity=null realActivity=ComponentInfo{kz.drakkkkon.terminalkvest/kz.drakkkkon.terminalkvest.MainActivity} numActivities=1 lastActiveTime=196365 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@9e90c94} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{887a33d kz.drakkkkon.terminalkvest.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-12-31 12:40:59.523 D/CoreBackPreview(  519): Window{23cd81 u0 Splash Screen kz.drakkkkon.terminalkvest}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@33c3014, mPriority=0, mIsAnimationCallback=false}
-12-31 12:40:59.524 I/ActivityManager(  519): Start proc 6906:kz.drakkkkon.terminalkvest/u0a192 for next-top-activity {kz.drakkkkon.terminalkvest/kz.drakkkkon.terminalkvest.MainActivity}
-12-31 12:40:59.644 V/WindowManager(  519): Sent Transition #11 createdAt=12-31 12:40:59.485 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=kz.drakkkkon.terminalkvest/.MainActivity } baseActivity=ComponentInfo{kz.drakkkkon.terminalkvest/kz.drakkkkon.terminalkvest.MainActivity} topActivity=ComponentInfo{kz.drakkkkon.terminalkvest/kz.drakkkkon.terminalkvest.MainActivity} origActivity=null realActivity=ComponentInfo{kz.drakkkkon.terminalkvest/kz.drakkkkon.terminalkvest.MainActivity} numActivities=1 lastActiveTime=196365 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{930abfe Task{3fcd65a #10 type=standard I=kz.drakkkkon.terminalkvest/.MainActivity}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{294cf5f kz.drakkkkon.terminalkvest.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
-12-31 12:40:59.645 V/WindowManager(  519):     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
-12-31 12:40:59.645 V/WindowManager(  519):     info={id=11 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{930abfe Task{3fcd65a #10 type=standard I=kz.drakkkkon.terminalkvest/.MainActivity}}} m=OPEN f=NONE leash=Surface(name=Task=10)/@0x11fd6b2 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 2560, 1600) d=0},{WCT{RemoteToken{d30bc2d Task{19fe4af #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x17a3b34 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 2560, 1600) d=0}]}
-12-31 12:40:59.691 V/WindowManagerShell(  838): onTransitionReady android.os.BinderProxy@2e978e7: {id=11 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@b2c2c4} m=OPEN f=NONE leash=Surface(name=Task=10)/@0x7657371 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 2560, 1600) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@b0cd5ad} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x9c4c556 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 2560, 1600) d=0}]}
-12-31 12:40:59.692 V/WindowManagerShell(  838): Playing animation for (#11)android.os.BinderProxy@2e978e7@0
-12-31 12:40:59.692 V/WindowManagerShell(  838):  try handler com.android.wm.shell.transition.DefaultMixedHandler@f41e492
-12-31 12:40:59.692 V/WindowManagerShell(  838):  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@d9efe63
-12-31 12:40:59.692 V/WindowManagerShell(  838):  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@1c6aa60
-12-31 12:40:59.692 V/WindowManagerShell(  838):  try handler com.android.wm.shell.recents.RecentsTransitionHandler@fbffb19
-12-31 12:40:59.692 V/WindowManagerShell(  838):  try handler com.android.wm.shell.pip.PipTransition@195b7de
-12-31 12:40:59.692 V/WindowManagerShell(  838):  try handler com.android.wm.shell.splitscreen.StageCoordinator@e791dbf
-12-31 12:40:59.692 V/WindowManagerShell(  838):  try handler com.android.wm.shell.transition.RemoteTransitionHandler@15c0c8c
-12-31 12:40:59.692 V/WindowManagerShell(  838): Transition doesn't have explicit remote, search filters for match for {id=11 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@b2c2c4} m=OPEN f=NONE leash=Surface(name=Task=10)/@0x7657371 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 2560, 1600) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@b0cd5ad} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x9c4c556 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 2560, 1600) d=0}]}
-12-31 12:40:59.693 V/WindowManagerShell(  838):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@4e63a1f, appThread = android.app.IApplicationThread$Stub$Proxy@eb6616c, debugName = LauncherToDream }}
-12-31 12:40:59.693 V/WindowManagerShell(  838):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@ade9335, appThread = android.app.IApplicationThread$Stub$Proxy@19d03ca, debugName = QuickstepLaunchHome }}
-12-31 12:40:59.693 V/WindowManagerShell(  838):  Delegate animation for #11 to null
-12-31 12:40:59.693 V/WindowManagerShell(  838):  try handler com.android.wm.shell.transition.DefaultTransitionHandler@c2cf451
-12-31 12:40:59.693 V/WindowManagerShell(  838): start default transition animation, info = {id=11 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@b2c2c4} m=OPEN f=NONE leash=Surface(name=Task=10)/@0x7657371 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 2560, 1600) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@b0cd5ad} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x9c4c556 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 2560, 1600) d=0}]}
-12-31 12:40:59.694 V/WindowManagerShell(  838): loadAnimation: anim=android.view.animation.AnimationSet@623cc73 animAttr=0x13 type=OPEN isEntrance=false
-12-31 12:40:59.694 V/WindowManagerShell(  838): loadAnimation: anim=android.view.animation.AnimationSet@5e4bccf animAttr=0x12 type=OPEN isEntrance=true
-12-31 12:40:59.694 V/WindowManagerShell(  838):  animated by com.android.wm.shell.transition.DefaultTransitionHandler@c2cf451
-12-31 12:40:59.709 V/WindowManagerShell(  838): Transition animation finished (aborted=false), notifying core (#11)android.os.BinderProxy@2e978e7@0
-12-31 12:40:59.714 V/WindowManager(  519): Finish Transition #11: created at 12-31 12:40:59.485 collect-started=0.023ms request-sent=11.892ms started=19.913ms ready=150.235ms sent=157.976ms finished=228.462ms
-12-31 12:40:59.715 V/WindowManagerShell(  838): Track 0 became idle
-12-31 12:40:59.716 V/WindowManagerShell(  838): All active transition animations finished
-12-31 12:40:59.908 W/ziparchive( 6906): Unable to open '/data/app/~~P1sieLIc51aaTQG6BmAThA==/kz.drakkkkon.terminalkvest-rRY6IUuE-HKKY5mL9aJYhw==/base.dm': No such file or directory
-12-31 12:40:59.909 W/ziparchive( 6906): Unable to open '/data/app/~~P1sieLIc51aaTQG6BmAThA==/kz.drakkkkon.terminalkvest-rRY6IUuE-HKKY5mL9aJYhw==/base.dm': No such file or directory
-12-31 12:40:59.912 D/nativeloader( 6906): Configuring clns-6 for other apk /data/app/~~P1sieLIc51aaTQG6BmAThA==/kz.drakkkkon.terminalkvest-rRY6IUuE-HKKY5mL9aJYhw==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~P1sieLIc51aaTQG6BmAThA==/kz.drakkkkon.terminalkvest-rRY6IUuE-HKKY5mL9aJYhw==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/kz.drakkkkon.terminalkvest
-12-31 12:40:59.944 V/GraphicsEnvironment( 6906): ANGLE GameManagerService for kz.drakkkkon.terminalkvest: false
-12-31 12:40:59.944 V/GraphicsEnvironment( 6906): kz.drakkkkon.terminalkvest is not listed in per-application setting
-12-31 12:40:59.951 I/ActivityManager(  519): Flag disabled. Ignoring finishAttachApplication from uid: 10192. pid: 6906
-12-31 12:40:59.983 D/ActivityManager(  519): freezing 840 com.google.android.permissioncontroller
-12-31 12:41:00.040 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{33c1a82 com.android.cts.priv.ctsshim/10170} BLOCKED
-12-31 12:41:00.040 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{3371593 com.google.android.youtube/10139} BLOCKED
-12-31 12:41:00.040 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{f49e494 com.android.internal.display.cutout.emulation.corner/10025} BLOCKED
-12-31 12:41:00.040 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{4939b3d com.android.internal.display.cutout.emulation.double/10048} BLOCKED
-12-31 12:41:00.040 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{891808e com.google.android.googlequicksearchbox/10132} BLOCKED
-12-31 12:41:00.040 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{9b929d0 com.google.android.onetimeinitializer/10126} BLOCKED
-12-31 12:41:00.040 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{5745dc9 com.google.android.ext.shared/10101} BLOCKED
-12-31 12:41:00.040 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{62ab600 com.android.internal.systemui.navbar.gestural_wide_back/10007} BLOCKED
-12-31 12:41:00.040 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{9955cce com.android.virtualmachine.res/10186} BLOCKED
-12-31 12:41:00.040 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{c3377ef com.google.android.federatedcompute/10172} BLOCKED
-12-31 12:41:00.040 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{eded5df com.android.managedprovisioning.auto_generated_rro_product__/10024} BLOCKED
-12-31 12:41:00.040 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{385322c com.android.carrierconfig.auto_generated_rro_vendor__/10078} BLOCKED
-12-31 12:41:00.040 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{f07f4f5 com.android.systemui.emulation.pixel_3_xl/10034} BLOCKED
-12-31 12:41:00.040 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{d84228a com.android.systemui.emulation.pixel_4_xl/10059} BLOCKED
-12-31 12:41:00.040 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{484f0fb com.android.systemui.emulation.pixel_fold/10009} BLOCKED
-12-31 12:41:00.040 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{b294518 com.android.simappdialog.auto_generated_rro_product__/10030} BLOCKED
-12-31 12:41:00.040 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{24f12fc com.android.htmlviewer/10114} BLOCKED
-12-31 12:41:00.040 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{e5c0d85 com.google.android.health.connect.backuprestore/10191} BLOCKED
-12-31 12:41:00.040 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{6a7a1d7 com.android.systemui.auto_generated_rro_product__/10031} BLOCKED
-12-31 12:41:00.040 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{137a282 com.google.android.apps.messaging/10130} BLOCKED
-12-31 12:41:00.040 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{fe9a40b com.google.android.soundpicker/10137} BLOCKED
-12-31 12:41:00.040 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{c5e78e2 com.google.android.marvin.talkbackoverlay/10077} BLOCKED
-12-31 12:41:00.040 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{1f862e8 com.google.android.configupdater/10129} BLOCKED
-12-31 12:41:00.040 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{e579f30 com.android.internal.emulation.pixel_3a_xl/10044} BLOCKED
-12-31 12:41:00.040 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{cef97a9 com.android.internal.emulation.pixel_6_pro/10018} BLOCKED
-12-31 12:41:00.040 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{7ef412e com.android.internal.emulation.pixel_7_pro/10004} BLOCKED
-12-31 12:41:00.040 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{e4ef4cf com.android.internal.emulation.pixel_8_pro/10058} BLOCKED
-12-31 12:41:00.040 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{d4f7e5c com.android.internal.emulation.pixel_3a/10053} BLOCKED
-12-31 12:41:00.040 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{a810565 com.android.internal.emulation.pixel_4a/10011} BLOCKED
-12-31 12:41:00.040 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{9b2423a com.android.internal.emulation.pixel_6a/10023} BLOCKED
-12-31 12:41:00.042 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{3f00eeb com.android.internal.emulation.pixel_7a/10033} BLOCKED
-12-31 12:41:00.042 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{6842448 com.google.android.overlay.googlewebview/10049} BLOCKED
-12-31 12:41:00.042 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{c54fd01 com.google.android.hotspot2.osulogin/10182} BLOCKED
-12-31 12:41:00.042 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{50c37a6 com.android.simappdialog/10112} BLOCKED
-12-31 12:41:00.042 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{43eaec7 com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
-12-31 12:41:00.042 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{cdb3cf4 com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
-12-31 12:41:00.042 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{ea37c1d com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
-12-31 12:41:00.042 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{32cf404 com.android.camera2/10145} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{1ed7063 com.android.systemui.auto_generated_rro_vendor__/10076} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{f8c75e7 com.google.android.deskclock/10152} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{880bd19 com.android.internal.systemui.navbar.twobutton/10020} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{36d3268 com.google.android.as/10125} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{96cfc2c com.google.android.gm/10141} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{e3cafbf com.android.internal.systemui.navbar.gestural_extra_wide_back/10045} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{a1d368c com.android.systemui.emulation.pixel_3/10015} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{15711d5 com.android.systemui.emulation.pixel_4/10037} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{93fadea com.android.systemui.emulation.pixel_5/10071} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{41688db com.android.systemui.emulation.pixel_6/10074} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{fad2f78 com.android.systemui.emulation.pixel_7/10072} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{3f651 com.android.systemui.emulation.pixel_8/10070} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{a62beb6 com.android.nfc.auto_generated_rro_product__/10027} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{d93683d com.android.printspooler/10105} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{841cb24 com.android.emergency.auto_generated_rro_product__/10041} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{1c0a68d com.google.android.connectivity.resources.goldfish.overlay/10079} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{db42832 com.android.dreams.basic/10103} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{f4b3853 com.google.android.networkstack.tethering.emulator/10022} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{1627590 com.android.providers.settings.auto_generated_rro_product__/10002} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{2a08983 com.google.android.as.oss/10122} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{516ee8e com.android.traceur.auto_generated_rro_product__/10005} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{1a82d71 com.google.android.devicelockcontroller/10183} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{692a700 com.google.android.dialer/10128} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{74706af com.android.internal.emulation.pixel_3/10046} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{7a15abc com.android.internal.emulation.pixel_4/10060} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{2c11a45 com.android.internal.emulation.pixel_5/10012} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{897659a com.android.internal.emulation.pixel_6/10038} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{8875ecb com.android.internal.emulation.pixel_7/10067} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{c8766a8 com.android.internal.emulation.pixel_8/10039} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{5534b39 com.google.android.captiveportallogin/10115} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{c78957e com.android.musicfx/10088} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{a583adf com.google.android.apps.docs/10155} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{e6df25 com.google.android.apps.maps/10154} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{fb332c com.google.android.modulemetadata/10146} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{49461f5 com.google.android.markup/10135} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{6150df2 com.android.providers.settings.auto_generated_rro_vendor__/10080} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{8d9f756 com.google.android.rkpdapp/10184} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{7fbeba0 com.google.android.contacts/10153} BLOCKED
-12-31 12:41:00.045 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{94ebbf9 com.android.server.telecom.auto_generated_rro_product__/10032} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{f62173e com.google.android.overlay.googleconfig/10055} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{eafa5fb com.android.chrome/10149} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{64eeaec com.android.bips.auto_generated_rro_product__/10035} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{7e5618 com.google.android.apps.customization.pixel/10144} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{2962871 com.google.android.tag/10082} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{69190bb com.google.android.overlay.permissioncontroller/10003} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{2a7d656 com.google.android.partnersetup/10124} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{148a6d7 com.google.android.apps.wallpaper.nexus/10147} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{ebbc4 com.google.android.apps.nexuslauncher/10169} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{113daad com.google.android.nearby.halfsheet/10175} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{b3e7d97 com.android.theme.font.notoserifsource/10066} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{e301e2 com.google.android.safetycenter.resources/10178} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{f986f6d com.android.internal.display.cutout.emulation.waterfall/10040} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{128d7a2 com.android.internal.systemui.navbar.transparent/10029} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{206d973 com.google.android.connectivity.resources/10174} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{7d7fbf0 com.android.providers.contacts.auto_generated_rro_product__/10019} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{51dd030 com.google.android.feedback/10164} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{84074a9 com.google.android.printservice.recommendation/10110} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{ab35a2e com.google.android.apps.photos/10140} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{427ad7a com.google.android.calendar/10142} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{16b99cf com.google.android.documentsui/10098} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{ced1f25 com.android.systemui.emulation.pixel_3a_xl/10021} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{c11b8fa com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{5441eab com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{29b5908 com.android.systemui.emulation.pixel_8_pro/10001} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{8c7bf5c com.google.mainline.telemetry/10151} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{326ac6 com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{682b265 com.android.providers.partnerbookmarks/10100} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{71eeb3a com.android.wallpaper.livepicker/10090} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{3c10ddd com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{15a6d52 com.android.phone.auto_generated_rro_vendor__/10081} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{cb203eb com.google.mainline.adservices/10136} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{7bf7548 com.android.imsserviceentitlement/10117} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{ff10fe1 com.google.android.healthconnect.controller/10190} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{58e0c9e com.android.internal.emulation.pixel_2_xl/10016} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{587b37f com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{6b24f4c com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{edd1b95 com.android.internal.emulation.pixel_fold/10006} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{5808106 com.android.bookmarkprovider/10113} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{d6e089b com.google.android.overlay.pixelconfigcommon/10014} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{15b1438 com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{f40dc11 com.android.systemui.emulation.pixel_3a/10013} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{7d11176 com.android.systemui.emulation.pixel_4a/10000} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{e9a9377 com.android.systemui.emulation.pixel_6a/10042} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{5c93be4 com.android.systemui.emulation.pixel_7a/10017} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{206742b com.google.android.settings.intelligence/10118} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{dab4984 com.google.android.projection.gearhead/10123} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{faaf3c7 com.google.android.uwb.resources/10188} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{fa370da com.android.cts.ctsshim/10171} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{4fa9df4 com.google.android.wifi.resources/10180} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{98dc91d com.google.android.wifi.dialog/10181} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{e13a792 com.google.android.apps.wallpaper/10159} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{8590563 com.google.android.odad/10121} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{c3a7a6f com.android.settings.auto_generated_rro_product__/10028} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{70e237c com.android.internal.systemui.navbar.gestural/10051} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{8e5a765 com.google.android.apps.youtube.music/10156} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{b1da560 com.android.bluetoothmidiservice/10107} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{99e4e8b com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
-12-31 12:41:00.046 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{c42da19 com.google.android.cellbroadcastreceiver/10187} BLOCKED
-12-31 12:41:00.053 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{ed7fb68 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
-12-31 12:41:00.053 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{affeb81 android.auto_generated_rro_product__/10069} BLOCKED
-12-31 12:41:00.053 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{f7ec426 com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
-12-31 12:41:00.053 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{f40aade com.google.android.inputmethod.latin/10143} BLOCKED
-12-31 12:41:00.053 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{4214867 android.auto_generated_rro_vendor__/10075} BLOCKED
-12-31 12:41:00.053 I/AppsFilter(  519): interaction: PackageSetting{37571cd kz.drakkkkon.terminalkvest/10192} -> PackageSetting{84c94bf com.google.android.apps.restore/10120} BLOCKED
-12-31 12:41:00.117 I/cr_VariationsUtils( 6906): Failed reading seed file "/data/user/0/kz.drakkkkon.terminalkvest/app_webview/variations_seed_new"
-12-31 12:41:00.117 I/cr_VariationsUtils( 6906): Failed reading seed file "/data/user/0/kz.drakkkkon.terminalkvest/app_webview/variations_seed"
-12-31 12:41:00.151 I/ActivityManager(  519): Start proc 6934:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {kz.drakkkkon.terminalkvest/org.chromium.content.app.SandboxedProcessService0:0}
-12-31 12:41:00.168 I/cr_WebViewApkApp( 6934): Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
-12-31 12:41:00.169 I/ActivityManager(  519): Flag disabled. Ignoring finishAttachApplication from uid: 99002. pid: 6934
-12-31 12:41:00.176 W/chromium( 6906): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
-12-31 12:41:00.247 D/ActivityManager(  519): sync unfroze 3191 com.google.android.webview:webview_service for 6
-12-31 12:41:00.349 D/CoreBackPreview(  519): Window{395102b u0 kz.drakkkkon.terminalkvest/kz.drakkkkon.terminalkvest.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@8b8a764, mPriority=0, mIsAnimationCallback=false}
-12-31 12:41:00.417 W/ProcessStats(  519): Tracking association SourceState{2a299c9 kz.drakkkkon.terminalkvest/10192 BTop #12522} whose proc state 2 is better than process ProcessState{f4ae5a3 com.google.android.gms.persistent/10131 pkg=com.google.android.gms} proc state 4 (85 skipped)
-12-31 12:41:00.598 W/ziparchive(  519): Unable to open '/data/app/~~P1sieLIc51aaTQG6BmAThA==/kz.drakkkkon.terminalkvest-rRY6IUuE-HKKY5mL9aJYhw==/base.dm': No such file or directory
-12-31 12:41:00.599 I/ActivityTaskManager(  519): Displayed kz.drakkkkon.terminalkvest/.MainActivity for user 0: +1s112ms
-12-31 12:41:00.634 I/ImeTracker(  519): kz.drakkkkon.terminalkvest:107696f1: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
-12-31 12:41:00.634 I/ImeTracker(  519): kz.drakkkkon.terminalkvest:107696f1: onCancelled at PHASE_SERVER_SHOULD_HIDE
-12-31 12:41:00.686 W/InputManager-JNI(  519): Input channel object '23cd81 Splash Screen kz.drakkkkon.terminalkvest (client)' was disposed without first being removed with the input manager!
-12-31 12:41:00.686 D/CoreBackPreview(  519): Window{23cd81 u0 Splash Screen kz.drakkkkon.terminalkvest EXITING}: Setting back callback null
-12-31 12:41:00.696 I/GoogleInputMethodService( 1533): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=kz.drakkkkon.terminalkvest fieldId=0 fieldName=null extras=null}, false)
-12-31 12:41:01.050 D/AndroidRuntime( 6994): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-31 12:41:01.056 I/AndroidRuntime( 6994): Using default boot image
-12-31 12:41:01.056 I/AndroidRuntime( 6994): Leaving lock profiling enabled
-12-31 12:41:01.120 D/nativeloader( 6994): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-31 12:41:01.161 D/AndroidRuntime( 6994): Calling main entry com.android.commands.uiautomator.Launcher
-12-31 12:41:02.837 D/AndroidRuntime( 6994): Shutting down VM
-12-31 12:41:04.832 D/AndroidRuntime( 7022): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-31 12:41:04.836 I/AndroidRuntime( 7022): Using default boot image
-12-31 12:41:04.836 I/AndroidRuntime( 7022): Leaving lock profiling enabled
-12-31 12:41:04.899 D/nativeloader( 7022): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-31 12:41:04.927 D/AndroidRuntime( 7022): Calling main entry com.android.commands.uiautomator.Launcher
-12-31 12:41:05.984 D/AndroidRuntime( 7022): Shutting down VM
-12-31 12:41:06.524 D/ActivityManager(  519): freezing 1847 com.google.process.gapps
-12-31 12:41:06.525 D/ActivityManager(  519): freezing 1536 com.google.android.apps.wellbeing
-12-31 12:41:06.525 D/ActivityManager(  519): freezing 2046 android.process.media
-12-31 12:41:07.901 D/AndroidRuntime( 7041): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-31 12:41:07.905 I/AndroidRuntime( 7041): Using default boot image
-12-31 12:41:07.905 I/AndroidRuntime( 7041): Leaving lock profiling enabled
-12-31 12:41:07.967 D/nativeloader( 7041): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-31 12:41:07.995 D/AndroidRuntime( 7041): Calling main entry com.android.commands.uiautomator.Launcher
-12-31 12:41:08.665 D/ActivityManager(  519): freezing 4408 com.google.android.apps.messaging
-12-31 12:41:09.016 D/AndroidRuntime( 7041): Shutting down VM
-12-31 12:41:10.608 D/ActivityManager(  519): freezing 3191 com.google.android.webview:webview_service
-12-31 12:41:10.933 D/AndroidRuntime( 7060): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-31 12:41:10.937 I/AndroidRuntime( 7060): Using default boot image
-12-31 12:41:10.937 I/AndroidRuntime( 7060): Leaving lock profiling enabled
-12-31 12:41:10.998 D/nativeloader( 7060): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-31 12:41:11.028 D/AndroidRuntime( 7060): Calling main entry com.android.commands.uiautomator.Launcher
-12-31 12:41:12.062 D/AndroidRuntime( 7060): Shutting down VM
-12-31 12:41:13.981 D/AndroidRuntime( 7082): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-31 12:41:13.985 I/AndroidRuntime( 7082): Using default boot image
-12-31 12:41:13.985 I/AndroidRuntime( 7082): Leaving lock profiling enabled
-12-31 12:41:14.046 D/nativeloader( 7082): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-31 12:41:14.073 D/AndroidRuntime( 7082): Calling main entry com.android.commands.uiautomator.Launcher
-12-31 12:41:15.112 D/AndroidRuntime( 7082): Shutting down VM
-12-31 12:41:15.259 W/ProcessStats(  519): Tracking association SourceState{2a299c9 kz.drakkkkon.terminalkvest/10192 BTop #12536} whose proc state 2 is better than process ProcessState{f4ae5a3 com.google.android.gms.persistent/10131 pkg=com.google.android.gms} proc state 4 (17 skipped)
-12-31 12:41:17.033 D/AndroidRuntime( 7101): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-31 12:41:17.037 I/AndroidRuntime( 7101): Using default boot image
-12-31 12:41:17.037 I/AndroidRuntime( 7101): Leaving lock profiling enabled
-12-31 12:41:17.098 D/nativeloader( 7101): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-31 12:41:17.125 D/AndroidRuntime( 7101): Calling main entry com.android.commands.uiautomator.Launcher
-12-31 12:41:18.147 D/AndroidRuntime( 7101): Shutting down VM
-12-31 12:41:20.066 D/AndroidRuntime( 7125): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-31 12:41:20.070 I/AndroidRuntime( 7125): Using default boot image
-12-31 12:41:20.070 I/AndroidRuntime( 7125): Leaving lock profiling enabled
-12-31 12:41:20.131 D/nativeloader( 7125): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-31 12:41:20.158 D/AndroidRuntime( 7125): Calling main entry com.android.commands.uiautomator.Launcher
-12-31 12:41:21.181 D/AndroidRuntime( 7125): Shutting down VM
-12-31 12:41:23.099 D/AndroidRuntime( 7143): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-31 12:41:23.102 I/AndroidRuntime( 7143): Using default boot image
-12-31 12:41:23.103 I/AndroidRuntime( 7143): Leaving lock profiling enabled
-12-31 12:41:23.164 D/nativeloader( 7143): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-31 12:41:23.194 D/AndroidRuntime( 7143): Calling main entry com.android.commands.uiautomator.Launcher
-12-31 12:41:23.223 D/ActivityManager(  519): sync unfroze 4411 com.google.android.gms.ui for 3
-12-31 12:41:23.246 I/ActivityManager(  519): Process com.google.android.gms.ui (pid 4411) has died: cch+65 CEM 
-12-31 12:41:24.221 D/AndroidRuntime( 7143): Shutting down VM
-12-31 12:41:26.145 D/AndroidRuntime( 7165): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-31 12:41:26.149 I/AndroidRuntime( 7165): Using default boot image
-12-31 12:41:26.149 I/AndroidRuntime( 7165): Leaving lock profiling enabled
-12-31 12:41:26.208 D/nativeloader( 7165): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-31 12:41:26.235 D/AndroidRuntime( 7165): Calling main entry com.android.commands.uiautomator.Launcher
-12-31 12:41:27.262 D/AndroidRuntime( 7165): Shutting down VM
-12-31 12:41:27.299 W/ProcessStats(  519): Tracking association SourceState{2a299c9 kz.drakkkkon.terminalkvest/10192 BTop #12574} whose proc state 2 is better than process ProcessState{f4ae5a3 com.google.android.gms.persistent/10131 pkg=com.google.android.gms} proc state 4 (26 skipped)
-12-31 12:41:27.379 D/ActivityManager(  519): sync unfroze 3121 com.google.android.gms.unstable for 6
-12-31 12:41:27.501 D/ActivityManager(  519): sync unfroze 4032 com.google.android.rkpdapp for 6
-12-31 12:41:29.170 D/AndroidRuntime( 7199): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-31 12:41:29.174 I/AndroidRuntime( 7199): Using default boot image
-12-31 12:41:29.174 I/AndroidRuntime( 7199): Leaving lock profiling enabled
-12-31 12:41:29.233 D/nativeloader( 7199): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-31 12:41:29.259 D/AndroidRuntime( 7199): Calling main entry com.android.commands.uiautomator.Launcher
-12-31 12:41:30.284 D/AndroidRuntime( 7199): Shutting down VM
-12-31 12:41:32.191 D/AndroidRuntime( 7218): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-31 12:41:32.194 I/AndroidRuntime( 7218): Using default boot image
-12-31 12:41:32.194 I/AndroidRuntime( 7218): Leaving lock profiling enabled
-12-31 12:41:32.253 D/nativeloader( 7218): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-31 12:41:32.280 D/AndroidRuntime( 7218): Calling main entry com.android.commands.uiautomator.Launcher
-12-31 12:41:33.274 D/ActivityManager(  519): freezing 1742 android.process.acore
-12-31 12:41:33.275 D/ActivityManager(  519): freezing 1745 com.google.process.gservices
-12-31 12:41:33.305 D/AndroidRuntime( 7218): Shutting down VM
-12-31 12:41:35.219 D/AndroidRuntime( 7236): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-31 12:41:35.222 I/AndroidRuntime( 7236): Using default boot image
-12-31 12:41:35.222 I/AndroidRuntime( 7236): Leaving lock profiling enabled
-12-31 12:41:35.281 D/nativeloader( 7236): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-31 12:41:35.308 D/AndroidRuntime( 7236): Calling main entry com.android.commands.uiautomator.Launcher
-12-31 12:41:36.334 D/AndroidRuntime( 7236): Shutting down VM
-12-31 12:41:36.721 D/ActivityManager(  519): sync unfroze 1745 com.google.process.gservices for 7
-12-31 12:41:37.508 D/ActivityManager(  519): freezing 4032 com.google.android.rkpdapp
-12-31 12:41:38.244 D/AndroidRuntime( 7255): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-31 12:41:38.248 I/AndroidRuntime( 7255): Using default boot image
-12-31 12:41:38.248 I/AndroidRuntime( 7255): Leaving lock profiling enabled
-12-31 12:41:38.305 D/nativeloader( 7255): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-31 12:41:38.332 D/AndroidRuntime( 7255): Calling main entry com.android.commands.uiautomator.Launcher
-12-31 12:41:39.348 D/AndroidRuntime( 7255): Shutting down VM
-12-31 12:41:39.353 I/AndroidRuntime( 7255): NOTE: attach of thread 'binder:7255_3' failed
-12-31 12:41:41.258 D/AndroidRuntime( 7274): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
-12-31 12:41:41.262 I/AndroidRuntime( 7274): Using default boot image
-12-31 12:41:41.262 I/AndroidRuntime( 7274): Leaving lock profiling enabled
-12-31 12:41:41.320 D/nativeloader( 7274): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
-12-31 12:41:41.347 D/AndroidRuntime( 7274): Calling main entry com.android.commands.uiautomator.Launcher
-12-31 12:41:42.381 D/AndroidRuntime( 7274): Shutting down VM
-12-31 12:41:42.474 D/ActivityManager(  519): freezing 3121 com.google.android.gms.unstable
+12-31 12:50:45.517 D/AndroidRuntime( 6614): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:50:46.543 D/AndroidRuntime( 6614): Shutting down VM
+12-31 12:50:47.323 D/ActivityManager(  519): freezing 2669 com.google.android.tts
+12-31 12:50:47.493 D/ActivityManager(  519): freezing 5482 com.google.android.googlequicksearchbox
+12-31 12:50:47.531 D/ActivityManager(  519): freezing 4126 com.google.android.projection.gearhead:shared
+12-31 12:50:47.536 D/ActivityManager(  519): freezing 2970 com.google.android.dialer
+12-31 12:50:48.432 D/AndroidRuntime( 6634): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:50:48.435 I/AndroidRuntime( 6634): Using default boot image
+12-31 12:50:48.435 I/AndroidRuntime( 6634): Leaving lock profiling enabled
+12-31 12:50:48.478 D/nativeloader( 6634): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:50:48.503 D/AndroidRuntime( 6634): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:50:49.523 D/AndroidRuntime( 6634): Shutting down VM
+12-31 12:50:50.112 D/ActivityManager(  519): freezing 3977 com.google.android.gm
+12-31 12:50:50.134 D/ActivityManager(  519): freezing 1734 com.google.android.youtube
+12-31 12:50:50.637 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{aba95ff com.google.android.contacts/10154} BLOCKED
+12-31 12:50:52.428 D/AndroidRuntime( 6675): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:50:52.430 I/AndroidRuntime( 6675): Using default boot image
+12-31 12:50:52.431 I/AndroidRuntime( 6675): Leaving lock profiling enabled
+12-31 12:50:52.474 D/nativeloader( 6675): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:50:52.496 D/AndroidRuntime( 6675): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:50:53.530 D/AndroidRuntime( 6675): Shutting down VM
+12-31 12:50:56.454 D/AndroidRuntime( 6709): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:50:56.457 I/AndroidRuntime( 6709): Using default boot image
+12-31 12:50:56.457 I/AndroidRuntime( 6709): Leaving lock profiling enabled
+12-31 12:50:56.470 D/ActivityManager(  519): freezing 2073 com.google.android.as.oss
+12-31 12:50:56.504 D/nativeloader( 6709): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:50:56.525 D/AndroidRuntime( 6709): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:50:57.556 D/AndroidRuntime( 6709): Shutting down VM
+12-31 12:50:59.472 D/AndroidRuntime( 6729): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:50:59.475 I/AndroidRuntime( 6729): Using default boot image
+12-31 12:50:59.475 I/AndroidRuntime( 6729): Leaving lock profiling enabled
+12-31 12:50:59.520 D/nativeloader( 6729): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:50:59.542 D/AndroidRuntime( 6729): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:51:01.159 D/AndroidRuntime( 6729): Shutting down VM
+12-31 12:51:03.094 D/AndroidRuntime( 6748): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:51:03.097 I/AndroidRuntime( 6748): Using default boot image
+12-31 12:51:03.097 I/AndroidRuntime( 6748): Leaving lock profiling enabled
+12-31 12:51:03.140 D/nativeloader( 6748): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:51:03.174 D/AndroidRuntime( 6748): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:51:04.198 D/AndroidRuntime( 6748): Shutting down VM
+12-31 12:51:06.135 D/AndroidRuntime( 6767): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:51:06.138 I/AndroidRuntime( 6767): Using default boot image
+12-31 12:51:06.138 I/AndroidRuntime( 6767): Leaving lock profiling enabled
+12-31 12:51:06.182 D/nativeloader( 6767): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:51:06.208 D/AndroidRuntime( 6767): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:51:07.156 D/ActivityManager(  519): freezing 2185 com.google.android.contacts
+12-31 12:51:07.251 D/AndroidRuntime( 6767): Shutting down VM
+12-31 12:51:09.155 D/AndroidRuntime( 6785): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:51:09.158 I/AndroidRuntime( 6785): Using default boot image
+12-31 12:51:09.158 I/AndroidRuntime( 6785): Leaving lock profiling enabled
+12-31 12:51:09.203 D/nativeloader( 6785): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:51:09.228 D/AndroidRuntime( 6785): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:51:10.244 D/AndroidRuntime( 6785): Shutting down VM
+12-31 12:51:10.634 D/ActivityManager(  519): sync unfroze 3049 com.google.android.gms.unstable for 6
+12-31 12:51:10.666 D/ActivityManager(  519): freezing 841 com.google.android.permissioncontroller
+12-31 12:51:10.821 D/ActivityManager(  519): sync unfroze 3952 com.google.android.rkpdapp for 6
+12-31 12:51:11.560 D/ActivityManager(  519): sync unfroze 841 com.google.android.permissioncontroller for 6
+12-31 12:51:11.986 D/ActivityManager(  519): sync unfroze 2185 com.google.android.contacts for 6
+12-31 12:51:12.194 D/AndroidRuntime( 6876): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:51:12.197 I/AndroidRuntime( 6876): Using default boot image
+12-31 12:51:12.197 I/AndroidRuntime( 6876): Leaving lock profiling enabled
+12-31 12:51:12.243 D/nativeloader( 6876): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:51:12.267 D/AndroidRuntime( 6876): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:51:13.297 D/AndroidRuntime( 6876): Shutting down VM
+12-31 12:51:13.962 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{734293 com.google.android.contacts/10154} BLOCKED
+12-31 12:51:15.219 D/AndroidRuntime( 6912): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:51:15.222 I/AndroidRuntime( 6912): Using default boot image
+12-31 12:51:15.222 I/AndroidRuntime( 6912): Leaving lock profiling enabled
+12-31 12:51:15.266 D/nativeloader( 6912): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:51:15.291 D/AndroidRuntime( 6912): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:51:16.315 D/AndroidRuntime( 6912): Shutting down VM
+12-31 12:51:18.208 D/AndroidRuntime( 6931): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:51:18.211 I/AndroidRuntime( 6931): Using default boot image
+12-31 12:51:18.211 I/AndroidRuntime( 6931): Leaving lock profiling enabled
+12-31 12:51:18.256 D/nativeloader( 6931): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:51:18.279 D/AndroidRuntime( 6931): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:51:19.298 D/AndroidRuntime( 6931): Shutting down VM
+12-31 12:51:20.873 D/ActivityManager(  519): freezing 3952 com.google.android.rkpdapp
+12-31 12:51:21.191 D/AndroidRuntime( 6961): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:51:21.194 I/AndroidRuntime( 6961): Using default boot image
+12-31 12:51:21.194 I/AndroidRuntime( 6961): Leaving lock profiling enabled
+12-31 12:51:21.237 D/nativeloader( 6961): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:51:21.258 D/AndroidRuntime( 6961): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:51:21.566 D/ActivityManager(  519): freezing 3049 com.google.android.gms.unstable
+12-31 12:51:22.293 D/AndroidRuntime( 6961): Shutting down VM
+12-31 12:51:24.002 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{28e6a96 com.google.android.contacts/10154} BLOCKED
+12-31 12:51:24.230 D/AndroidRuntime( 6985): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:51:24.244 I/AndroidRuntime( 6985): Using default boot image
+12-31 12:51:24.244 I/AndroidRuntime( 6985): Leaving lock profiling enabled
+12-31 12:51:24.303 D/nativeloader( 6985): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:51:24.325 D/AndroidRuntime( 6985): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:51:25.358 D/AndroidRuntime( 6985): Shutting down VM
+12-31 12:51:27.250 D/AndroidRuntime( 7018): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:51:27.253 I/AndroidRuntime( 7018): Using default boot image
+12-31 12:51:27.253 I/AndroidRuntime( 7018): Leaving lock profiling enabled
+12-31 12:51:27.297 D/nativeloader( 7018): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:51:27.320 D/AndroidRuntime( 7018): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:51:28.348 D/AndroidRuntime( 7018): Shutting down VM
+12-31 12:51:30.235 D/AndroidRuntime( 7037): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:51:30.238 I/AndroidRuntime( 7037): Using default boot image
+12-31 12:51:30.238 I/AndroidRuntime( 7037): Leaving lock profiling enabled
+12-31 12:51:30.281 D/nativeloader( 7037): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:51:30.303 D/AndroidRuntime( 7037): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:51:31.348 D/AndroidRuntime( 7037): Shutting down VM
+12-31 12:51:33.244 D/AndroidRuntime( 7056): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:51:33.247 I/AndroidRuntime( 7056): Using default boot image
+12-31 12:51:33.247 I/AndroidRuntime( 7056): Leaving lock profiling enabled
+12-31 12:51:33.290 D/nativeloader( 7056): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:51:33.312 D/AndroidRuntime( 7056): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:51:34.344 D/AndroidRuntime( 7056): Shutting down VM
+12-31 12:51:37.170 I/ActivityTaskManager(  519): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=3
+12-31 12:51:37.171 D/WindowManagerShell(  839): onActivityRestartAttempt: ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}
+12-31 12:51:40.186 W/ActivityTaskManager(  519): callingPackage for (uid=2000, pid=7093) has no WPC
+12-31 12:51:40.190 V/SplashScreenExceptionList(  519): SplashScreen checking exception for package kz.drakkkkon.terminalkvest (target sdk:35) -> false
+12-31 12:51:40.203 I/ActivityTaskManager(  519): START u0 {flg=0x10000000 cmp=kz.drakkkkon.terminalkvest/.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+12-31 12:51:40.240 I/ActivityManager(  519): Start proc 7096:kz.drakkkkon.terminalkvest/u0a192 for next-top-activity {kz.drakkkkon.terminalkvest/kz.drakkkkon.terminalkvest.MainActivity}
+12-31 12:51:40.248 V/WindowManagerShell(  839): Transition requested: android.os.BinderProxy@ac41099 TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=kz.drakkkkon.terminalkvest/.MainActivity } baseActivity=ComponentInfo{kz.drakkkkon.terminalkvest/kz.drakkkkon.terminalkvest.MainActivity} topActivity=ComponentInfo{kz.drakkkkon.terminalkvest/kz.drakkkkon.terminalkvest.MainActivity} origActivity=null realActivity=ComponentInfo{kz.drakkkkon.terminalkvest/kz.drakkkkon.terminalkvest.MainActivity} numActivities=1 lastActiveTime=193361 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{android.window.IWindowContainerToken$Stub$Proxy@1dfdf5e} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{314ef3f kz.drakkkkon.terminalkvest.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-31 12:51:40.288 D/CoreBackPreview(  519): Window{5884ebb u0 Splash Screen kz.drakkkkon.terminalkvest}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@76df31, mPriority=0, mIsAnimationCallback=false}
+12-31 12:51:40.488 V/WindowManagerShell(  839): onTransitionReady android.os.BinderProxy@ac41099: {id=13 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@c584710} m=OPEN f=NONE leash=Surface(name=Task=10)/@0x2cba20d sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 2560, 1600) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@d9d5209} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xf2225c2 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 2560, 1600) d=0}]}
+12-31 12:51:40.489 V/WindowManagerShell(  839): Playing animation for (#13)android.os.BinderProxy@ac41099@0
+12-31 12:51:40.490 V/WindowManagerShell(  839):  try handler com.android.wm.shell.transition.DefaultMixedHandler@b1e3d3
+12-31 12:51:40.490 V/WindowManagerShell(  839):  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@75a7b10
+12-31 12:51:40.495 V/WindowManagerShell(  839):  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@1657609
+12-31 12:51:40.495 V/WindowManagerShell(  839):  try handler com.android.wm.shell.recents.RecentsTransitionHandler@620300e
+12-31 12:51:40.495 V/WindowManagerShell(  839):  try handler com.android.wm.shell.pip.PipTransition@32cea2f
+12-31 12:51:40.495 V/WindowManagerShell(  839):  try handler com.android.wm.shell.splitscreen.StageCoordinator@8d4383c
+12-31 12:51:40.495 V/WindowManagerShell(  839):  try handler com.android.wm.shell.transition.RemoteTransitionHandler@5e669c5
+12-31 12:51:40.495 V/WindowManagerShell(  839): Transition doesn't have explicit remote, search filters for match for {id=13 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@c584710} m=OPEN f=NONE leash=Surface(name=Task=10)/@0x2cba20d sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 2560, 1600) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@d9d5209} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xf2225c2 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 2560, 1600) d=0}]}
+12-31 12:51:40.506 V/WindowManager(  519): Sent Transition #13 createdAt=12-31 12:51:40.187 via request=TransitionRequestInfo { type = OPEN, triggerTask = TaskInfo{userId=0 taskId=10 displayId=0 isRunning=true baseIntent=Intent { flg=0x10000000 cmp=kz.drakkkkon.terminalkvest/.MainActivity } baseActivity=ComponentInfo{kz.drakkkkon.terminalkvest/kz.drakkkkon.terminalkvest.MainActivity} topActivity=ComponentInfo{kz.drakkkkon.terminalkvest/kz.drakkkkon.terminalkvest.MainActivity} origActivity=null realActivity=ComponentInfo{kz.drakkkkon.terminalkvest/kz.drakkkkon.terminalkvest.MainActivity} numActivities=1 lastActiveTime=193361 supportsMultiWindow=true resizeMode=1 isResizeable=true minWidth=-1 minHeight=-1 defaultMinSize=220 token=WCT{RemoteToken{1948da2 Task{fc1ad3e #10 type=standard I=kz.drakkkkon.terminalkvest/.MainActivity}}} topActivityType=1 pictureInPictureParams=null shouldDockBigOverlays=false launchIntoPipHostTaskId=-1 lastParentTaskIdBeforePip=-1 displayCutoutSafeInsets=null topActivityInfo=ActivityInfo{cb3da33 kz.drakkkkon.terminalkvest.MainActivity} launchCookies=[] positionInParent=Point(0, 0) parentTaskId=-1 isFocused=false isVisible=false isVisibleRequested=false isSleeping=false topActivityInSizeCompat=false topActivityEligibleForLetterboxEducation= false topActivityLetterboxed= false isFromDoubleTap= false topActivityLetterboxVerticalPosition= -1 topActivityLetterboxHorizontalPosition= -1 topActivityLetterboxWidth=-1 topActivityLetterboxHeight=-1 locusId=null displayAreaFeatureId=1 cameraCompatControlState=hidden}, remoteTransition = null, displayChange = null }
+12-31 12:51:40.506 V/WindowManager(  519):     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-31 12:51:40.506 V/WindowManager(  519):     info={id=13 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{1948da2 Task{fc1ad3e #10 type=standard I=kz.drakkkkon.terminalkvest/.MainActivity}}} m=OPEN f=NONE leash=Surface(name=Task=10)/@0x1e4f184 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 2560, 1600) d=0},{WCT{RemoteToken{862e258 Task{4323142 #1 type=home}}} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0x3b1d86e sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 2560, 1600) d=0}]}
+12-31 12:51:40.563 V/WindowManagerShell(  839):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x0 checks=[{atype=dream independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=ANY topActivity=null},{atype=home independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@f9c85ea, appThread = android.app.IApplicationThread$Stub$Proxy@36e80db, debugName = LauncherToDream }}
+12-31 12:51:40.563 V/WindowManagerShell(  839):  Checking filter Pair{{types=[] flags=0x0] notFlags=0x100 checks=[{atype=home independent=true modes=[OPEN,TO_FRONT] flags=NONE mustBeTask=false order=TOP topActivity=ComponentInfo{com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity}},{atype=standard independent=true modes=[CLOSE,TO_BACK] flags=NONE mustBeTask=false order=ANY topActivity=null}]} RemoteTransition { remoteTransition = android.window.IRemoteTransition$Stub$Proxy@5b1c778, appThread = android.app.IApplicationThread$Stub$Proxy@648ae51, debugName = QuickstepLaunchHome }}
+12-31 12:51:40.563 V/WindowManagerShell(  839):  Delegate animation for #13 to null
+12-31 12:51:40.563 V/WindowManagerShell(  839):  try handler com.android.wm.shell.transition.DefaultTransitionHandler@d4152d4
+12-31 12:51:40.563 V/WindowManagerShell(  839): start default transition animation, info = {id=13 t=OPEN f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@c584710} m=OPEN f=NONE leash=Surface(name=Task=10)/@0x2cba20d sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 2560, 1600) d=0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@d9d5209} m=TO_BACK f=SHOW_WALLPAPER leash=Surface(name=Task=1)/@0xf2225c2 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 2560, 1600) d=0}]}
+12-31 12:51:40.566 D/ActivityManager(  519): freezing 2185 com.google.android.contacts
+12-31 12:51:40.567 V/WindowManagerShell(  839): loadAnimation: anim=android.view.animation.AnimationSet@1c0f64b animAttr=0x13 type=OPEN isEntrance=false
+12-31 12:51:40.568 V/WindowManagerShell(  839): loadAnimation: anim=android.view.animation.AnimationSet@e26ac27 animAttr=0x12 type=OPEN isEntrance=true
+12-31 12:51:40.571 W/ziparchive( 7096): Unable to open '/data/app/~~q4RVZjTLSCxae6S8sQx2kw==/kz.drakkkkon.terminalkvest-jBNUSDTSLOdSKD-bK_3S_Q==/base.dm': No such file or directory
+12-31 12:51:40.571 W/ziparchive( 7096): Unable to open '/data/app/~~q4RVZjTLSCxae6S8sQx2kw==/kz.drakkkkon.terminalkvest-jBNUSDTSLOdSKD-bK_3S_Q==/base.dm': No such file or directory
+12-31 12:51:40.572 V/WindowManagerShell(  839):  animated by com.android.wm.shell.transition.DefaultTransitionHandler@d4152d4
+12-31 12:51:40.576 D/nativeloader( 7096): Configuring clns-6 for other apk /data/app/~~q4RVZjTLSCxae6S8sQx2kw==/kz.drakkkkon.terminalkvest-jBNUSDTSLOdSKD-bK_3S_Q==/base.apk. target_sdk_version=35, uses_libraries=, library_path=/data/app/~~q4RVZjTLSCxae6S8sQx2kw==/kz.drakkkkon.terminalkvest-jBNUSDTSLOdSKD-bK_3S_Q==/lib/x86_64, permitted_path=/data:/mnt/expand:/data/user/0/kz.drakkkkon.terminalkvest
+12-31 12:51:40.584 V/WindowManagerShell(  839): Transition animation finished (aborted=false), notifying core (#13)android.os.BinderProxy@ac41099@0
+12-31 12:51:40.585 V/WindowManagerShell(  839): Track 0 became idle
+12-31 12:51:40.585 V/WindowManagerShell(  839): All active transition animations finished
+12-31 12:51:40.621 V/WindowManager(  519): Finish Transition #13: created at 12-31 12:51:40.187 collect-started=0.021ms request-sent=11.936ms started=62.055ms ready=152.167ms sent=298.893ms finished=396.816ms
+12-31 12:51:40.771 V/GraphicsEnvironment( 7096): ANGLE GameManagerService for kz.drakkkkon.terminalkvest: false
+12-31 12:51:40.771 V/GraphicsEnvironment( 7096): kz.drakkkkon.terminalkvest is not listed in per-application setting
+12-31 12:51:40.791 I/ActivityManager(  519): Flag disabled. Ignoring finishAttachApplication from uid: 10192. pid: 7096
+12-31 12:51:40.866 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{b450843 com.android.cts.priv.ctsshim/10185} BLOCKED
+12-31 12:51:40.866 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{c64f0d8 com.google.android.youtube/10140} BLOCKED
+12-31 12:51:40.866 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{a8ac7f9 com.android.internal.display.cutout.emulation.corner/10025} BLOCKED
+12-31 12:51:40.866 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{a5e59f com.android.internal.display.cutout.emulation.double/10048} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{bb2778e com.google.android.googlequicksearchbox/10132} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{6287d31 com.google.android.onetimeinitializer/10126} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{a486c16 com.google.android.ext.shared/10101} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{ad9748f com.android.internal.systemui.navbar.gestural_wide_back/10007} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{d02caab com.android.virtualmachine.res/10181} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{f329508 com.google.android.federatedcompute/10179} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{623e795 com.android.managedprovisioning.auto_generated_rro_product__/10024} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{2286811 com.android.carrierconfig.auto_generated_rro_vendor__/10078} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{51a744d com.android.systemui.emulation.pixel_3_xl/10034} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{c412b02 com.android.systemui.emulation.pixel_4_xl/10059} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{8661c13 com.android.systemui.emulation.pixel_fold/10009} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{9b9ee50 com.android.simappdialog.auto_generated_rro_product__/10030} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{ca70849 com.android.htmlviewer/10114} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{91af54e com.google.android.health.connect.backuprestore/10177} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{f8c666f com.android.systemui.auto_generated_rro_product__/10031} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{82cccbb com.google.android.apps.messaging/10130} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{a4ee005 com.google.android.soundpicker/10136} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{4b5185a com.google.android.marvin.talkbackoverlay/10077} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{e22fa8b com.google.android.configupdater/10129} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{fbd3768 com.android.internal.emulation.pixel_3a_xl/10044} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{ce27781 com.android.internal.emulation.pixel_6_pro/10018} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{b9c6026 com.android.internal.emulation.pixel_7_pro/10004} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{a44b467 com.android.internal.emulation.pixel_8_pro/10058} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{ce26214 com.android.internal.emulation.pixel_3a/10053} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{45e58b2 com.android.internal.emulation.pixel_4a/10011} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{6de3003 com.android.internal.emulation.pixel_6a/10023} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{48d8b80 com.android.internal.emulation.pixel_7a/10033} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{5c595b9 com.google.android.overlay.googlewebview/10049} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{ed54dfe com.google.android.hotspot2.osulogin/10191} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{f09c95f com.android.simappdialog/10111} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{bd31ed6 com.android.internal.display.cutout.emulation.hole/10073} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{d6c7844 com.android.internal.display.cutout.emulation.tall/10065} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{c6c1d2d com.android.internal.systemui.navbar.threebutton/10068} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{324a5fe com.android.camera2/10142} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{63b1ff3 com.android.systemui.auto_generated_rro_vendor__/10076} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{3dad4b0 com.google.android.deskclock/10155} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{11a5f29 com.android.internal.systemui.navbar.twobutton/10020} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{a796c2f com.google.android.as/10125} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{ee5fb1d com.google.android.gm/10145} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{3908bdc com.android.internal.systemui.navbar.gestural_extra_wide_back/10045} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{750c4e5 com.android.systemui.emulation.pixel_3/10015} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{77fcbba com.android.systemui.emulation.pixel_4/10037} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{d589a6b com.android.systemui.emulation.pixel_5/10071} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{78889c8 com.android.systemui.emulation.pixel_6/10074} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{7cdca61 com.android.systemui.emulation.pixel_7/10072} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{e4ee986 com.android.systemui.emulation.pixel_8/10070} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{6647247 com.android.nfc.auto_generated_rro_product__/10027} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{d807a74 com.android.printspooler/10104} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{ebbab9d com.android.emergency.auto_generated_rro_product__/10041} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{ca01812 com.google.android.connectivity.resources.goldfish.overlay/10079} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{76bebe3 com.android.dreams.basic/10103} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{f64c9e0 com.google.android.networkstack.tethering.emulator/10022} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{6ac6499 com.android.providers.settings.auto_generated_rro_product__/10002} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{563a35e com.google.android.as.oss/10121} BLOCKED
+12-31 12:51:40.869 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{fe7633f com.android.traceur.auto_generated_rro_product__/10005} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{50ae955 com.google.android.devicelockcontroller/10184} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{755b155 com.google.android.dialer/10128} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{842976a com.android.internal.emulation.pixel_3/10046} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{478f45b com.android.internal.emulation.pixel_4/10060} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{7c87b37 com.android.internal.emulation.pixel_5/10012} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{97168a4 com.android.internal.emulation.pixel_6/10038} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{603b60d com.android.internal.emulation.pixel_7/10067} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{e42a609 com.android.internal.emulation.pixel_8/10039} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{8c59a2f com.google.android.captiveportallogin/10115} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{77283c com.android.musicfx/10088} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{b6699c5 com.google.android.apps.docs/10153} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{59d3bd6 com.google.android.apps.maps/10152} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{e7af1a com.google.android.modulemetadata/10146} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{21baa4b com.google.android.markup/10134} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{4ac8c28 com.android.providers.settings.auto_generated_rro_vendor__/10080} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{fdcf192 com.google.android.rkpdapp/10171} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{28e6a96 com.google.android.contacts/10154} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{b78a027 com.android.server.telecom.auto_generated_rro_product__/10032} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{85242d4 com.google.android.overlay.googleconfig/10055} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{bf50772 com.android.chrome/10149} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{3c517c3 com.android.bips.auto_generated_rro_product__/10035} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{bfab840 com.google.android.apps.customization.pixel/10143} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{f642379 com.google.android.tag/10082} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{90828be com.google.android.overlay.permissioncontroller/10003} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{5d76d1f com.google.android.partnersetup/10124} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{4f3186c com.google.android.apps.wallpaper.nexus/10141} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{c7a7e35 com.google.android.apps.nexuslauncher/10169} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{98fbc3b com.google.android.nearby.halfsheet/10175} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{e2f4f58 com.android.theme.font.notoserifsource/10066} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{a61c8b1 com.google.android.safetycenter.resources/10172} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{ae9196 com.android.internal.display.cutout.emulation.waterfall/10040} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{ab3e117 com.android.internal.systemui.navbar.transparent/10029} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{bf60904 com.google.android.connectivity.resources/10174} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{b993eed com.android.providers.contacts.auto_generated_rro_product__/10019} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{9ba3122 com.google.android.feedback/10162} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{18b77b3 com.google.android.printservice.recommendation/10108} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{e4cb170 com.google.android.apps.photos/10139} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{6bee071 com.google.android.calendar/10150} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{157dce9 com.google.android.documentsui/10099} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{cee3d6e com.android.systemui.emulation.pixel_3a_xl/10021} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{93bdc0f com.android.systemui.emulation.pixel_6_pro/10063} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{e23749c com.android.systemui.emulation.pixel_7_pro/10054} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{f485ea5 com.android.systemui.emulation.pixel_8_pro/10001} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{744c27a com.google.mainline.telemetry/10151} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{94c8c46 com.android.carrierconfig.auto_generated_rro_product__/10064} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{c793e07 com.android.providers.partnerbookmarks/10100} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{efbb34 com.android.wallpaper.livepicker/10089} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{f54bd5d com.android.providers.telephony.auto_generated_rro_product__/10062} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{bb526d2 com.android.phone.auto_generated_rro_vendor__/10081} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{661b3a3 com.google.mainline.adservices/10137} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{f6756a0 com.android.imsserviceentitlement/10117} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{b24d259 com.google.android.healthconnect.controller/10176} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{9ade1e com.android.internal.emulation.pixel_2_xl/10016} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{ad1e6ff com.android.internal.emulation.pixel_3_xl/10056} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{7fb3ccc com.android.internal.emulation.pixel_4_xl/10047} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{4473b15 com.android.internal.emulation.pixel_fold/10006} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{d92be2a com.android.bookmarkprovider/10113} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{be7f41b com.google.android.overlay.pixelconfigcommon/10014} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{60559b8 com.android.systemui.accessibility.accessibilitymenu.auto_generated_rro_product__/10050} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{ded7391 com.android.systemui.emulation.pixel_3a/10013} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{a7692f6 com.android.systemui.emulation.pixel_4a/10000} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{587b6f7 com.android.systemui.emulation.pixel_6a/10042} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{e925964 com.android.systemui.emulation.pixel_7a/10017} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{608fdd9 com.google.android.settings.intelligence/10118} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{3e8c4b7 com.google.android.projection.gearhead/10123} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{f0e882 com.google.android.uwb.resources/10182} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{3316b51 com.android.cts.ctsshim/10186} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{3f6cb93 com.google.android.wifi.resources/10189} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{8cda7d0 com.google.android.wifi.dialog/10190} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{39203c9 com.google.android.apps.wallpaper/10161} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{8c90ace com.google.android.odad/10122} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{8388def com.android.settings.auto_generated_rro_product__/10028} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{12d70fc com.android.internal.systemui.navbar.gestural/10051} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{7ae1385 com.google.android.apps.youtube.music/10156} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{cef05da com.android.bluetoothmidiservice/10107} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{62a1a0b com.android.storagemanager.auto_generated_rro_product__/10026} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{35ea0e8 com.google.android.cellbroadcastreceiver/10183} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{fc16301 com.android.phone.auto_generated_rro_product__/10061} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{547a5a6 android.auto_generated_rro_product__/10069} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{85e4be7 com.android.internal.systemui.navbar.gestural_narrow_back/10052} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{6f0e394 com.google.android.inputmethod.latin/10144} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{2602e3d android.auto_generated_rro_vendor__/10075} BLOCKED
+12-31 12:51:40.870 I/AppsFilter(  519): interaction: PackageSetting{37fab5 kz.drakkkkon.terminalkvest/10192} -> PackageSetting{1387632 com.google.android.apps.restore/10119} BLOCKED
+12-31 12:51:40.954 I/cr_VariationsUtils( 7096): Failed reading seed file "/data/user/0/kz.drakkkkon.terminalkvest/app_webview/variations_seed_new"
+12-31 12:51:40.994 I/ActivityManager(  519): Start proc 7125:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {kz.drakkkkon.terminalkvest/org.chromium.content.app.SandboxedProcessService0:0}
+12-31 12:51:41.032 I/cr_WebViewApkApp( 7125): Launched version=113.0.5672.136 minSdkVersion=29 isBundle=false processName=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0
+12-31 12:51:41.032 I/ActivityManager(  519): Flag disabled. Ignoring finishAttachApplication from uid: 99002. pid: 7125
+12-31 12:51:41.038 W/chromium( 7096): [WARNING:dns_config_service_android.cc(115)] Failed to read DnsConfig.
+12-31 12:51:41.061 D/ActivityManager(  519): sync unfroze 3120 com.google.android.webview:webview_service for 6
+12-31 12:51:41.177 D/CoreBackPreview(  519): Window{a712447 u0 kz.drakkkkon.terminalkvest/kz.drakkkkon.terminalkvest.MainActivity}: Setting back callback OnBackInvokedCallbackInfo{mCallback=android.window.IOnBackInvokedCallback$Stub$Proxy@591ef41, mPriority=0, mIsAnimationCallback=false}
+12-31 12:51:41.400 W/ziparchive(  519): Unable to open '/data/app/~~q4RVZjTLSCxae6S8sQx2kw==/kz.drakkkkon.terminalkvest-jBNUSDTSLOdSKD-bK_3S_Q==/base.dm': No such file or directory
+12-31 12:51:41.404 I/ActivityTaskManager(  519): Displayed kz.drakkkkon.terminalkvest/.MainActivity for user 0: +1s214ms
+12-31 12:51:41.434 I/ImeTracker(  519): kz.drakkkkon.terminalkvest:baf96faf: onRequestHide at ORIGIN_SERVER_HIDE_INPUT reason HIDE_UNSPECIFIED_WINDOW
+12-31 12:51:41.434 I/ImeTracker(  519): kz.drakkkkon.terminalkvest:baf96faf: onCancelled at PHASE_SERVER_SHOULD_HIDE
+12-31 12:51:41.440 I/GoogleInputMethodService( 1547): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=kz.drakkkkon.terminalkvest fieldId=0 fieldName=null extras=null}, false)
+12-31 12:51:41.456 W/InputManager-JNI(  519): Input channel object '5884ebb Splash Screen kz.drakkkkon.terminalkvest (client)' was disposed without first being removed with the input manager!
+12-31 12:51:41.508 D/CoreBackPreview(  519): Window{5884ebb u0 Splash Screen kz.drakkkkon.terminalkvest EXITING}: Setting back callback null
+12-31 12:51:41.797 D/AndroidRuntime( 7182): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:51:41.807 I/AndroidRuntime( 7182): Using default boot image
+12-31 12:51:41.807 I/AndroidRuntime( 7182): Leaving lock profiling enabled
+12-31 12:51:41.877 D/nativeloader( 7182): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:51:41.917 D/AndroidRuntime( 7182): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:51:43.899 D/AndroidRuntime( 7182): Shutting down VM
+12-31 12:51:44.075 D/ActivityManager(  519): freezing 841 com.google.android.permissioncontroller
+12-31 12:51:47.209 D/ActivityManager(  519): freezing 1565 com.google.android.apps.wellbeing
+12-31 12:51:47.209 D/ActivityManager(  519): freezing 2036 android.process.media
+12-31 12:51:47.209 D/ActivityManager(  519): freezing 4106 com.google.android.configupdater
+12-31 12:51:49.655 D/ActivityManager(  519): freezing 4427 com.google.android.apps.messaging
+12-31 12:51:50.227 D/ActivityManager(  519): freezing 1834 com.google.process.gapps
+12-31 12:51:50.793 D/AndroidRuntime( 7211): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:51:50.796 I/AndroidRuntime( 7211): Using default boot image
+12-31 12:51:50.796 I/AndroidRuntime( 7211): Leaving lock profiling enabled
+12-31 12:51:50.843 D/nativeloader( 7211): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:51:50.867 D/AndroidRuntime( 7211): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:51:51.410 D/ActivityManager(  519): freezing 3120 com.google.android.webview:webview_service
+12-31 12:51:51.892 D/AndroidRuntime( 7211): Shutting down VM
+12-31 12:51:53.792 D/AndroidRuntime( 7230): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:51:53.795 I/AndroidRuntime( 7230): Using default boot image
+12-31 12:51:53.795 I/AndroidRuntime( 7230): Leaving lock profiling enabled
+12-31 12:51:53.841 D/nativeloader( 7230): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:51:53.864 D/AndroidRuntime( 7230): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:51:54.895 D/AndroidRuntime( 7230): Shutting down VM
+12-31 12:51:56.791 D/AndroidRuntime( 7249): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:51:56.794 I/AndroidRuntime( 7249): Using default boot image
+12-31 12:51:56.795 I/AndroidRuntime( 7249): Leaving lock profiling enabled
+12-31 12:51:56.841 D/nativeloader( 7249): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:51:56.864 D/AndroidRuntime( 7249): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:51:57.892 D/AndroidRuntime( 7249): Shutting down VM
+12-31 12:51:59.787 D/AndroidRuntime( 7268): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:51:59.790 I/AndroidRuntime( 7268): Using default boot image
+12-31 12:51:59.790 I/AndroidRuntime( 7268): Leaving lock profiling enabled
+12-31 12:51:59.836 D/nativeloader( 7268): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:51:59.860 D/AndroidRuntime( 7268): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:52:00.879 D/AndroidRuntime( 7268): Shutting down VM
+12-31 12:52:02.783 D/AndroidRuntime( 7287): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:52:02.786 I/AndroidRuntime( 7287): Using default boot image
+12-31 12:52:02.786 I/AndroidRuntime( 7287): Leaving lock profiling enabled
+12-31 12:52:02.833 D/nativeloader( 7287): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:52:02.858 D/AndroidRuntime( 7287): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:52:03.878 D/AndroidRuntime( 7287): Shutting down VM
+12-31 12:52:04.014 D/ActivityManager(  519): sync unfroze 3049 com.google.android.gms.unstable for 6
+12-31 12:52:05.776 D/AndroidRuntime( 7319): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:52:05.779 I/AndroidRuntime( 7319): Using default boot image
+12-31 12:52:05.779 I/AndroidRuntime( 7319): Leaving lock profiling enabled
+12-31 12:52:05.826 D/nativeloader( 7319): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:52:05.850 D/AndroidRuntime( 7319): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:52:06.890 D/AndroidRuntime( 7319): Shutting down VM
+12-31 12:52:07.121 D/ActivityManager(  519): sync unfroze 4450 com.google.android.gms.ui for 3
+12-31 12:52:07.141 I/ActivityManager(  519): Process com.google.android.gms.ui (pid 4450) has died: cch+5 CEM 
+12-31 12:52:08.777 D/AndroidRuntime( 7342): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:52:08.780 I/AndroidRuntime( 7342): Using default boot image
+12-31 12:52:08.780 I/AndroidRuntime( 7342): Leaving lock profiling enabled
+12-31 12:52:08.824 D/nativeloader( 7342): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:52:08.848 D/AndroidRuntime( 7342): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:52:09.880 D/AndroidRuntime( 7342): Shutting down VM
+12-31 12:52:11.362 D/ActivityManager(  519): sync unfroze 3952 com.google.android.rkpdapp for 6
+12-31 12:52:11.771 D/AndroidRuntime( 7370): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:52:11.775 I/AndroidRuntime( 7370): Using default boot image
+12-31 12:52:11.775 I/AndroidRuntime( 7370): Leaving lock profiling enabled
+12-31 12:52:11.827 D/nativeloader( 7370): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:52:11.850 D/AndroidRuntime( 7370): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:52:12.879 D/AndroidRuntime( 7370): Shutting down VM
+12-31 12:52:14.769 D/AndroidRuntime( 7389): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:52:14.772 I/AndroidRuntime( 7389): Using default boot image
+12-31 12:52:14.772 I/AndroidRuntime( 7389): Leaving lock profiling enabled
+12-31 12:52:14.817 D/nativeloader( 7389): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:52:14.840 D/AndroidRuntime( 7389): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:52:15.863 D/AndroidRuntime( 7389): Shutting down VM
+12-31 12:52:17.156 D/ActivityManager(  519): freezing 1503 android.process.acore
+12-31 12:52:17.157 D/ActivityManager(  519): freezing 1870 com.google.process.gservices
+12-31 12:52:17.748 D/AndroidRuntime( 7408): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:52:17.751 I/AndroidRuntime( 7408): Using default boot image
+12-31 12:52:17.751 I/AndroidRuntime( 7408): Leaving lock profiling enabled
+12-31 12:52:17.793 D/nativeloader( 7408): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:52:17.815 D/AndroidRuntime( 7408): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:52:18.848 D/AndroidRuntime( 7408): Shutting down VM
+12-31 12:52:20.738 D/AndroidRuntime( 7427): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:52:20.741 I/AndroidRuntime( 7427): Using default boot image
+12-31 12:52:20.741 I/AndroidRuntime( 7427): Leaving lock profiling enabled
+12-31 12:52:20.784 D/nativeloader( 7427): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:52:20.806 D/AndroidRuntime( 7427): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:52:21.089 D/ActivityManager(  519): sync unfroze 1870 com.google.process.gservices for 7
+12-31 12:52:21.369 D/ActivityManager(  519): freezing 3952 com.google.android.rkpdapp
+12-31 12:52:21.782 D/ActivityManager(  519): freezing 3049 com.google.android.gms.unstable
+12-31 12:52:21.823 D/AndroidRuntime( 7427): Shutting down VM
+12-31 12:52:23.720 D/AndroidRuntime( 7446): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:52:23.723 I/AndroidRuntime( 7446): Using default boot image
+12-31 12:52:23.723 I/AndroidRuntime( 7446): Leaving lock profiling enabled
+12-31 12:52:23.767 D/nativeloader( 7446): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:52:23.790 D/AndroidRuntime( 7446): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:52:24.814 D/AndroidRuntime( 7446): Shutting down VM
