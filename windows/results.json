@@ -2,86 +2,86 @@
  {
   "name": "Старая версия 0.4.0 ставится",
   "status": "PASS",
-  "ms": 82,
+  "ms": 84,
   "note": ""
  },
  {
   "name": "Обновление поверх 0.4.0",
   "status": "PASS",
-  "ms": 1249,
+  "ms": 877,
   "note": ""
  },
  {
   "name": "Первый запуск",
   "status": "FAIL",
-  "note": "окно не открылось за 30 с"
+  "note": "окно не открылось за 30 с: browserType.connectOverCDP: connect ECONNREFUSED 127.0.0.1:9223 | нет страницы | \"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe\" --embedded-browser-webview=1 --webview-exe-name=TerminalQuest.exe --webview-exe-version=1.6.0-rc1 --user-data-dir=\"C:\\Users\\runneradmin\\AppData\\Local\\TerminalQuest\\web\\EBWebView\" --noerrdialogs --embedded-bro | "
  },
  {
   "name": "Квест и прохождение из 0.4.0 перенесены",
   "status": "FAIL",
-  "note": "Cannot read properties of undefined (reading 'locator')"
+  "note": "Cannot read properties of null (reading 'locator')"
  },
  {
   "name": "Кампания: команды с клавиатуры",
   "status": "FAIL",
-  "note": "Cannot read properties of undefined (reading 'locator')"
+  "note": "Cannot read properties of null (reading 'locator')"
  },
  {
   "name": "F11 и возврат, свёртывание",
   "status": "FAIL",
-  "note": "Cannot read properties of undefined (reading 'evaluate')"
+  "note": "Cannot read properties of null (reading 'evaluate')"
  },
  {
   "name": "Вторая копия не открывается",
   "status": "PASS",
-  "ms": 364,
+  "ms": 430,
   "note": ""
  },
  {
   "name": "Память и процессор в покое",
   "status": "PASS",
-  "ms": 10999,
-  "note": "135 МБ в 7 процессах, процессор 0.3 % одного ядра"
+  "ms": 11097,
+  "note": "134 МБ в 7 процессах, процессор 0.5 % одного ядра"
  },
  {
   "name": "Убитый процесс не теряет прохождение",
   "status": "FAIL",
-  "note": "окно не открылось за 30 с"
+  "note": "окно не открылось за 30 с: browserType.connectOverCDP: connect ECONNREFUSED 127.0.0.1:9224 | нет страницы | \"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe\" --embedded-browser-webview=1 --webview-exe-name=TerminalQuest.exe --webview-exe-version=1.6.0-rc1 --user-data-dir=\"C:\\Users\\runneradmin\\AppData\\Local\\TerminalQuest\\web\\EBWebView\" --noerrdialogs --embedded-bro | "
  },
  {
   "name": "Мастерская и настройки",
   "status": "FAIL",
-  "note": "Cannot read properties of undefined (reading 'evaluate')"
+  "note": "Cannot read properties of null (reading 'evaluate')"
  },
  {
   "name": "Импорт и движок QSP",
   "status": "FAIL",
-  "note": "Cannot read properties of undefined (reading 'setInputFiles')"
+  "note": "Cannot read properties of null (reading 'setInputFiles')"
  },
  {
   "name": "Каталог из интернета",
   "status": "FAIL",
-  "note": "Cannot read properties of undefined (reading 'locator')"
+  "note": "Cannot read properties of null (reading 'locator')"
  },
  {
   "name": "Чужие адреса и файлы закрыты",
   "status": "FAIL",
-  "note": "Cannot read properties of undefined (reading 'evaluate')"
+  "note": "Cannot read properties of null (reading 'evaluate')"
  },
  {
   "name": "«Выход» завершает процесс",
   "status": "FAIL",
-  "note": "Cannot read properties of undefined (reading 'evaluate')"
+  "note": "Cannot read properties of null (reading 'evaluate')"
  },
  {
   "name": "20 запусков подряд",
   "status": "FAIL",
-  "note": "окно не открылось за 30 с"
+  "note": "окно не открылось за 30 с: browserType.connectOverCDP: connect ECONNREFUSED 127.0.0.1:9225 | нет страницы | \"C:\\Program Files (x86)\\Microsoft\\EdgeWebView\\Application\\158.0.4370.61\\msedgewebview2.exe\" --embedded-browser-webview=1 --webview-exe-name=TerminalQuest.exe --webview-exe-version=1.6.0-rc1 --user-data-dir=\"C:\\Users\\runneradmin\\AppData\\Local\\TerminalQuest\\web\\EBWebView\" --noerrdialogs --embedded-bro | "
  },
  {
   "name": "Установка в выбранную папку не трогает чужое",
   "status": "PASS",
-  "ms": 389,
+  "ms": 461,
   "note": ""
  }
 ]
