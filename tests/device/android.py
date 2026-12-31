@@ -72,6 +72,9 @@ def step(title):
             print('PASS', title, note or '', flush=True)
         except Exception as e:
             shot('fail-%02d' % len(results))
+            log = adb('logcat', '-d', '-v', 'time', '-t', '4000')
+            keep = [l for l in log.splitlines() if re.search(r'ActivityTaskManager|ActivityManager|AndroidRuntime|WindowManager|lowmemorykiller|chromium|' + re.escape(PKG), l)]
+            open(f'{out}/fail-%02d.log' % len(results), 'w').write('\n'.join(keep[-400:]))
             results.append(dict(name=title, status='FAIL', note=str(e)[:600]))
             print('FAIL', title, e, flush=True)
         json.dump(results, open(f'{out}/results.json', 'w'), ensure_ascii=False, indent=1)

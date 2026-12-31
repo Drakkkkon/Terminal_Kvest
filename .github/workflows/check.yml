@@ -46,6 +46,8 @@ jobs:
           - { name: phone-12, api: 31, profile: pixel_4 }
           - { name: tablet-14, api: 34, profile: pixel_tablet }
           - { name: phone-8, api: 26, profile: Nexus 5X }
+          - { name: tablet-14-b, api: 34, profile: pixel_tablet }
+          - { name: tablet-14-c, api: 34, profile: pixel_tablet }
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
