@@ -13,12 +13,14 @@ const step = async (name, f) => {
 };
 let port = 9222, app, browser, page;
 async function start(exe) {
-  const t = Date.now(); app = spawn(exe, [], { env: { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: '--remote-debugging-port=' + ++port }, detached: true, stdio: 'ignore' }); app.unref();
+  page = null; const t = Date.now(); app = spawn(exe, [], { env: { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: '--remote-debugging-port=' + ++port }, detached: true, stdio: 'ignore' }); app.unref();
+  let last = '';
   for (let i = 0; i < 120; i++) {
-    try { browser = await chromium.connectOverCDP('http://127.0.0.1:' + port, { timeout: 2000 }); page = browser.contexts()[0].pages().find(p => p.url().includes('terminalquest.example')); if (page && await page.locator('.menu').count()) return Date.now() - t; } catch (e) { /* окно ещё открывается */ }
+    try { browser = await chromium.connectOverCDP('http://127.0.0.1:' + port, { timeout: 2000 }); page = browser.contexts()[0].pages().find(p => p.url().includes('terminalquest.example')); if (page && await page.locator('.menu').count()) return Date.now() - t; } catch (e) { last = String(e.message).split('\n')[0]; }
     await sleep(250);
   }
-  throw new Error('окно не открылось за 30 с');
+  desktop('fail-start-' + port); const log = path.join(data, 'errors.log');
+  throw new Error('окно не открылось за 30 с: ' + last + ' | ' + (page ? page.url() : 'нет страницы') + ' | ' + ps("(Get-CimInstance Win32_Process -Filter \"Name='msedgewebview2.exe'\" | Select-Object -First 1).CommandLine").slice(0, 300) + ' | ' + (fs.existsSync(log) ? fs.readFileSync(log, 'utf8').slice(-300) : ''));
 }
 const alive = () => ps('(Get-Process TerminalQuest -ErrorAction SilentlyContinue | Measure-Object).Count') !== '0';
 async function closed() { for (let i = 0; i < 40; i++) { if (!alive()) return; await sleep(250); } throw new Error('процесс не завершился'); }
