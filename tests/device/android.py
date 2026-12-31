@@ -75,6 +75,8 @@ def step(title):
             log = adb('logcat', '-d', '-v', 'time', '-t', '4000')
             keep = [l for l in log.splitlines() if re.search(r'ActivityTaskManager|ActivityManager|AndroidRuntime|WindowManager|lowmemorykiller|chromium|' + re.escape(PKG), l)]
             open(f'{out}/fail-%02d.log' % len(results), 'w').write('\n'.join(keep[-400:]))
+            ev = [l for l in adb('logcat', '-d', '-v', 'time', '-b', 'events').splitlines() if re.search(r'am_|wm_|killinfo', l) and (PKG in l or 'webview' in l or 'launcher' in l.lower())]
+            open(f'{out}/fail-%02d-events.log' % len(results), 'w').write('\n'.join(ev[-150:]))
             results.append(dict(name=title, status='FAIL', note=str(e)[:600]))
             print('FAIL', title, e, flush=True)
         json.dump(results, open(f'{out}/results.json', 'w'), ensure_ascii=False, indent=1)
