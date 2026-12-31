@@ -89,7 +89,7 @@ const OLD = '0123456789abcdef0123456789abcdef.tqs';
     spawnSync(setup, ['/S', '/D=' + home], { windowsVerbatimArguments: true, timeout: 120000 });
   });
   await step('Переносная версия хранит данные рядом', async () => {
-    const to = path.join(process.env.TEMP, 'tq-portable'); ps(`Expand-Archive '${find(/Portable/)}' '${to}' -Force`); await start(path.join(to, 'TerminalQuest.exe'));
+    const to = path.join(process.env.TEMP, 'tq-portable'); const un = spawnSync('tar', ['-xf', find(/Portable/), '-C', (fs.mkdirSync(to, { recursive: true }), to)], { encoding: 'utf8' }); assert.equal(un.status, 0, un.stderr); await start(path.join(to, 'TerminalQuest.exe'));
     assert((await page.textContent('#actions')).includes('Начать кампанию')); await key('Выход'); await closed(); assert(fs.existsSync(path.join(to, 'data', 'web')));
   });
   await step('Удаление оставляет сохранения', async () => { spawnSync(path.join(home, 'uninstall.exe'), ['/S'], { timeout: 60000 }); for (let i = 0; i < 40 && fs.existsSync(exe); i++) await sleep(500); assert(!fs.existsSync(exe)); assert(fs.existsSync(path.join(data, 'web'))); });

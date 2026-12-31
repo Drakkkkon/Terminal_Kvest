@@ -117,18 +117,24 @@ def _():
 
 @step('Кампания касаниями')
 def _():
-    tap('Начать кампанию'); wait('Вертолётная площадка'); time.sleep(4); shot('03-game')
-    tap('Идти к станции'); wait('Двор станции'); tap('Войти в тамбур'); wait('Идти в коридор')
-    tap('Идти в коридор'); wait('Подойти к люку'); time.sleep(3); shot('04-corridor'); tap('Подойти к люку'); wait('Крышка люка')
+    tap('Начать кампанию'); wait('Идти к станции'); time.sleep(4); shot('03-game')
+    tap('Идти к станции'); wait('Войти в тамбур'); tap('Войти в тамбур'); wait('Идти в коридор')
+    tap('Идти в коридор'); wait('Подойти к люку'); time.sleep(3); shot('04-corridor'); tap('Подойти к люку'); wait('Вернуться в коридор')
 
 
 @step('Экранная клавиатура и тайный код')
 def _():
-    box = [b for t, b, c in nodes() if c.endswith('EditText')][0]
-    sh(f'input tap {(box[0] + box[2]) // 2} {(box[1] + box[3]) // 2}'); time.sleep(2.5); shot('05-keyboard')
+    # строка команд стоит сразу над первой клавишей; старый WebView не всегда отдаёт её дереву доступности
+    ns = nodes(); box = [b for t, b, c in ns if c.endswith('EditText')]
+    if box:
+        x, y = (box[0][0] + box[0][2]) // 2, (box[0][1] + box[0][3]) // 2
+    else:
+        key = [b for t, b, c in ns if t.endswith('Вернуться в коридор')][0]; dpi = int(re.findall(r'(\d+)', sh('wm density'))[-1]) / 160
+        x, y = (key[0] + key[2]) // 2, int(key[1] - 45 * dpi)
+    sh(f'input tap {x} {y}'); time.sleep(2.5); shot('05-keyboard')
     shown = keyboard()
-    sh('input text 0441'); sh('input keyevent 66'); wait('здесь не сработает'); shot('06-warning')
-    sh('input text 0440'); sh('input keyevent 66'); wait('Код принят')
+    sh('input text 0441'); sh('input keyevent 66'); time.sleep(1.5); shot('06-warning'); assert 'Спуститься' not in screen()
+    sh('input text 0440'); sh('input keyevent 66'); wait('Спуститься')
     return 'клавиатура ' + ('показана' if shown else 'не показана')
 
 
@@ -137,22 +143,22 @@ def _():
     if keyboard():
         sh('input keyevent 4'); time.sleep(1)
     tap('Карта'); time.sleep(1); shot('07-map'); sh('input keyevent 4'); time.sleep(1)
-    assert 'Код принят' in screen(), screen()[:300]
-    sh('input keyevent 4'); wait('Продолжить'); shot('08-menu-continue'); tap('Продолжить'); wait('Код принят')
+    assert 'Спуститься' in screen(), screen()[:300]
+    sh('input keyevent 4'); wait('Продолжить'); shot('08-menu-continue'); tap('Продолжить'); wait('Спуститься')
 
 
 @step('Фон, блокировка экрана и возврат')
 def _():
-    sh('input keyevent 3'); time.sleep(3); start(); wait('Код принят')
-    sh('input keyevent 26'); time.sleep(2); sh('input keyevent 224'); sh('wm dismiss-keyguard'); time.sleep(2); wait('Код принят')
+    sh('input keyevent 3'); time.sleep(3); start(); wait('Спуститься')
+    sh('input keyevent 26'); time.sleep(2); sh('input keyevent 224'); sh('wm dismiss-keyguard'); time.sleep(2); wait('Спуститься')
 
 
 @step('Система убила процесс в фоне')
 def _():
     sh('input keyevent 3'); time.sleep(1); sh(f'am kill {PKG}'); time.sleep(1)
     dead = not sh(f'pidof {PKG}').strip()
-    start(); x = wait('Код принят')
-    if 'Последняя игра' in x:
+    start(); time.sleep(4)
+    if 'Спуститься' not in screen():
         tap('Продолжить')
     wait('Спуститься')
     return 'процесс ' + ('был убит' if dead else 'система не убила')
@@ -160,7 +166,7 @@ def _():
 
 @step('Принудительная остановка посреди игры')
 def _():
-    sh(f'am force-stop {PKG}'); start(); wait('Продолжить', 90); tap('Продолжить'); wait('Код принят')
+    sh(f'am force-stop {PKG}'); start(); wait('Продолжить', 90); tap('Продолжить'); wait('Спуститься')
 
 
 @step('Поворот экрана')
@@ -170,8 +176,8 @@ def _():
     sh(f'settings put system user_rotation {(was + 1) % 2}'); time.sleep(3)
     x = screen(); shot('09-rotated')
     sh(f'settings put system user_rotation {was}'); time.sleep(3)
-    assert 'Код принят' in x, x[:300]
-    assert 'Код принят' in screen()
+    assert 'Спуститься' in x, x[:300]
+    assert 'Спуститься' in screen()
 
 
 @step('Настройки')
@@ -183,7 +189,7 @@ def _():
 def _():
     def pss():
         return int((re.findall(r'TOTAL(?: PSS:)?\s+(\d+)', sh(f'dumpsys meminfo {PKG}')) or ['0'])[0]) // 1024
-    tap('Продолжить'); wait('Код принят'); a = pss()
+    tap('Продолжить'); wait('Спуститься'); a = pss()
     for i in range(40):
         tap('Вернуться в коридор' if i % 2 == 0 else 'Подойти к люку')
     return f'{a} → {pss()} МБ (без процесса отрисовки)'
