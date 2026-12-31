@@ -1,0 +1,87 @@
+[
+ {
+  "name": "Старая версия 0.4.0 ставится",
+  "status": "PASS",
+  "ms": 82,
+  "note": ""
+ },
+ {
+  "name": "Обновление поверх 0.4.0",
+  "status": "PASS",
+  "ms": 1249,
+  "note": ""
+ },
+ {
+  "name": "Первый запуск",
+  "status": "FAIL",
+  "note": "окно не открылось за 30 с"
+ },
+ {
+  "name": "Квест и прохождение из 0.4.0 перенесены",
+  "status": "FAIL",
+  "note": "Cannot read properties of undefined (reading 'locator')"
+ },
+ {
+  "name": "Кампания: команды с клавиатуры",
+  "status": "FAIL",
+  "note": "Cannot read properties of undefined (reading 'locator')"
+ },
+ {
+  "name": "F11 и возврат, свёртывание",
+  "status": "FAIL",
+  "note": "Cannot read properties of undefined (reading 'evaluate')"
+ },
+ {
+  "name": "Вторая копия не открывается",
+  "status": "PASS",
+  "ms": 364,
+  "note": ""
+ },
+ {
+  "name": "Память и процессор в покое",
+  "status": "PASS",
+  "ms": 10999,
+  "note": "135 МБ в 7 процессах, процессор 0.3 % одного ядра"
+ },
+ {
+  "name": "Убитый процесс не теряет прохождение",
+  "status": "FAIL",
+  "note": "окно не открылось за 30 с"
+ },
+ {
+  "name": "Мастерская и настройки",
+  "status": "FAIL",
+  "note": "Cannot read properties of undefined (reading 'evaluate')"
+ },
+ {
+  "name": "Импорт и движок QSP",
+  "status": "FAIL",
+  "note": "Cannot read properties of undefined (reading 'setInputFiles')"
+ },
+ {
+  "name": "Каталог из интернета",
+  "status": "FAIL",
+  "note": "Cannot read properties of undefined (reading 'locator')"
+ },
+ {
+  "name": "Чужие адреса и файлы закрыты",
+  "status": "FAIL",
+  "note": "Cannot read properties of undefined (reading 'evaluate')"
+ },
+ {
+  "name": "«Выход» завершает процесс",
+  "status": "FAIL",
+  "note": "Cannot read properties of undefined (reading 'evaluate')"
+ },
+ {
+  "name": "20 запусков подряд",
+  "status": "FAIL",
+  "note": "окно не открылось за 30 с"
+ },
+ {
+  "name": "Установка в выбранную папку не трогает чужое",
+  "status": "PASS",
+  "ms": 389,
+  "note": ""
+ }
+]
