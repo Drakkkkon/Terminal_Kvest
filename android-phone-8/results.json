@@ -2,69 +2,79 @@
  {
   "name": "1.5.1 ставится, в ней создан квест",
   "status": "PASS",
-  "ms": 20375,
+  "ms": 27316,
   "note": ""
  },
  {
   "name": "Обновление поверх 1.5.1, квест на месте",
-  "status": "FAIL",
-  "note": "Command '['adb', 'shell', 'am start -W -n kz.drakkkkon.terminalkvest/.MainActivity']' timed out after 60 seconds"
+  "status": "PASS",
+  "ms": 19445,
+  "note": ""
  },
  {
   "name": "Кампания касаниями",
-  "status": "FAIL",
-  "note": "нет «Начать кампанию» на экране: December 31 | THURSDAY, 2026 | Maps | Search | Apps list | Phone | Messages | Gmail | Chrome"
+  "status": "PASS",
+  "ms": 27852,
+  "note": ""
  },
  {
   "name": "Экранная клавиатура и тайный код",
-  "status": "FAIL",
-  "note": "list index out of range"
+  "status": "PASS",
+  "ms": 8590,
+  "note": "клавиатура показана"
  },
  {
   "name": "Кнопка «Назад»: клавиатура, карта, меню",
-  "status": "FAIL",
-  "note": "нет «Карта» на экране: December 31 | THURSDAY, 2026 | Maps | Search | Apps list | Phone | Messages | Gmail | Chrome"
+  "status": "PASS",
+  "ms": 11827,
+  "note": ""
  },
  {
   "name": "Фон, блокировка экрана и возврат",
-  "status": "FAIL",
-  "note": "не дождались «Код принят»: Terminal Quest | Terminal Quest | Старая версия Android System WebView: архивы и игры QSP не откроются. Обновите «Android System WebView» в Play Маркете. | Кампания «Двенадцатая смена» | Полярная станция ждёт смену. | █ | Начать кампанию | Новая игра | Загрузить | Каталог | Мастерская | Настройки | Об игре"
+  "status": "PASS",
+  "ms": 10429,
+  "note": ""
  },
  {
   "name": "Система убила процесс в фоне",
-  "status": "FAIL",
-  "note": "не дождались «Код принят»: Terminal Quest | Terminal Quest | Старая версия Android System WebView: архивы и игры QSP не откроются. Обновите «Android System WebView» в Play Маркете. | Кампания «Двенадцатая смена» | Полярная станция ждёт смену. | █ | Начать кампанию | Новая игра | Загрузить | Каталог | Мастерская | Настройки | Об игре"
+  "status": "PASS",
+  "ms": 4859,
+  "note": "процесс система не убила"
  },
  {
   "name": "Принудительная остановка посреди игры",
-  "status": "FAIL",
-  "note": "не дождались «Продолжить»: Terminal Quest | Terminal Quest | Старая версия Android System WebView: архивы и игры QSP не откроются. Обновите «Android System WebView» в Play Маркете. | Кампания «Двенадцатая смена» | Полярная станция ждёт смену. | █ | Начать кампанию | Новая игра | Загрузить | Каталог | Мастерская | Настройки | Об игре"
+  "status": "PASS",
+  "ms": 10109,
+  "note": ""
  },
  {
   "name": "Поворот экрана",
-  "status": "FAIL",
-  "note": "invalid literal for int() with base 10: 'null'"
+  "status": "PASS",
+  "ms": 8548,
+  "note": ""
  },
  {
   "name": "Настройки",
-  "status": "FAIL",
-  "note": "нет «Меню» на экране: Terminal Quest | Terminal Quest | Старая версия Android System WebView: архивы и игры QSP не откроются. Обновите «Android System WebView» в Play Маркете. | Кампания «Двенадцатая смена» | Полярная станция ждёт смену. | █ | Начать кампанию | Новая игра | Загрузить | Каталог | Мастерская | Настройки | Об игре"
+  "status": "PASS",
+  "ms": 9246,
+  "note": ""
  },
  {
   "name": "Рост памяти за 40 переходов",
-  "status": "FAIL",
-  "note": "нет «Продолжить» на экране: Terminal Quest | Terminal Quest | Старая версия Android System WebView: архивы и игры QSP не откроются. Обновите «Android System WebView» в Play Маркете. | Кампания «Двенадцатая смена» | Полярная станция ждёт смену. | █ | Начать кампанию | Новая игра | Загрузить | Каталог | Мастерская | Настройки | Об игре"
+  "status": "PASS",
+  "ms": 100386,
+  "note": "58 → 60 МБ (без процесса отрисовки)"
  },
  {
   "name": "Холодный запуск, 10 раз",
   "status": "PASS",
-  "ms": 10947,
-  "note": "медиана 408 мс до окна (эмулятор)"
+  "ms": 11663,
+  "note": "медиана 467 мс до окна (эмулятор)"
  },
  {
   "name": "Нет падений и зависаний",
   "status": "PASS",
-  "ms": 1569,
+  "ms": 2338,
   "note": ""
  }
 ]
