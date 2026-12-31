@@ -1,0 +1,222 @@
+12-31 12:53:57.010 D/AndroidRuntime( 8752): Shutting down VM
+12-31 12:53:57.352 D/ActivityManager(  519): freezing 4816 com.google.android.googlequicksearchbox
+12-31 12:53:57.353 D/ActivityManager(  519): freezing 5914 com.google.android.gms
+12-31 12:53:58.897 D/AndroidRuntime( 8771): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:53:58.900 I/AndroidRuntime( 8771): Using default boot image
+12-31 12:53:58.900 I/AndroidRuntime( 8771): Leaving lock profiling enabled
+12-31 12:53:58.945 D/nativeloader( 8771): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:53:58.968 D/AndroidRuntime( 8771): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:53:59.988 D/AndroidRuntime( 8771): Shutting down VM
+12-31 12:53:59.991 I/AndroidRuntime( 8771): NOTE: attach of thread 'binder:8771_3' failed
+12-31 12:54:01.643 D/ActivityManager(  519): sync unfroze 5914 com.google.android.gms for 6
+12-31 12:54:01.655 D/ActivityManager(  519): sync unfroze 2974 com.google.android.dialer for 6
+12-31 12:54:01.723 D/ActivityManager(  519): sync unfroze 1615 android.process.acore for 7
+12-31 12:54:01.799 D/ActivityManager(  519): sync unfroze 3215 com.google.android.gms.unstable for 6
+12-31 12:54:01.900 D/AndroidRuntime( 8810): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:54:01.904 I/AndroidRuntime( 8810): Using default boot image
+12-31 12:54:01.904 I/AndroidRuntime( 8810): Leaving lock profiling enabled
+12-31 12:54:01.961 D/nativeloader( 8810): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:54:01.989 D/AndroidRuntime( 8810): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:54:02.151 I/lowmemorykiller(  134): lmkd data connection established
+12-31 12:54:02.187 I/lowmemorykiller(  134): Using psi monitors for memory pressure detection
+12-31 12:54:02.187 I/lowmemorykiller(  134): Properties reinitilized
+12-31 12:54:02.188 I/lowmemorykiller( 8831): lmkd updated properties successfully
+12-31 12:54:02.188 I/lowmemorykiller(  134): lmkd data connection dropped
+12-31 12:54:02.188 I/lowmemorykiller(  134): closing lmkd data connection
+12-31 12:54:02.471 I/ActivityTaskManager(  519): Activity reported stop, but no longer stopping: ActivityRecord{249efd7 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7} STOPPED
+12-31 12:54:03.022 D/AndroidRuntime( 8810): Shutting down VM
+12-31 12:54:04.908 D/AndroidRuntime( 8846): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:54:04.911 I/AndroidRuntime( 8846): Using default boot image
+12-31 12:54:04.911 I/AndroidRuntime( 8846): Leaving lock profiling enabled
+12-31 12:54:04.956 D/nativeloader( 8846): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:54:04.979 D/AndroidRuntime( 8846): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:54:05.999 D/AndroidRuntime( 8846): Shutting down VM
+12-31 12:54:07.887 D/AndroidRuntime( 8865): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:54:07.889 I/AndroidRuntime( 8865): Using default boot image
+12-31 12:54:07.889 I/AndroidRuntime( 8865): Leaving lock profiling enabled
+12-31 12:54:07.934 D/nativeloader( 8865): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:54:07.957 D/AndroidRuntime( 8865): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:54:08.972 D/AndroidRuntime( 8865): Shutting down VM
+12-31 12:54:10.861 D/AndroidRuntime( 8884): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:54:10.864 I/AndroidRuntime( 8884): Using default boot image
+12-31 12:54:10.864 I/AndroidRuntime( 8884): Leaving lock profiling enabled
+12-31 12:54:10.909 D/nativeloader( 8884): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:54:10.931 D/AndroidRuntime( 8884): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:54:11.752 D/ActivityManager(  519): freezing 2974 com.google.android.dialer
+12-31 12:54:11.958 D/AndroidRuntime( 8884): Shutting down VM
+12-31 12:54:12.475 D/ActivityManager(  519): freezing 1730 com.google.process.gservices
+12-31 12:54:13.297 V/WindowManagerShell(  839): Transition requested: android.os.BinderProxy@10a1a23 TransitionRequestInfo { type = CHANGE, triggerTask = null, remoteTransition = null, displayChange = DisplayChange { displayId = 0, startAbsBounds = null, endAbsBounds = null, startRotation = 0, endRotation = 1, physicalDisplayChanged = false } }
+12-31 12:54:13.301 I/ActivityTaskManager(  519): Config changes=20000580 {1.0 310mcc260mnc [en_US] ldltr sw800dp w800dp h1196dp 320dpi xlrg port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1600, 2560) mAppBounds=Rect(0, 0 - 1600, 2440) mMaxBounds=Rect(0, 0 - 1600, 2560) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.2 s.168 fontWeightAdjustment=0}
+12-31 12:54:13.308 W/ActivityTaskManager(  519): Current config: {1.0 310mcc260mnc [en_US] ldltr sw800dp w1280dp h716dp 320dpi lrg long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2560, 1600) mAppBounds=Rect(0, 0 - 2560, 1480) mMaxBounds=Rect(0, 0 - 2560, 1600) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.168 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
+12-31 12:54:13.309 I/WindowManager(  519): Override config changes=20000580 {1.0 310mcc260mnc [en_US] ldltr sw800dp w800dp h1196dp 320dpi xlrg port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1600, 2560) mAppBounds=Rect(0, 0 - 1600, 2440) mMaxBounds=Rect(0, 0 - 1600, 2560) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.2 s.168 fontWeightAdjustment=0} for displayId=0
+12-31 12:54:13.404 V/ActivityTaskManager(  519): Sending to IME proc com.google.android.inputmethod.latin new config {1.0 310mcc260mnc [en_US] ldltr sw800dp w800dp h1196dp 320dpi xlrg port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1600, 2560) mAppBounds=Rect(0, 0 - 1600, 2440) mMaxBounds=Rect(0, 0 - 1600, 2560) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.2 s.239 fontWeightAdjustment=0}
+12-31 12:54:13.414 V/WindowManagerShell(  839): Display changed: 0
+12-31 12:54:13.426 W/system_server(  519): Long monitor contention with owner binder:519_7 (907) at android.content.res.Configuration com.android.server.wm.ActivityTaskManagerService.getGlobalConfigurationForPid(int)(ActivityTaskManagerService.java:1133) waiters=1 in void com.android.server.wm.RootWindowContainer.onDisplayChanged(int) for 126ms
+12-31 12:54:13.506 I/GoogleInputMethodService( 1511): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=kz.drakkkkon.terminalkvest fieldId=0 fieldName=null extras=null}, true)
+12-31 12:54:13.507 I/WindowManager(  519): finishDrawing of orientation change: Window{40fc72e u0 kz.drakkkkon.terminalkvest/kz.drakkkkon.terminalkvest.MainActivity} 97ms
+12-31 12:54:13.525 V/WindowManager(  519): Sent Transition #16 createdAt=12-31 12:54:13.297 via request=TransitionRequestInfo { type = CHANGE, triggerTask = null, remoteTransition = null, displayChange = DisplayChange { displayId = 0, startAbsBounds = null, endAbsBounds = null, startRotation = 0, endRotation = 1, physicalDisplayChanged = false } }
+12-31 12:54:13.525 V/WindowManager(  519):     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-31 12:54:13.525 V/WindowManager(  519):     info={id=16 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{c91be79 Task{ed5066a #11 type=standard I=kz.drakkkkon.terminalkvest/.MainActivity}}} m=CHANGE f=NONE p=WCT{RemoteToken{dcf7132 DefaultTaskDisplayArea@14032605}} leash=Surface(name=Task=11)/@0xea47ac3 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 1600, 2560) d=0 r=0->1:0},{WCT{RemoteToken{dcf7132 DefaultTaskDisplayArea@14032605}} m=CHANGE f=NONE p=WCT{RemoteToken{47c9e83 Display{#0 state=ON size=1600x2560 ROTATION_90}}} leash=Surface(name=DefaultTaskDisplayArea)/@0x3873663 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 1600, 2560) d=0 r=0->1:-1},{WCT{RemoteToken{47c9e83 Display{#0 state=ON size=1600x2560 ROTATION_90}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0x96a4ba8 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 1600, 2560) d=0 r=0->1:-1}]}
+12-31 12:54:13.537 V/WindowManagerShell(  839): onTransitionReady android.os.BinderProxy@10a1a23: {id=16 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@5aa8a99} m=CHANGE f=NONE p=WCT{android.window.IWindowContainerToken$Stub$Proxy@b2dd15e} leash=Surface(name=Task=11)/@0x9939874 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 1600, 2560) d=0 r=0->1:0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@500f93f} m=CHANGE f=NONE p=WCT{android.window.IWindowContainerToken$Stub$Proxy@315820c} leash=Surface(name=DefaultTaskDisplayArea)/@0xa03719d sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 1600, 2560) d=0 r=0->1:-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@f103755} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0xc836612 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 1600, 2560) d=0 r=0->1:-1 snapshot=Surface(name=RotationLayer)/@0xf821e3}]}
+12-31 12:54:13.537 V/WindowManagerShell(  839): Playing animation for (#16)android.os.BinderProxy@10a1a23@0
+12-31 12:54:13.537 V/WindowManagerShell(  839):  try handler com.android.wm.shell.transition.DefaultMixedHandler@16e6a0c
+12-31 12:54:13.537 V/WindowManagerShell(  839):  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@19aff55
+12-31 12:54:13.537 V/WindowManagerShell(  839):  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@988cd6a
+12-31 12:54:13.537 V/WindowManagerShell(  839):  try handler com.android.wm.shell.recents.RecentsTransitionHandler@7d1f25b
+12-31 12:54:13.537 V/WindowManagerShell(  839):  try handler com.android.wm.shell.pip.PipTransition@99e1af8
+12-31 12:54:13.537 V/WindowManagerShell(  839):  try handler com.android.wm.shell.splitscreen.StageCoordinator@8593bd1
+12-31 12:54:13.537 V/WindowManagerShell(  839):  try handler com.android.wm.shell.transition.RemoteTransitionHandler@2de5636
+12-31 12:54:13.537 V/WindowManagerShell(  839):  try handler com.android.wm.shell.transition.DefaultTransitionHandler@eda51d3
+12-31 12:54:13.537 V/WindowManagerShell(  839): start default transition animation, info = {id=16 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@5aa8a99} m=CHANGE f=NONE p=WCT{android.window.IWindowContainerToken$Stub$Proxy@b2dd15e} leash=Surface(name=Task=11)/@0x9939874 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 1600, 2560) d=0 r=0->1:0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@500f93f} m=CHANGE f=NONE p=WCT{android.window.IWindowContainerToken$Stub$Proxy@315820c} leash=Surface(name=DefaultTaskDisplayArea)/@0xa03719d sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 1600, 2560) d=0 r=0->1:-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@f103755} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0xc836612 sb=Rect(0, 0 - 2560, 1600) eb=Rect(0, 0 - 1600, 2560) d=0 r=0->1:-1 snapshot=Surface(name=RotationLayer)/@0xf821e3}]}
+12-31 12:54:13.537 V/WindowManagerShell(  839): Display is changing, resolve the animation hint.
+12-31 12:54:13.537 V/WindowManagerShell(  839):   task 11 isn't requesting seamless, so not seamless.
+12-31 12:54:13.558 V/WindowManagerShell(  839):  animated by com.android.wm.shell.transition.DefaultTransitionHandler@eda51d3
+12-31 12:54:13.559 I/WindowManager(  519): finishDrawing of orientation change: Window{b165a46 u0 StatusBar} 149ms
+12-31 12:54:13.570 V/WindowManagerShell(  839): Transition animation finished (aborted=false), notifying core (#16)android.os.BinderProxy@10a1a23@0
+12-31 12:54:13.571 V/WindowManager(  519): Finish Transition #16: created at 12-31 12:54:13.297 collect-started=0.051ms request-sent=0.077ms started=2.499ms ready=110.232ms sent=227.746ms finished=274.194ms
+12-31 12:54:13.572 V/WindowManagerShell(  839): Track 0 became idle
+12-31 12:54:13.572 V/WindowManagerShell(  839): All active transition animations finished
+12-31 12:54:13.585 I/WindowManager(  519): finishDrawing of orientation change: Window{6f7e6c1 u0 Taskbar} 175ms
+12-31 12:54:16.356 D/AndroidRuntime( 8934): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:54:16.359 I/AndroidRuntime( 8934): Using default boot image
+12-31 12:54:16.359 I/AndroidRuntime( 8934): Leaving lock profiling enabled
+12-31 12:54:16.404 D/nativeloader( 8934): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:54:16.426 D/AndroidRuntime( 8934): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:54:16.932 D/ActivityManager(  519): freezing 3215 com.google.android.gms.unstable
+12-31 12:54:17.455 D/AndroidRuntime( 8934): Shutting down VM
+12-31 12:54:18.634 V/WindowManagerShell(  839): Transition requested: android.os.BinderProxy@78d4c3e TransitionRequestInfo { type = CHANGE, triggerTask = null, remoteTransition = null, displayChange = DisplayChange { displayId = 0, startAbsBounds = null, endAbsBounds = null, startRotation = 1, endRotation = 0, physicalDisplayChanged = false } }
+12-31 12:54:18.637 I/ActivityTaskManager(  519): Config changes=20000580 {1.0 310mcc260mnc [en_US] ldltr sw800dp w1280dp h716dp 320dpi lrg long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2560, 1600) mAppBounds=Rect(0, 0 - 2560, 1480) mMaxBounds=Rect(0, 0 - 2560, 1600) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.242 fontWeightAdjustment=0}
+12-31 12:54:18.650 W/ActivityTaskManager(  519): Current config: {1.0 310mcc260mnc [en_US] ldltr sw800dp w800dp h1196dp 320dpi xlrg port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 1600, 2560) mAppBounds=Rect(0, 0 - 1600, 2440) mMaxBounds=Rect(0, 0 - 1600, 2560) mDisplayRotation=ROTATION_90 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_90} as.2 s.242 fontWeightAdjustment=0} unchanged for IME proc com.google.android.inputmethod.latin
+12-31 12:54:18.655 I/WindowManager(  519): Override config changes=20000580 {1.0 310mcc260mnc [en_US] ldltr sw800dp w1280dp h716dp 320dpi lrg long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2560, 1600) mAppBounds=Rect(0, 0 - 2560, 1480) mMaxBounds=Rect(0, 0 - 2560, 1600) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.242 fontWeightAdjustment=0} for displayId=0
+12-31 12:54:18.742 V/ActivityTaskManager(  519): Sending to IME proc com.google.android.inputmethod.latin new config {1.0 310mcc260mnc [en_US] ldltr sw800dp w1280dp h716dp 320dpi lrg long land finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 2560, 1600) mAppBounds=Rect(0, 0 - 2560, 1480) mMaxBounds=Rect(0, 0 - 2560, 1600) mDisplayRotation=ROTATION_0 mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} as.2 s.313 fontWeightAdjustment=0}
+12-31 12:54:18.751 V/WindowManagerShell(  839): Display changed: 0
+12-31 12:54:18.769 I/GoogleInputMethodService( 1511): GoogleInputMethodService.onStartInput():1877 onStartInput(EditorInfo{inputType=0x0(NULL) imeOptions=0x0 privateImeOptions=null actionName=UNSPECIFIED actionLabel=null actionId=0 initialSelStart=-1 initialSelEnd=-1 initialCapsMode=0x0 hintText=null label=null packageName=kz.drakkkkon.terminalkvest fieldId=0 fieldName=null extras=null}, true)
+12-31 12:54:18.821 I/WindowManager(  519): finishDrawing of orientation change: Window{40fc72e u0 kz.drakkkkon.terminalkvest/kz.drakkkkon.terminalkvest.MainActivity} 74ms
+12-31 12:54:18.825 V/WindowManager(  519): Sent Transition #17 createdAt=12-31 12:54:18.633 via request=TransitionRequestInfo { type = CHANGE, triggerTask = null, remoteTransition = null, displayChange = DisplayChange { displayId = 0, startAbsBounds = null, endAbsBounds = null, startRotation = 1, endRotation = 0, physicalDisplayChanged = false } }
+12-31 12:54:18.825 V/WindowManager(  519):     startWCT=WindowContainerTransaction { changes = {} hops = [] errorCallbackToken=null taskFragmentOrganizer=null }
+12-31 12:54:18.825 V/WindowManager(  519):     info={id=17 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{RemoteToken{c91be79 Task{ed5066a #11 type=standard I=kz.drakkkkon.terminalkvest/.MainActivity}}} m=CHANGE f=NONE p=WCT{RemoteToken{dcf7132 DefaultTaskDisplayArea@14032605}} leash=Surface(name=Task=11)/@0xea47ac3 sb=Rect(0, 0 - 1600, 2560) eb=Rect(0, 0 - 2560, 1600) d=0 r=1->0:0},{WCT{RemoteToken{dcf7132 DefaultTaskDisplayArea@14032605}} m=CHANGE f=NONE p=WCT{RemoteToken{47c9e83 Display{#0 state=ON size=2560x1600 ROTATION_0}}} leash=Surface(name=DefaultTaskDisplayArea)/@0x3873663 sb=Rect(0, 0 - 1600, 2560) eb=Rect(0, 0 - 2560, 1600) d=0 r=1->0:-1},{WCT{RemoteToken{47c9e83 Display{#0 state=ON size=2560x1600 ROTATION_0}}} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0x96a4ba8 sb=Rect(0, 0 - 1600, 2560) eb=Rect(0, 0 - 2560, 1600) d=0 r=1->0:-1}]}
+12-31 12:54:18.828 V/WindowManagerShell(  839): onTransitionReady android.os.BinderProxy@78d4c3e: {id=17 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@94e7fc6} m=CHANGE f=NONE p=WCT{android.window.IWindowContainerToken$Stub$Proxy@a7eeb87} leash=Surface(name=Task=11)/@0xef5d825 sb=Rect(0, 0 - 1600, 2560) eb=Rect(0, 0 - 2560, 1600) d=0 r=1->0:0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@5379ab4} m=CHANGE f=NONE p=WCT{android.window.IWindowContainerToken$Stub$Proxy@507e6dd} leash=Surface(name=DefaultTaskDisplayArea)/@0x8267dfa sb=Rect(0, 0 - 1600, 2560) eb=Rect(0, 0 - 2560, 1600) d=0 r=1->0:-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@8a2d252} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0xc21ffab sb=Rect(0, 0 - 1600, 2560) eb=Rect(0, 0 - 2560, 1600) d=0 r=1->0:-1 snapshot=Surface(name=RotationLayer)/@0xfa22608}]}
+12-31 12:54:18.829 V/WindowManagerShell(  839): Playing animation for (#17)android.os.BinderProxy@78d4c3e@0
+12-31 12:54:18.829 V/WindowManagerShell(  839):  try handler com.android.wm.shell.transition.DefaultMixedHandler@16e6a0c
+12-31 12:54:18.829 V/WindowManagerShell(  839):  try handler com.android.wm.shell.keyguard.KeyguardTransitionHandler@19aff55
+12-31 12:54:18.829 V/WindowManagerShell(  839):  try handler com.android.wm.shell.activityembedding.ActivityEmbeddingController@988cd6a
+12-31 12:54:18.829 V/WindowManagerShell(  839):  try handler com.android.wm.shell.recents.RecentsTransitionHandler@7d1f25b
+12-31 12:54:18.829 V/WindowManagerShell(  839):  try handler com.android.wm.shell.pip.PipTransition@99e1af8
+12-31 12:54:18.829 V/WindowManagerShell(  839):  try handler com.android.wm.shell.splitscreen.StageCoordinator@8593bd1
+12-31 12:54:18.829 V/WindowManagerShell(  839):  try handler com.android.wm.shell.transition.RemoteTransitionHandler@2de5636
+12-31 12:54:18.829 V/WindowManagerShell(  839):  try handler com.android.wm.shell.transition.DefaultTransitionHandler@eda51d3
+12-31 12:54:18.829 V/WindowManagerShell(  839): start default transition animation, info = {id=17 t=CHANGE f=0x0 trk=0 r=[0@Point(0, 0)] c=[{WCT{android.window.IWindowContainerToken$Stub$Proxy@94e7fc6} m=CHANGE f=NONE p=WCT{android.window.IWindowContainerToken$Stub$Proxy@a7eeb87} leash=Surface(name=Task=11)/@0xef5d825 sb=Rect(0, 0 - 1600, 2560) eb=Rect(0, 0 - 2560, 1600) d=0 r=1->0:0},{WCT{android.window.IWindowContainerToken$Stub$Proxy@5379ab4} m=CHANGE f=NONE p=WCT{android.window.IWindowContainerToken$Stub$Proxy@507e6dd} leash=Surface(name=DefaultTaskDisplayArea)/@0x8267dfa sb=Rect(0, 0 - 1600, 2560) eb=Rect(0, 0 - 2560, 1600) d=0 r=1->0:-1},{WCT{android.window.IWindowContainerToken$Stub$Proxy@8a2d252} m=CHANGE f=IS_DISPLAY leash=Surface(name=WindowedMagnification:0:31)/@0xc21ffab sb=Rect(0, 0 - 1600, 2560) eb=Rect(0, 0 - 2560, 1600) d=0 r=1->0:-1 snapshot=Surface(name=RotationLayer)/@0xfa22608}]}
+12-31 12:54:18.829 V/WindowManagerShell(  839): Display is changing, resolve the animation hint.
+12-31 12:54:18.829 V/WindowManagerShell(  839):   task 11 isn't requesting seamless, so not seamless.
+12-31 12:54:18.830 V/WindowManagerShell(  839):  animated by com.android.wm.shell.transition.DefaultTransitionHandler@eda51d3
+12-31 12:54:18.898 V/WindowManagerShell(  839): Transition animation finished (aborted=false), notifying core (#17)android.os.BinderProxy@78d4c3e@0
+12-31 12:54:18.952 V/WindowManager(  519): Finish Transition #17: created at 12-31 12:54:18.633 collect-started=0.068ms request-sent=0.118ms started=2.994ms ready=110.588ms sent=191.892ms finished=315.969ms
+12-31 12:54:18.969 V/WindowManagerShell(  839): Track 0 became idle
+12-31 12:54:18.969 V/WindowManagerShell(  839): All active transition animations finished
+12-31 12:54:19.136 I/WindowManager(  519): finishDrawing of orientation change: Window{6f7e6c1 u0 Taskbar} 389ms
+12-31 12:54:19.145 I/WindowManager(  519): finishDrawing of orientation change: Window{b165a46 u0 StatusBar} 397ms
+12-31 12:54:20.103 D/ActivityManager(  519): sync unfroze 2637 com.google.android.tts for 3
+12-31 12:54:20.106 D/ActivityManager(  519): sync unfroze 2607 com.google.android.deskclock for 3
+12-31 12:54:20.154 D/ActivityManager(  519): sync unfroze 4324 com.google.android.apps.messaging for 3
+12-31 12:54:20.169 D/ActivityManager(  519): sync unfroze 4816 com.google.android.googlequicksearchbox for 3
+12-31 12:54:20.243 D/ActivityManager(  519): sync unfroze 1730 com.google.process.gservices for 7
+12-31 12:54:20.250 D/ActivityManager(  519): sync unfroze 2223 com.google.android.contacts for 3
+12-31 12:54:20.259 D/ActivityManager(  519): sync unfroze 2974 com.google.android.dialer for 3
+12-31 12:54:20.311 D/ActivityManager(  519): sync unfroze 4031 com.google.android.gm for 3
+12-31 12:54:20.369 D/ActivityManager(  519): sync unfroze 3929 com.google.android.projection.gearhead:shared for 3
+12-31 12:54:20.515 D/ActivityManager(  519): sync unfroze 1813 com.google.android.youtube for 3
+12-31 12:54:20.786 D/ActivityManager(  519): sync unfroze 3215 com.google.android.gms.unstable for 3
+12-31 12:54:22.109 D/AndroidRuntime( 9058): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:54:22.113 I/AndroidRuntime( 9058): Using default boot image
+12-31 12:54:22.113 I/AndroidRuntime( 9058): Leaving lock profiling enabled
+12-31 12:54:22.160 D/nativeloader( 9058): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:54:22.183 D/AndroidRuntime( 9058): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:54:23.206 D/AndroidRuntime( 9058): Shutting down VM
+12-31 12:54:23.614 I/AppsFilter(  519): interaction: PackageSetting{71001ca kz.drakkkkon.terminalkvest/10192} -> PackageSetting{51742b4 com.google.android.contacts/10154} BLOCKED
+12-31 12:54:23.660 D/ActivityManager(  519): sync unfroze 843 com.google.android.permissioncontroller for 6
+12-31 12:54:25.107 D/AndroidRuntime( 9086): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:54:25.110 I/AndroidRuntime( 9086): Using default boot image
+12-31 12:54:25.110 I/AndroidRuntime( 9086): Leaving lock profiling enabled
+12-31 12:54:25.154 D/nativeloader( 9086): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:54:25.183 D/AndroidRuntime( 9086): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:54:26.202 D/AndroidRuntime( 9086): Shutting down VM
+12-31 12:54:28.090 D/AndroidRuntime( 9105): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:54:28.092 I/AndroidRuntime( 9105): Using default boot image
+12-31 12:54:28.092 I/AndroidRuntime( 9105): Leaving lock profiling enabled
+12-31 12:54:28.137 D/nativeloader( 9105): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:54:28.160 D/AndroidRuntime( 9105): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:54:29.179 D/AndroidRuntime( 9105): Shutting down VM
+12-31 12:54:30.165 D/ActivityManager(  519): freezing 2607 com.google.android.deskclock
+12-31 12:54:30.169 D/ActivityManager(  519): freezing 2637 com.google.android.tts
+12-31 12:54:30.249 D/ActivityManager(  519): freezing 4816 com.google.android.googlequicksearchbox
+12-31 12:54:30.482 D/ActivityManager(  519): freezing 3929 com.google.android.projection.gearhead:shared
+12-31 12:54:30.535 D/ActivityManager(  519): freezing 4031 com.google.android.gm
+12-31 12:54:30.663 D/ActivityManager(  519): freezing 1813 com.google.android.youtube
+12-31 12:54:30.686 D/ActivityManager(  519): freezing 2974 com.google.android.dialer
+12-31 12:54:30.787 D/ActivityManager(  519): freezing 3215 com.google.android.gms.unstable
+12-31 12:54:31.068 D/AndroidRuntime( 9127): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:54:31.071 I/AndroidRuntime( 9127): Using default boot image
+12-31 12:54:31.071 I/AndroidRuntime( 9127): Leaving lock profiling enabled
+12-31 12:54:31.116 D/nativeloader( 9127): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:54:31.139 D/AndroidRuntime( 9127): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:54:32.161 D/AndroidRuntime( 9127): Shutting down VM
+12-31 12:54:33.622 I/AppsFilter(  519): interaction: PackageSetting{71001ca kz.drakkkkon.terminalkvest/10192} -> PackageSetting{ae5466 com.google.android.contacts/10154} BLOCKED
+12-31 12:54:34.050 D/AndroidRuntime( 9148): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:54:34.054 I/AndroidRuntime( 9148): Using default boot image
+12-31 12:54:34.054 I/AndroidRuntime( 9148): Leaving lock profiling enabled
+12-31 12:54:34.100 D/nativeloader( 9148): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:54:34.126 D/AndroidRuntime( 9148): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:54:35.151 D/AndroidRuntime( 9148): Shutting down VM
+12-31 12:54:35.154 I/AndroidRuntime( 9148): NOTE: attach of thread 'binder:9148_3' failed
+12-31 12:54:37.049 D/AndroidRuntime( 9180): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:54:37.054 I/AndroidRuntime( 9180): Using default boot image
+12-31 12:54:37.054 I/AndroidRuntime( 9180): Leaving lock profiling enabled
+12-31 12:54:37.111 D/nativeloader( 9180): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:54:37.138 D/AndroidRuntime( 9180): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:54:38.163 D/AndroidRuntime( 9180): Shutting down VM
+12-31 12:54:40.052 D/AndroidRuntime( 9199): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:54:40.055 I/AndroidRuntime( 9199): Using default boot image
+12-31 12:54:40.055 I/AndroidRuntime( 9199): Leaving lock profiling enabled
+12-31 12:54:40.100 D/nativeloader( 9199): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:54:40.122 D/AndroidRuntime( 9199): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:54:41.138 D/AndroidRuntime( 9199): Shutting down VM
+12-31 12:54:41.140 I/AndroidRuntime( 9199): NOTE: attach of thread 'binder:9199_3' failed
+12-31 12:54:43.032 D/AndroidRuntime( 9218): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:54:43.035 I/AndroidRuntime( 9218): Using default boot image
+12-31 12:54:43.035 I/AndroidRuntime( 9218): Leaving lock profiling enabled
+12-31 12:54:43.079 D/nativeloader( 9218): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:54:43.104 D/AndroidRuntime( 9218): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:54:44.122 D/AndroidRuntime( 9218): Shutting down VM
+12-31 12:54:46.021 D/AndroidRuntime( 9237): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:54:46.025 I/AndroidRuntime( 9237): Using default boot image
+12-31 12:54:46.025 I/AndroidRuntime( 9237): Leaving lock profiling enabled
+12-31 12:54:46.073 D/nativeloader( 9237): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:54:46.097 D/AndroidRuntime( 9237): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:54:47.126 D/AndroidRuntime( 9237): Shutting down VM
+12-31 12:54:47.129 I/AndroidRuntime( 9237): NOTE: attach of thread 'binder:9237_3' failed
+12-31 12:54:49.024 D/AndroidRuntime( 9256): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:54:49.027 I/AndroidRuntime( 9256): Using default boot image
+12-31 12:54:49.027 I/AndroidRuntime( 9256): Leaving lock profiling enabled
+12-31 12:54:49.073 D/nativeloader( 9256): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:54:49.097 D/AndroidRuntime( 9256): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:54:50.127 D/AndroidRuntime( 9256): Shutting down VM
+12-31 12:54:50.153 D/ActivityManager(  519): freezing 2223 com.google.android.contacts
+12-31 12:54:52.022 D/AndroidRuntime( 9275): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:54:52.025 I/AndroidRuntime( 9275): Using default boot image
+12-31 12:54:52.025 I/AndroidRuntime( 9275): Leaving lock profiling enabled
+12-31 12:54:52.071 D/nativeloader( 9275): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:54:52.094 D/AndroidRuntime( 9275): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:54:53.121 D/AndroidRuntime( 9275): Shutting down VM
+12-31 12:54:53.652 D/ActivityManager(  519): freezing 843 com.google.android.permissioncontroller
+12-31 12:54:55.014 D/AndroidRuntime( 9294): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:54:55.017 I/AndroidRuntime( 9294): Using default boot image
+12-31 12:54:55.017 I/AndroidRuntime( 9294): Leaving lock profiling enabled
+12-31 12:54:55.063 D/nativeloader( 9294): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:54:55.086 D/AndroidRuntime( 9294): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:54:56.108 D/AndroidRuntime( 9294): Shutting down VM
+12-31 12:54:58.000 D/AndroidRuntime( 9314): >>>>>> START com.android.internal.os.RuntimeInit uid 2000 <<<<<<
+12-31 12:54:58.003 I/AndroidRuntime( 9314): Using default boot image
+12-31 12:54:58.003 I/AndroidRuntime( 9314): Leaving lock profiling enabled
+12-31 12:54:58.048 D/nativeloader( 9314): InitDefaultPublicLibraries for_preload=1: libandroid.so:libaaudio.so:libamidi.so:libbinder_ndk.so:libc.so:libcamera2ndk.so:libdl.so:libEGL.so:libGLESv1_CM.so:libGLESv2.so:libGLESv3.so:libicu.so:libicui18n.so:libicuuc.so:libjnigraphics.so:liblog.so:libmediandk.so:libm.so:libnativehelper.so:libnativewindow.so:libOpenMAXAL.so:libOpenSLES.so:libRS.so:libstdc++.so:libsync.so:libvulkan.so:libwebviewchromium_plat_support.so:libz.so
+12-31 12:54:58.071 D/AndroidRuntime( 9314): Calling main entry com.android.commands.uiautomator.Launcher
+12-31 12:54:59.090 D/AndroidRuntime( 9314): Shutting down VM
