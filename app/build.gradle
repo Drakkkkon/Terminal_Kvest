@@ -12,6 +12,7 @@ android {
         targetSdk 35
         versionCode 12
         versionName '1.6.0-rc1'
+        manifestPlaceholders = [title: 'Terminal Quest']
     }
     signingConfigs {
         if (keystore) release {
@@ -23,5 +24,12 @@ android {
     }
     buildTypes {
         release { if (keystore) signingConfig signingConfigs.release }
+        // пробная сборка: ставится рядом с основной версией и не трогает её данные
+        preview {
+            initWith debug
+            debuggable false
+            applicationIdSuffix '.preview'
+            manifestPlaceholders = [title: 'Terminal Quest проба']
+        }
     }
 }

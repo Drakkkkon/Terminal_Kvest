@@ -134,7 +134,11 @@ def _():
     sh(f'input tap {x} {y}'); time.sleep(2.5); shot('05-keyboard')
     shown = keyboard()
     sh('input text 0441'); sh('input keyevent 66'); time.sleep(1.5); shot('06-warning'); assert 'Спуститься' not in screen()
-    sh('input text 0440'); sh('input keyevent 66'); wait('Спуститься')
+    # пока открыта клавиатура, клавиши игры спрятаны: сначала убираем её
+    sh('input text 0440'); sh('input keyevent 66'); time.sleep(1.5); shot('06-code')
+    if keyboard():
+        sh('input keyevent 4')
+    wait('Спуститься')
     return 'клавиатура ' + ('показана' if shown else 'не показана')
 
 

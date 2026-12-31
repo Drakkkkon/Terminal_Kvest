@@ -172,7 +172,8 @@ canvas.pic{display:block;max-width:100%;height:auto;align-self:center;border-rad
 .choices .n{font-size:1.7rem}
 .choices .s,.tools .spare{display:none}
 .tools{grid-template-columns:repeat(auto-fit,minmax(62px,1fr));gap:12px 8px}
-.tools button{font-size:.8125rem!important;padding:4px 2px!important}
+.tools button{font-size:min(.8125rem,4.6vw,15px)!important;padding:4px 2px!important}
+.menu button:not(.pri){font-size:min(.9375rem,19px)!important}
 button.theme{font-size:.8125rem;gap:6px;padding:4px 6px}
 .swatch i:nth-child(2){display:none}
 #actions{gap:13px}
@@ -189,8 +190,8 @@ body{padding:22px 26px 14px}
 #alarm{margin:0 40px 14px}
 #actions{padding-top:20px}
 .choices{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.tools{grid-template-columns:repeat(auto-fit,minmax(88px,320px))}
-[data-screen=play] .tools,[data-screen=engine] .tools{grid-template-columns:repeat(auto-fit,minmax(88px,1fr))}
+.tools{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(0,320px)}
+[data-screen=play] .tools,[data-screen=engine] .tools{grid-auto-columns:minmax(0,1fr)}
 .menu{grid-template-columns:1.7fr 1fr 1fr 1fr;gap:16px}
 .menu button{min-height:62px!important}
 .menu button.pri{grid-column:auto;grid-row:span 2;order:0;font-size:1.6rem!important}
@@ -212,6 +213,11 @@ body{padding:22px 26px 14px}
 .story{font-size:1.125rem}
 .col{max-width:900px;width:100%}
 }
+@media (min-width:900px) and (max-width:1249px){
+.choices[data-n="4"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+.choices:not([data-n="1"]):not([data-n="2"]):not([data-n="4"]) .s{display:none}
+}
+@media (min-width:900px) and (max-height:680px){.words h2{font-size:2.6rem}.story{font-size:1rem}#bar{padding-top:16px}#cmd{margin-bottom:4px}.choices button{min-height:50px!important}}
 @media (min-width:1300px) and (min-height:760px){
 body{padding:34px 46px 22px}
 .choices button{min-height:68px!important;font-size:1.125rem!important}
@@ -276,7 +282,7 @@ body{flex-direction:row;gap:14px;padding:8px 12px}
 .choices{max-height:none;overflow:visible;grid-template-columns:1fr!important;margin:0;padding:0}
 .choices .s,.tools .spare{display:none}
 .choices button,.menu button{min-height:46px!important}
-.tools{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+.tools{grid-auto-flow:row;grid-template-columns:repeat(2,minmax(0,1fr))!important}
 .menu{grid-template-columns:repeat(2,minmax(0,1fr))}
 .menu button.pri{grid-column:span 2;grid-row:auto;font-size:1.2rem!important}
 .words h2{font-size:2rem}
@@ -299,3 +305,4 @@ body{flex-direction:row;gap:14px;padding:8px 12px}
 .nogap .swatch i+i{margin-left:3px}
 .nogap .words>.past+h2{margin-top:6px}
 @media (min-width:900px){.nogap .play>*+*{margin-top:0}}
+@media (min-width:1250px) and (max-width:1599px){.choices[data-n="4"] .s{display:none}}

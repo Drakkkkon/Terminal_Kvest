@@ -1,25 +1,36 @@
-# Терминал Квест
+# Terminal Quest
 
-Редактор текстовых квестов для Android в стиле консоли Windows.
+Текстовые квесты для Android и Windows: кампания «Двенадцатая смена», короткие истории, каталог игр и мастерская для своих квестов. Ответы можно нажимать или набирать словами, карта пройденного строится сама.
 
-- Картинки мест и персонажей из галереи
-- Квесты, сцены, выборы, предметы, концовки, проверка ошибок, прохождение
-- Импорт: Twine (.html, .twee), Ink, URQ (.qst), QSP (.qsp без пароля, .qsps), ChoiceScript, текст, .zip; экспорт в .json и .twee
-- Скачивание квестов внутри приложения: qsp.org, urq.plut.info, db.crem.xyz, forum.ifiction.ru, ifdb.org, ifarchive.org
-- Доска логики (кнопка «ЛОГИКА» в квесте): карточки сцен, стрелки выборов, заметки, правка прямо на доске
-- Темы, шрифты, размер и стиль; общий аккаунт Firebase
+- [Руководство](docs/GUIDE.md) · [Состояние релиза и проверки](docs/RELEASE-AUDIT.md) · [План кампании](docs/CAMPAIGN.md) · [Лицензии](docs/LICENSES.md)
 
-## Как собрать
-Откройте папку в Android Studio и нажмите Run. Или из консоли: `gradle assembleDebug`.
-Подписанная версия: задайте переменные `TK_KEYSTORE`, `TK_PASSWORD` и запустите `gradle assembleRelease`.
-Ключ подписи в репозиторий не кладётся.
+## Устройство
+Игра одна на обе платформы и лежит в `app/src/main/assets/www`. Оболочки только открывают окно, работают с файлами и скачивают квесты.
 
-## Где что лежит
-- `app/src/main/assets/www` — интерфейс (HTML, CSS, JavaScript) и шрифты
-- `app/src/main/java` — оболочка Android
-- `tests` — проверки: `cd tests && node importers.test.js`; доска: `node tests/board.js`
+- `app` — Android (Java, WebView)
+- `desktop` — Windows (C#, .NET Framework 4.8, WebView2), установщик `setup.nsi`
+- `tests` — проверки; `tests/device` — стенд на настоящей Windows и эмуляторах Android (GitHub Actions, ветка `release-prep`)
+
+| Файл в `www` | За что отвечает |
+|---|---|
+| `app.js` | экраны и ход игры |
+| `style.css` | дизайн-токены и вид |
+| `command.js`, `map.js`, `sound.js` | командная строка, карта, звуки |
+| `script.js`, `model.js` | язык скриптов и модель квеста |
+| `progress.js`, `winsave.js` | сохранения, старые файлы Windows |
+| `builtin.js`, `campaign.js`, `shorts.js` | встроенные истории |
+| `engines.js`, `urq.js`, `qsp/`, `ink.js` | импортированные игры |
+
+## Сборка
+Android: `gradle assembleDebug`; с подписью: переменные `TK_KEYSTORE`, `TK_PASSWORD` и `gradle assembleRelease`; пробная рядом с основной: `gradle assemblePreview`. Ключ в репозиторий не кладётся.
+
+Windows: `dotnet build desktop -c Release -o build/win`, затем `makensis -DSRC=<полный путь к build/win> -DOUT=<файл> desktop/setup.nsi`.
+
+Проверки: `node tests/story.js`, `importers.test.js`, `progress.js`, `engines.js`, `board.js`, `audit.js`, `ui.js`, `soak.js <минуты>` (кроме первых двух нужен playwright).
 
 ## Версии
+**1.6.0-rc1** (31 декабря 2026) — новый вид «Прибор» для телефона, планшета и компьютера; кампания, глава первая; командная строка; карта; журнал; звук; сохранение хода, в том числе в импортированных играх; копия сохранений в файл; Windows на общем коде с Android; зациклившийся QSP больше не вешает игру.
+
 **1.5.0** (11 декабря 2026) — доска логики: карточки сцен и стрелки выборов как в Miro, в стиле консоли; тяните ► с карточки, чтобы связать сцены; предметы, условия и скрипты видны на схеме; заметки; расстановка и масштаб двумя пальцами.
 
 **1.4.4** (5 декабря 2026) — файл больше 40 МБ не читается в память; архив RAR/7z с непрочитанным оглавлением не распаковывается.

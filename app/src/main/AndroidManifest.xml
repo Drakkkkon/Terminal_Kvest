@@ -5,7 +5,7 @@
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher_3d"
-        android:label="Terminal Quest"
+        android:label="${title}"
         android:taskAffinity=""
         android:usesCleartextTraffic="false"
         android:theme="@style/App">

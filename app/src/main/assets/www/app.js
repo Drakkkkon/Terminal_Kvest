@@ -181,7 +181,7 @@
     $('view').classList.toggle('board', route.name === 'board');
     $('view').replaceChildren.apply($('view'), body.flat(Infinity).filter(Boolean));
     var tools = (keys || []).flat().filter(Boolean), rows = [];
-    if (choices && choices.length) { var keysBox = div('choices', choices.filter(function (c) { return !c.secret; }).map(choiceKey)), n = keysBox.childNodes.length; keysBox.style.setProperty('--n', n < 5 ? n : n < 7 ? 3 : 4); if (n) rows.push(keysBox); }
+    if (choices && choices.length) { var keysBox = div('choices', choices.filter(function (c) { return !c.secret; }).map(choiceKey)), n = keysBox.childNodes.length; keysBox.dataset.n = n; keysBox.style.setProperty('--n', n < 5 ? n : n < 7 ? 3 : 4); if (n) rows.push(keysBox); }
     if (tools.length) rows.push(tools[0].classList.contains('menu') ? tools[0] : div('tools', tools));
     $('actions').replaceChildren.apply($('actions'), rows);
     $('alarm').hidden = !alarm || !choices; $('alarm').lastChild.textContent = choices ? alarm : '';
