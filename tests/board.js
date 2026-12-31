@@ -11,7 +11,7 @@ const path = require('path'), fs = require('fs'), assert = require('assert');
   const shot = n => p.screenshot({ path: `${out}/${n}.png` });
   const click = t => p.getByRole('button', { name: t }).first().click();
   await p.waitForTimeout(300);
-  await click(/Подземелье/); await click('ЛОГИКА'); await p.waitForTimeout(400);
+  await click('Мастерская'); await click(/Подземелье/); await click('ЛОГИКА'); await p.waitForTimeout(400);
   assert.equal(await p.locator('.bd-card').count(), 6);
   assert((await p.textContent('#modal')).includes('Как пользоваться')); await shot('1-help'); await click('ПОНЯТНО');
   await p.getByLabel('Вписать всё в экран').click(); await shot('2-board');
@@ -37,7 +37,7 @@ const path = require('path'), fs = require('fs'), assert = require('assert');
   await click('+ ЗАМЕТКА'); await p.locator('.bd-panel textarea').fill('Проверить ключ'); assert.equal(await p.locator('.bd-note').count(), 1);
   await shot('6-note');
   // данные сохраняются и переживают перезагрузку
-  await p.waitForTimeout(500); await p.reload(); await p.waitForTimeout(300);
+  await p.waitForTimeout(500); await p.reload(); await p.waitForTimeout(300); await click('Мастерская');
   await click(/Подземелье/); await click('ЛОГИКА'); await p.waitForTimeout(300);
   assert.equal(await p.locator('.bd-card').count(), 7); assert.equal(await p.locator('.bd-note').count(), 1);
   assert(await p.locator('.bd-card', { hasText: 'Сырой коридор' }).count());
@@ -47,6 +47,6 @@ const path = require('path'), fs = require('fs'), assert = require('assert');
   // удаление сцены с доски
   await p.locator('.bd-card', { hasText: 'Новая сцена' }).first().click({ position: { x: 40, y: 6 } });
     await p.getByRole('button', { name: 'Удалить сцену' }).click(); await p.locator('#modal').getByRole('button', { name: 'Удалить', exact: true }).click(); assert.equal(await p.locator('.bd-card').count(), 6);
-  await click('< СЦЕНЫ'); assert((await p.textContent('#view')).includes('Подземелье'));
+  await click('Сцены'); assert((await p.textContent('#title')).includes('Подземелье'));
   assert.deepEqual(errors, []); console.log('доска: всё в порядке, снимки в', out); await b.close();
 })().catch(e => { console.error(e); process.exit(1); });

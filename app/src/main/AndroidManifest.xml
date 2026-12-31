@@ -5,7 +5,8 @@
     <application
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher_3d"
-        android:label="Терминал Квест"
+        android:label="Terminal Quest"
+        android:taskAffinity=""
         android:usesCleartextTraffic="false"
         android:theme="@style/App">
         <activity android:name=".MainActivity" android:exported="true"

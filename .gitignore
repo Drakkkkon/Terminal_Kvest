@@ -4,3 +4,7 @@ local.properties
 *.jks
 *.keystore
 *.apk
+bin/
+obj/
+node_modules/
+__pycache__/

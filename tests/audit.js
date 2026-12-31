@@ -23,13 +23,13 @@ function png(w, h) {
       r.abort();
     });
     if (signedIn) await p.addInitScript(() => localStorage.setItem('tk.user', JSON.stringify({ uid: 'fake', email: 'test@example.com', refresh: 'fake' })));
-    await p.goto('https://app.test/index.html'); await p.getByText('Найдено квестов').waitFor();
+    await p.goto('https://app.test/index.html'); await p.getByRole('button', { name: 'Мастерская' }).waitFor();
     return p;
   };
   const cloudQuests = () => JSON.parse(cloud.json).quests;
   // 1. правки при синхронизации
   let p = await open(true);
-  const scene = async () => { await p.getByRole('button', { name: /Подземелье/ }).click(); await p.getByRole('button', { name: /Вход в пещеру/ }).click(); };
+  const scene = async () => { await p.getByRole('button', { name: 'Мастерская' }).click(); await p.getByRole('button', { name: /Подземелье/ }).click(); await p.getByRole('button', { name: /Вход в пещеру/ }).click(); };
   await p.waitForTimeout(800); await scene();
   const area = () => p.getByLabel('ТЕКСТ', { exact: true });
   for (const word of ['ПЕРВАЯ', 'ВТОРАЯ', 'ТРЕТЬЯ']) { await area().fill(word); await p.waitForTimeout(4200); }
@@ -37,7 +37,7 @@ function png(w, h) {
   // более свежая версия с другого устройства при открытом редакторе, затем правка поверх неё
   const other = cloudQuests(); const s = other.find(q => q.id === 'sample'); s.updated = Date.now() + 1000; s.scenes[0].text = 'С ДРУГОГО'; cloud = { json: JSON.stringify({ quests: other, del: {} }) };
   await area().fill('МОЯ'); await p.evaluate(() => 0); await p.waitForTimeout(5000);
-  const now = await area().inputValue(); await area().fill(now + ' ПЛЮС'); await p.waitForTimeout(4200); await p.reload(); await p.getByText('Найдено квестов').waitFor(); await scene();
+  const now = await area().inputValue(); await area().fill(now + ' ПЛЮС'); await p.waitForTimeout(4200); await p.reload(); await p.getByRole('button', { name: 'Мастерская' }).waitFor(); await scene();
   assert.equal(await area().inputValue(), now + ' ПЛЮС');
   console.log('OK 1: правки сохраняются');
   // 8. старая версия без картинок и квест больше 500 КБ
@@ -89,7 +89,7 @@ function png(w, h) {
   // большой файл не читается в память
   fs.writeFileSync('/tmp/auditz/huge.zip', Buffer.concat([Buffer.from('PK\x03\x04'), Buffer.alloc(41 * 1048576)]));
   await p.evaluate(() => { const o = Blob.prototype.arrayBuffer; window.read = 0; Blob.prototype.arrayBuffer = function () { window.read += this.size; return o.call(this); }; });
-  await p.getByRole('button', { name: 'ИМПОРТ' }).click();
+  await p.getByRole('button', { name: 'Мастерская' }).click(); await p.getByRole('button', { name: 'Открыть файл' }).click();
   const [chooser] = await Promise.all([p.waitForEvent('filechooser'), p.getByRole('button', { name: 'ВЫБРАТЬ ФАЙЛ' }).click()]);
   await chooser.setFiles('/tmp/auditz/huge.zip'); await p.getByText('Файл больше 40 МБ').waitFor();
   assert.equal(await p.evaluate(() => window.read), 0); await p.getByRole('button', { name: 'ОК' }).click();
@@ -105,7 +105,7 @@ function png(w, h) {
   // 4. сто картинок
   const photo = await p.evaluate(() => { const c = document.createElement('canvas'); c.width = 560; c.height = 420; const x = c.getContext('2d'), g = x.createLinearGradient(0, 0, 560, 420); g.addColorStop(0, '#000'); g.addColorStop(1, '#fff'); x.fillStyle = g; x.fillRect(0, 0, 560, 420); return c.toDataURL('image/jpeg', 0.7); });
   await p.evaluate(photo => new Promise(res => { const q = Model.quest('Сто'); q.pictures = Array.from({ length: 100 }, (_, i) => ({ id: 'p' + i, name: 'К' + i, style: 'paper', data: photo })); const r = indexedDB.open('terminalkvest', 1); r.onsuccess = () => { const t = r.result.transaction('kv', 'readwrite'); t.objectStore('kv').put({ quests: [Model.normalize(q)], del: {} }, 'data'); t.oncomplete = res; }; }), photo);
-  await p.reload(); await p.getByRole('button', { name: /Сто/ }).click();
+  await p.reload(); await p.getByRole('button', { name: 'Мастерская' }).click(); await p.getByRole('button', { name: /Сто/ }).click();
   const cdp = await p.context().newCDPSession(p); await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   const start = Date.now(); await p.getByRole('button', { name: /КАРТИНКИ \(100\)/ }).click(); await p.locator('canvas.pic[data-ready]').first().waitFor();
   console.log('100 картинок, первая видна через мс:', Date.now() - start);

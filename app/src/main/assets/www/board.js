@@ -465,7 +465,7 @@
     return {
       node: wrap,
       actions: [
-        btn('< СЦЕНЫ', function () { ctx.back(); }),
+        btn('Сцены', function () { ctx.back(); }),
         btn('+ СЦЕНА', function () { var c = centerWorld(), n = newScene(c.x - W / 2, c.y - H / 2); select(n, 'scene'); }, 'pri'),
         btn('+ ЗАМЕТКА', function () {
           var c = centerWorld(), p = free(snap(c.x - NW / 2), snap(c.y - NH / 2)), n = { id: M.uid(), x: p.x, y: p.y, text: '' };

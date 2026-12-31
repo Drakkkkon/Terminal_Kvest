@@ -51,7 +51,7 @@
       return out;
     });
     scenes.forEach(function (s) {
-      s.choices = s.choices.map(function (c) { c = c || {}; return { text: str(c.text, 500), to: ids.get(String(c.to)) || '', need: str(c.need, 500).trim(), if: str(c.if, 500).trim(), script: str(c.script, 5000), flee: !!c.flee }; });
+      s.choices = s.choices.map(function (c) { c = c || {}; return { text: str(c.text, 500), to: ids.get(String(c.to)) || '', need: str(c.need, 500).trim(), if: str(c.if, 500).trim(), script: str(c.script, 5000), flee: !!c.flee, secret: !!c.secret }; });
     });
     var pictures = [], have = new Set();
     (Array.isArray(q.pictures) ? q.pictures : []).slice(0, 100).forEach(function (p) {

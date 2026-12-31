@@ -23,9 +23,11 @@
   // состояние приводится к правильной форме; если сцены больше нет в квесте, продолжать нечего
   function clean(run, q) {
     if (!run || !q.scenes.some(function (s) { return s.id === run.at; })) return null;
-    var out = { at: run.at, over: '', items: [], say: [], vars: Object.create(null), killed: Object.create(null), dead: Object.create(null), seen: [], saved: Number(run.saved) || 0 };
+    var out = { at: run.at, over: '', items: [], say: [], vars: Object.create(null), killed: Object.create(null), dead: Object.create(null), seen: [], path: [], log: [], saved: Number(run.saved) || 0 };
     var strings = function (a, n, max) { return (Array.isArray(a) ? a : []).filter(function (x) { return typeof x === 'string'; }).slice(-n).map(function (x) { return x.slice(0, max); }); };
-    out.items = strings(run.items, 1000, 500); out.say = strings(run.say, 50, 5000); out.seen = strings(run.seen, 5000, 40);
+    out.items = strings(run.items, 1000, 500); out.say = strings(run.say, 50, 5000); out.seen = strings(run.seen, 5000, 40); out.path = strings(run.path, 200, 40); out.log = strings(run.log, 300, 5000);
+    if (out.seen.indexOf(out.at) < 0) out.seen.push(out.at);
+    if (out.path[out.path.length - 1] !== out.at) out.path.push(out.at);
     Object.keys(plain(run.vars)).forEach(function (k) { if (typeof run.vars[k] === 'number' && isFinite(run.vars[k])) out.vars[k] = run.vars[k]; });
     ['killed', 'dead'].forEach(function (f) { Object.keys(plain(run[f])).forEach(function (k) { if (run[f][k]) out[f][k] = true; }); });
     return out;

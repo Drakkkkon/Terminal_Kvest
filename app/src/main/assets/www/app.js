@@ -1,10 +1,14 @@
 (function () {
   'use strict';
-  var VERSION = window.Android ? Android.version() : '1.5.0';
+  // оболочка: Android или Windows; в обычном браузере её нет
+  var Host = window.Android || window.Desktop || null;
+  var VERSION = Host ? Host.version() : '1.6.0';
   var M = window.Model;
   var $ = function (id) { return document.getElementById(id); };
 
   var THEMES = {
+    device: { n: 'Прибор', c: ['#0F3A3D', '#F4E7C6', '#FFF6DF', '#9CC0B6', '#4F8587', '#FFB79C', '#FFD28A', '#9FE0D6', '#FFA08C', '#17494C', '#F4E7C6'] },
+    contrast: { n: 'Контрастная', c: ['#000000', '#FFFFFF', '#FFFFFF', '#D0D0D0', '#A0A0A0', '#FFD400', '#FFD400', '#7DE3FF', '#FF9E9E', '#000000', '#FFFFFF'] },
     cmd: { n: 'Консоль Windows', c: ['#0C0C0C', '#CCCCCC', '#F2F2F2', '#8A8A8A', '#767676', '#16C60C', '#F9F1A5', '#61D6D6', '#E74856', '#F2F2F2', '#0C0C0C'] },
     green: { n: 'Зелёный фосфор', c: ['#030A03', '#33FF66', '#B6FFC8', '#1FA847', '#1B7A35', '#7CFF9E', '#D4FF7A', '#6FFFD2', '#FF7A66', '#33FF66', '#030A03'] },
     amber: { n: 'Янтарь', c: ['#0D0800', '#FFB000', '#FFD98A', '#B87F00', '#8A6000', '#FFCC33', '#FFE08A', '#FFC266', '#FF6B4A', '#FFB000', '#0D0800'] },
@@ -15,30 +19,39 @@
     light: { n: 'Светлая', c: ['#F2F2F2', '#1A1A1A', '#000000', '#555555', '#777777', '#0E6B0E', '#6B5200', '#00606B', '#B00020', '#0C0C0C', '#F2F2F2'] }
   };
   var VARS = ['bg', 'fg', 'hi', 'dim', 'line', 'accent', 'prompt', 'link', 'err', 'barbg', 'barfg'];
-  var FONTS = { fixed: ['Fixedsys', "'Fixedsys',monospace"], press: ['Press Start', "'PressStart',monospace"], pixelify: ['Pixelify', "'Pixelify',monospace"], handjet: ['Handjet', "'Handjet',monospace"], mono: ['Системный', 'monospace'] };
+  var FONTS = { plex: ['Plex Mono', "'Plex',monospace"], fixed: ['Fixedsys', "'Fixedsys',monospace"], press: ['Press Start', "'PressStart',monospace"], pixelify: ['Pixelify', "'Pixelify',monospace"], handjet: ['Handjet', "'Handjet',monospace"], mono: ['Системный', 'monospace'] };
   var SIZES = { s: ['Мелкий', 14], m: ['Обычный', 16], l: ['Крупный', 19], xl: ['Огромный', 23] };
+  var SPEEDS = { off: ['Сразу', 0], fast: ['Быстро', 140], slow: ['Медленно', 45] };
+  var SOUNDS = { off: ['Выключен'], low: ['Тихо'], mid: ['Обычно'], high: ['Громко'] };
+  var CASES = { light: ['Светлый'], dark: ['Тёмный'] };
   var STYLES = { normal: ['Обычный', 400, 'normal'], bold: ['Жирный', 700, 'normal'], italic: ['Курсив', 400, 'italic'] };
 
   function load(k, d) { try { var v = JSON.parse(localStorage.getItem(k)); return v == null ? d : v; } catch (e) { return d; } }
   function save(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { toast('Не удалось сохранить: память заполнена'); } }
 
-  var settings = Object.assign({ theme: 'cmd', font: 'fixed', size: 'm', style: 'normal', scan: false }, load('tk.settings', {}));
+  var stored_ = load('tk.settings', {});
+  // настройки из версий до 1.6: консольный вид был исходным, а не выбранным, поэтому он сменяется новым
+  if (stored_.ui !== 2) { if (stored_.theme === 'cmd') delete stored_.theme; if (stored_.font === 'fixed') delete stored_.font; stored_.ui = 2; }
+  var settings = Object.assign({ theme: 'device', font: 'plex', size: 'm', style: 'normal', scan: false, speed: 'fast', blink: true, sound: 'low', shell: 'light' }, stored_);
   var data = { quests: [], del: {} };
   var route = { name: 'main' }, game = null, syncText = '', syncTimer = null, syncing = null;
 
   function applySettings() {
-    var root = document.documentElement, t = THEMES[settings.theme] || THEMES.cmd;
+    var root = document.documentElement, t = THEMES[settings.theme] || THEMES.device;
     VARS.forEach(function (v, i) { root.style.setProperty('--' + v, t.c[i]); });
-    root.style.setProperty('--font', (FONTS[settings.font] || FONTS.fixed)[1]);
+    root.style.setProperty('--font', (FONTS[settings.font] || FONTS.plex)[1]);
     var px = (SIZES[settings.size] || SIZES.m)[1];
     root.style.fontSize = (settings.font === 'press' ? Math.round(px * 0.7) : px) + 'px';
     var s = STYLES[settings.style] || STYLES.normal;
     root.style.setProperty('--weight', s[1]); root.style.setProperty('--style', s[2]);
     document.body.classList.toggle('scan', !!settings.scan);
-    if (window.Android) Android.colors(t.c[9], t.c[0], isDarkText(t.c[9]), isDarkText(t.c[0]));
+    document.body.classList.toggle('noblink', !settings.blink);
+    document.body.classList.toggle('case-dark', settings.shell === 'dark');
+    Sound.level(settings.sound);
+    var shell = settings.shell === 'dark' ? '#23282A' : '#ABA695';
+    if (Host) Host.colors(shell, shell, settings.shell !== 'dark', settings.shell !== 'dark');
   }
 
-  function isDarkText(hex) { var n = parseInt(hex.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 140; }
 
   // ---------- помощники DOM (текст всегда вставляется как текст) ----------
   function el(tag, props) {
@@ -63,7 +76,7 @@
   var toastTimer;
   function toast(t) {
     var old = $('toast'); if (old) old.remove();
-    var e = el('div', { id: 'toast', class: 'box', role: 'status', style: 'position:fixed;left:16px;right:16px;top:56px;background:var(--bg);z-index:8;pointer-events:none' }, t);
+    var e = el('div', { id: 'toast', role: 'status' }, t);
     document.body.append(e); clearTimeout(toastTimer); toastTimer = setTimeout(function () { e.remove(); }, 2800);
   }
   var afterModal = null;
@@ -119,7 +132,9 @@
   }
   document.addEventListener('visibilitychange', function () { if (saveTimer) flush(); });
   function touch(q) { q.updated = Date.now(); persist(); scheduleSync(); }
-  function quest() { return data.quests.find(function (q) { return q.id === route.q; }); }
+  function byId(id) { return data.quests.find(function (q) { return q.id === id; }) || Builtin.find(id); }
+  function quest() { return byId(route.q); }
+  function everything() { return Builtin.all().concat(data.quests); }
 
   function scheduleSync() { if (!Cloud.user()) return; clearTimeout(syncTimer); syncTimer = setTimeout(syncNow, 3000); }
   function syncNow() {
@@ -131,7 +146,7 @@
       // свои квесты остаются теми же объектами: их держит открытый редактор, иначе правки теряются
       data.quests = merged.quests; data.del = merged.del; persist();
       var changed = JSON.stringify(data.quests) !== was;
-      if (route.name === 'main') { if (changed) render(); }
+      if (/^(main|workshop|library|saves)$/.test(route.name)) { if (changed) render(); }
       // открытый квест заменён более свежим из облака (или удалён): перерисовать, чтобы правки шли в него
       else if (before && quest() !== before && route.name !== 'play' && route.name !== 'engine') { var top = $('view').scrollTop; render(); $('view').scrollTop = top; }
     }).then(function () { setSync('Синхронизировано в ' + new Date().toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' })); },
@@ -140,42 +155,148 @@
   }
   function setSync(t) { syncText = t; var s = $('sync'); if (s) s.textContent = t; }
 
-  function go(r) { route = r; closeModal(); render(); $('view').scrollTop = 0; }
-  function screen(title, body, actions) {
-    $('title').textContent = title;
+  function go(r) { finishText(); if (route.name !== r.name) panel = ''; route = r; closeModal(); render(); $('view').scrollTop = 0; }
+  // keys — клавиши под экраном; choices — варианты ответа, с ними появляется командная строка
+  function screen(title, body, keys, choices, info) {
+    $('title').textContent = title; $('info').textContent = info || '';
+    document.body.dataset.screen = route.name;
     $('view').classList.toggle('board', route.name === 'board');
     $('view').replaceChildren.apply($('view'), body.flat(Infinity).filter(Boolean));
-    $('actions').replaceChildren.apply($('actions'), (actions || []).filter(Boolean));
+    var tools = (keys || []).flat().filter(Boolean), rows = [];
+    if (choices && choices.length) { var keysBox = div('choices', choices.filter(function (c) { return !c.secret; }).map(choiceKey)), n = keysBox.childNodes.length; keysBox.style.setProperty('--n', n < 5 ? n : n < 7 ? 3 : 4); if (n) rows.push(keysBox); }
+    if (tools.length) rows.push(tools[0].classList.contains('menu') ? tools[0] : div('tools', tools));
+    $('actions').replaceChildren.apply($('actions'), rows);
+    $('alarm').hidden = !alarm || !choices; $('alarm').lastChild.textContent = choices ? alarm : '';
+    $('cmd').hidden = !choices; current = choices || [];
+    if (!choices) { $('line').value = ''; document.body.classList.remove('typing'); } else match();
+  }
+  function choiceKey(c, i) {
+    var b = el('button', { type: 'button', class: c.old ? 'old' : '', onclick: function () { Sound.play('key'); choose(c); } },
+      el('span', { class: 'n', 'aria-hidden': 'true' }, String(i + 1)), el('span', { class: 't' }, c.label), c.note ? el('span', { class: 's' }, c.note) : null);
+    c.node = b; return b;
   }
 
-  // ---------- главный экран ----------
+  // ---------- главное меню ----------
+  function art(name, cls) { return el('div', { class: 'art ' + (cls || ''), 'aria-hidden': 'true', style: '--img:url(art/' + name + '.png)' }); }
+  function runs() {
+    return everything().map(function (q) { return { q: q, run: Progress.load(localStorage, q) }; }).filter(function (x) { return x.run; })
+      .sort(function (a, b) { return b.run.saved - a.run.saved; });
+  }
+  function when(t) {
+    var d = new Date(t), now = new Date(), hm = d.toLocaleTimeString('ru-RU', { hour: '2-digit', minute: '2-digit' });
+    return d.toDateString() === now.toDateString() ? 'сегодня в ' + hm : d.toLocaleDateString('ru-RU', { day: 'numeric', month: 'long' }) + ', ' + hm;
+  }
   function main() {
-    var list = data.quests.map(function (q, i) {
-      return el('button', { type: 'button', class: 'row', onclick: function () { go({ name: 'scenes', q: q.id }); } },
-        el('span', {}, '[' + (i + 1) + '] ' + q.name + '.квест'),
-        el('span', { class: 'dim' }, 'сцен: ' + q.scenes.length + (q.updated ? ' · ' + new Date(q.updated).toLocaleDateString('ru-RU') : ' · пример')));
+    var last = runs()[0];
+    var menu = div('menu',
+      last ? btn('Продолжить', function () { resume(last); }, 'pri') : btn('Начать кампанию', function () { startGame(Builtin.find('campaign')); }, 'pri'),
+      btn('Новая игра', function () { go({ name: 'library' }); }),
+      btn('Загрузить', function () { go({ name: 'saves' }); }),
+      btn('Каталог', function () { go({ name: 'catalog' }); }),
+      btn('Мастерская', function () { go({ name: 'workshop' }); }),
+      btn('Настройки', function () { go({ name: 'settings' }); }),
+      btn('Об игре', function () { go({ name: 'about' }); }),
+      Host && Host.quit ? btn('Выход', function () { Host.quit(); }) : null);
+    screen('Terminal Quest', [
+      div('hero', art('lake'),
+        el('h2', { class: 'logo' }, 'Terminal', el('br'), 'Quest'),
+        div('last', window.OLD_WEBVIEW ? div('err', OLD_WEBVIEW) : null,
+          last ? [div('dim', 'Последняя игра'), div('', last.q.name + ': «' + sceneById(last.q, last.run.at).name + '»'), div('', 'Сохранено ' + when(last.run.saved) + ' ', el('span', { class: 'cursor' }, '█'))]
+            : [div('dim', 'Кампания «Двенадцатая смена»'), div('', 'Полярная станция ждёт смену. ', el('span', { class: 'cursor' }, '█'))]))
+    ], [menu]);
+  }
+  function endings(q) {
+    var all = q.scenes.filter(function (s) { return s.end; }).length, got = (load('tk.ends', {})[q.id] || []).filter(function (id) { return sceneById(q, id); }).length;
+    return all && got ? 'концовок: ' + got + ' из ' + all : '';
+  }
+  function library() {
+    var row = function (q) {
+      var run = Progress.load(localStorage, q), info = [q.about || 'сцен: ' + q.scenes.length, run ? 'начато' : '', endings(q)].filter(Boolean).join(', ').replace('., ', '. ').replace(/\. ([а-я])/, function (a, c) { return '. ' + c.toUpperCase(); });
+      return el('button', { type: 'button', class: 'row', onclick: function () { playQuest(q); } }, el('h3', {}, q.name), el('span', { class: 'dim' }, info));
+    };
+    screen('Новая игра', [
+      div('stack col', row(Builtin.find('campaign'))),
+      div('stack col', div('dim', 'Короткие истории'), Builtin.all().filter(function (q) { return q.id !== 'campaign'; }).map(row)),
+      data.quests.length ? div('stack col', div('dim', 'Из мастерской и каталога'), data.quests.map(row)) : null
+    ], [btn('Назад', function () { go({ name: 'main' }); }), btn('Каталог', function () { go({ name: 'catalog' }); }), btn('Открыть файл', importDialog)]);
+  }
+  function saves() {
+    var list = runs();
+    screen('Загрузить', [
+      list.length ? div('stack col', list.map(function (x) {
+        return el('button', { type: 'button', class: 'row', onclick: function () { resume(x); } }, el('h3', {}, x.q.name),
+          el('span', {}, sceneById(x.q, x.run.at).name), el('span', { class: 'dim' }, 'Сохранено ' + when(x.run.saved) + ', открыто сцен: ' + x.run.seen.length + ' из ' + x.q.scenes.length));
+      })) : div('dim', 'Начатых игр пока нет. Игра сохраняется сама после каждого шага.'),
+      div('dim col', 'Копия в файле хранит квесты и прохождения. Её можно открыть на другом телефоне или компьютере.')
+    ], [btn('Назад', function () { go({ name: 'main' }); }), btn('Сохранить копию', exportAll), btn('Открыть копию', importDialog)]);
+  }
+  function exportAll() {
+    var out = {}; runs().forEach(function (x) { out[x.q.id] = x.run; });
+    exportFile('Terminal Quest ' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify({ app: 'terminalkvest', copy: 1, quests: data.quests, runs: out, ends: load('tk.ends', {}) }));
+  }
+  // копия добавляется к тому, что есть: более новое не затирается
+  function restoreAll(copy) {
+    var quests = 0, games = 0;
+    (Array.isArray(copy.quests) ? copy.quests : []).slice(0, 2000).forEach(function (raw) {
+      var q; try { q = M.normalize(raw); } catch (e) { return; }
+      if (Builtin.find(q.id)) return;
+      var i = data.quests.findIndex(function (x) { return x.id === q.id; });
+      if (i < 0) data.quests.push(q); else if (q.updated > data.quests[i].updated) data.quests[i] = q; else return;
+      delete data.del[q.id]; quests++;
     });
-    screen('Терминал Квест', [
-      div('', 'Терминал Квест [Версия ' + VERSION + ']', el('br'), 'Редактор текстовых квестов.'),
-      el('h2', {}, 'ТЕРМИНАЛ', el('br'), 'КВЕСТ_'),
-      window.OLD_WEBVIEW ? div('box err', OLD_WEBVIEW) : null,
-      grow(),
-      prompt_('C:\\Квесты', 'dir'),
-      div('stack', list),
-      div('dim', 'Найдено квестов: ' + data.quests.length),
-      prompt_('C:\\Квесты')
+    everything().forEach(function (q) {
+      var run = copy.runs && Object.prototype.hasOwnProperty.call(copy.runs, q.id) ? Progress.clean(copy.runs[q.id], q) : null, old = Progress.load(localStorage, q);
+      if (run && (!old || run.saved > old.saved) && Progress.save(localStorage, q.id, run)) games++;
+    });
+    var ends = load('tk.ends', {});
+    Object.keys(copy.ends || {}).slice(0, 5000).forEach(function (id) { var q = byId(id); if (q && Array.isArray(copy.ends[id])) ends[id] = Array.from(new Set((ends[id] || []).concat(copy.ends[id].filter(function (x) { return typeof x === 'string' && sceneById(q, x); })))); });
+    save('tk.ends', ends); persist(); scheduleSync(); go({ name: 'saves' });
+    modal(el('h3', {}, 'Копия открыта'), div('', 'Добавлено или обновлено квестов: ' + quests + ', прохождений: ' + games + '.'), btn('Готово', closeModal, 'pri'));
+  }
+  function about() {
+    screen('Об игре', [
+      div('stack col', el('h2', {}, 'Terminal Quest'), div('', 'Версия ' + VERSION), div('', 'Текстовые квесты с командной строкой, каталогом и мастерской для своих историй.'),
+        div('dim', 'Команды набираются только внутри игры. На устройстве они ничего не запускают.')),
+      div('stack col', el('h3', {}, 'Сторонние части'),
+        ['Шрифты IBM Plex Mono, Handjet, Pixelify Sans, Press Start 2P: SIL Open Font License', 'Шрифт Fixedsys Excelsior: общественное достояние', 'Движок QSP и конвертеры: MIT', 'inkjs: MIT', '7-Zip (7z-wasm): LGPL и условия unRAR', 'Картинки и звуки созданы для игры'].map(function (t) { return div('dim', t); }))
+    ], [btn('Назад', function () { go({ name: 'main' }); })]);
+  }
+
+  // библиотека Windows 0.2–0.4 забирается один раз, сами файлы остаются на диске
+  function takeOld(files) {
+    files.forEach(function (f) {
+      try {
+        var raw = atob(f.data), bytes = new Uint8Array(raw.length); for (var i = 0; i < raw.length; i++) bytes[i] = raw.charCodeAt(i);
+        var old = WinSave.open(f.name, bytes), own = { 'cave.tqs': 'sample', 'goblin.tqs': 'demo-fight' }[f.name.toLowerCase()];
+        if (!old) return;
+        if (own) {
+          var q = byId(own), at = q && q.scenes[+old.at.slice(1)]; if (!old.at || !at || Progress.load(localStorage, q)) return;
+          return Progress.save(localStorage, own, { at: at.id, items: own === 'sample' ? ['факел'].concat(old.key ? ['ключ'] : []) : old.sword ? ['меч'] : [], vars: own === 'sample' ? {} : { 'монеты': old.sword ? 2 : 5, '_был': 1 }, seen: [at.id], saved: Date.now() });
+        }
+        data.quests.push(old.quest); if (old.at) Progress.save(localStorage, old.quest.id, { at: old.at, seen: [old.at], saved: Date.now() });
+      } catch (e) { /* нечитаемый файл остаётся на диске как был */ }
+    });
+    settings.oldWin = true; save('tk.settings', settings);
+  }
+
+  // ---------- мастерская ----------
+  function workshop() {
+    screen('Мастерская', [
+      data.quests.length ? div('stack col', data.quests.map(function (q) {
+        return el('button', { type: 'button', class: 'row', onclick: function () { go({ name: 'scenes', q: q.id }); } }, el('h3', {}, q.name),
+          el('span', { class: 'dim' }, 'сцен: ' + q.scenes.length + (q.updated ? ', изменён ' + new Date(q.updated).toLocaleDateString('ru-RU') : ', пример')));
+      })) : div('dim', 'Здесь появятся ваши квесты. Создайте первый или откройте файл.')
     ], [
-      btn('+ КВЕСТ', function () {
+      btn('Назад', function () { go({ name: 'main' }); }), btn('Открыть файл', importDialog),
+      btn('Новый квест', function () {
         askText('Название квеста', '', function (name) { var q = M.quest(name); data.quests.unshift(q); touch(q); go({ name: 'scenes', q: q.id }); });
-      }, 'pri'),
-      btn('ИМПОРТ', importDialog),
-      btn('НАСТРОЙКИ', function () { go({ name: 'settings' }); })
+      }, 'pri')
     ]);
   }
 
   function importDialog() {
-    modal(el('h3', {}, 'Импорт квеста'),
-      div('pre', 'Twine: .html, .twee, .tw\nInk: .ink\nURQ: .qst\nQSP: .qsp, .qsps\nАрхивы: .zip, .rar, .7z, .qsz\nChoiceScript: .txt\nТекст: .txt, .md\nТерминал Квест: .json'),
+    modal(el('h3', {}, 'Открыть файл'),
+      div('pre', 'Terminal Quest: .json, старые .tqs и .tqw\nTwine: .html, .twee, .tw\nInk: .ink\nURQ: .qst\nQSP: .qsp, .qsps\nАрхивы: .zip, .rar, .7z, .qsz\nChoiceScript: .txt\nТекст: .txt, .md'),
       div('dim', 'Переносятся сцены, тексты и переходы. Скрипты и переменные других движков не выполняются.'),
       div('dim pre', 'Обычный текст:\n# Название сцены\nТекст сцены\n> Выбор -> Другая сцена'),
       btn('ВЫБРАТЬ ФАЙЛ', function () { closeModal(); $('file').value = ''; $('file').click(); }, 'pri'),
@@ -189,6 +310,16 @@
     f.arrayBuffer().then(function (buf) { importBytes(f.name, new Uint8Array(buf)); });
   };
   function importBytes(name, bytes) {
+    try {
+      if (/\.json$/i.test(name)) { var copy = JSON.parse(new TextDecoder().decode(bytes)); if (copy && copy.copy === 1) return restoreAll(copy); }
+      var old = WinSave.open(name, bytes);
+      if (old) {
+        data.quests.unshift(old.quest); persist(); scheduleSync();
+        if (old.at) Progress.save(localStorage, old.quest.id, { at: old.at, seen: [old.at], saved: Date.now() });
+        go({ name: 'scenes', q: old.quest.id });
+        return modal(el('h3', {}, 'Квест из Windows открыт'), div('', old.at ? 'Прохождение тоже перенесено: «ИГРАТЬ» предложит продолжить.' : 'Квест добавлен в мастерскую.'), btn('Готово', closeModal, 'pri'));
+      }
+    } catch (e) { if (/\.tq[sw]$/i.test(name)) return modal(div('err', 'Не удалось открыть: ' + e.message), btn('ОК', closeModal)); }
     modal(div('', 'Распаковываю и импортирую «' + name + '»…'));
     // даём окну отрисоваться до тяжёлой распаковки
     setTimeout(function () {
@@ -199,7 +330,7 @@
           data.quests.splice(i, 0, q); if (g.original) putOriginal(q.id, g.original); g.warnings.forEach(function (w) { warnings.add(w); });
         });
         persist(); scheduleSync();
-        go(r.games.length === 1 ? { name: 'scenes', q: r.games[0].quest.id } : { name: 'main' });
+        go(r.games.length === 1 ? { name: 'scenes', q: r.games[0].quest.id } : { name: 'workshop' });
         modal(el('h3', {}, 'Импортировано игр: ' + r.games.length),
           r.games.map(function (g) { return div('', '«' + g.quest.name + '» · ' + g.format + ', сцен: ' + g.quest.scenes.length); }),
           warnings.size ? div('box err', Array.from(warnings).map(function (w) { return div('', w); })) : null,
@@ -213,13 +344,13 @@
   var waiting = {}, seq = 0;
   // скачивает через Android (без ограничений браузера); возвращает { bytes, name }
   function download(url) {
-    if (!window.Android) return fetch(url).then(function (r) { if (!r.ok) throw new Error('сервер ответил ' + r.status); return r.arrayBuffer().then(function (b) { return { bytes: new Uint8Array(b), name: decodeURIComponent(r.url.split('?')[0].split('/').pop()) }; }); });
-    return new Promise(function (res, rej) { var id = ++seq; waiting[id] = { res: res, rej: rej }; Android.download(id, url); });
+    if (!Host) return fetch(url).then(function (r) { if (!r.ok) throw new Error('сервер ответил ' + r.status); return r.arrayBuffer().then(function (b) { return { bytes: new Uint8Array(b), name: decodeURIComponent(r.url.split('?')[0].split('/').pop()) }; }); });
+    return new Promise(function (res, rej) { var id = ++seq; waiting[id] = { res: res, rej: rej }; Host.download(id, url); });
   }
   window.appDownloaded = function (id, error, name) {
     var w = waiting[id]; if (!w) return; delete waiting[id];
     if (error) return w.rej(new Error(error));
-    fetch('__dl/' + id).then(function (r) { return r.arrayBuffer(); }).then(function (b) { Android.release(id); w.res({ bytes: new Uint8Array(b), name: name }); }, w.rej);
+    fetch('__dl/' + id).then(function (r) { return r.arrayBuffer(); }).then(function (b) { Host.release(id); w.res({ bytes: new Uint8Array(b), name: name }); }, w.rej);
   };
   var text = function (url) { return download(url).then(function (r) { return new TextDecoder().decode(r.bytes); }); };
 
@@ -227,17 +358,16 @@
   function source() { return Catalog.sources.find(function (x) { return x.id === route.site; }); }
   function state(id) { return sites[id] = sites[id] || { page: 0, next: '', query: '', platform: null, items: [], more: false, loading: false, error: '', shown: 60, token: 0 }; }
   function catalog() {
-    screen('Скачать квесты', [
-      prompt_('C:\\Сеть', 'catalog'),
-      div('dim', 'Игры скачиваются прямо здесь. Права на них принадлежат авторам.'),
+    screen('Каталог', [
+            div('dim', 'Игры скачиваются прямо здесь. Права на них принадлежат авторам.'),
       grow(),
-      [['ru', 'РУССКИЕ САЙТЫ'], ['en', 'АНГЛИЙСКИЕ САЙТЫ']].map(function (grp) {
-        return div('stack', el('h3', {}, grp[1]), Catalog.sources.filter(function (x) { return x.group === grp[0]; }).map(function (x) {
+      [['ru', 'На русском'], ['en', 'На английском']].map(function (grp) {
+        return div('stack col', div('dim', grp[1]), Catalog.sources.filter(function (x) { return x.group === grp[0]; }).map(function (x) {
           return el('button', { type: 'button', class: 'row', onclick: function () { go({ name: 'site', site: x.id }); if (!state(x.id).items.length) loadList(x, false); } },
-            el('span', {}, '> ' + x.name), el('span', { class: 'dim' }, x.about));
+            el('h3', {}, x.name), el('span', { class: 'dim' }, x.about));
         }));
       })
-    ], [btn('< НАСТРОЙКИ', function () { go({ name: 'settings' }); })]);
+    ], [btn('Назад', function () { go({ name: 'main' }); })]);
   }
   function loadList(src, more) {
     var st = state(src.id), token = ++st.token;
@@ -280,7 +410,7 @@
         return btn(p[0], function () { st.platform = p[1]; loadList(src, false); }, on ? 'on' : '');
       })) : null,
       search
-    ], [btn('< САЙТЫ', function () { go({ name: 'catalog' }); })]);
+    ], [btn('Назад', function () { go({ name: 'catalog' }); })]);
   }
   function gameDialog(src, item) {
     var status = div('prompt', 'Ищу файлы…'), box = div('stack');
@@ -303,17 +433,17 @@
   }
 
   // ---------- обновление приложения через облако ----------
-  var UPDATE_URL = 'https://raw.githubusercontent.com/Drakkkkon/maymani/main/updates/terminalkvest.json';
+  var UPDATE_URL = 'https://raw.githubusercontent.com/Drakkkkon/maymani/main/updates/' + (window.Desktop ? 'terminalquest-windows' : 'terminalkvest') + '.json';
   var updating = false;
   function checkUpdate(manual) {
-    if (!window.Android) { if (manual) toast('Обновление работает только в приложении на телефоне'); return; }
+    if (!Host) { if (manual) toast('Обновление работает только в приложении'); return; }
     if (manual) modal(div('prompt', 'Проверяю…'), btn('Отмена', closeModal));
     var waitWindow = manual ? $('modal').firstElementChild : null;
     var stillWaiting = function () { return manual ? waitWindow.isConnected && !$('modal').hidden : $('modal').hidden; };
     text(UPDATE_URL + '?t=' + Date.now()).then(function (t) {
       var info = JSON.parse(t);
       if (!stillWaiting()) return;
-      if (info.versionCode > Android.versionCode()) return offerUpdate(info);
+      if (info.versionCode > Host.versionCode()) return offerUpdate(info);
       if (manual) modal(div('', 'У вас последняя версия: ' + VERSION), btn('ОК', closeModal));
     }).catch(function (e) {
       if (manual && stillWaiting()) modal(div('err', 'Не удалось проверить: ' + e.message), btn('ОК', closeModal));
@@ -326,7 +456,7 @@
         if (updating) return;
         updating = true; offered = info;
         modal(div('prompt', 'Скачиваю обновление…'), btn('Скрыть', closeModal));
-        Android.update(String(info.url), String(info.sha256));
+        Host.update(String(info.url), String(info.sha256));
       }, 'pri'),
       btn('Позже', closeModal));
   }
@@ -334,7 +464,7 @@
   window.appUpdate = function (state, message) {
     updating = false;
     if (state === 'permission') {
-      return modal(div('', 'Разрешите «Терминал Квесту» устанавливать обновления в открывшихся настройках, вернитесь и нажмите «Продолжить».'),
+      return modal(div('', 'Разрешите игре устанавливать обновления в открывшихся настройках, вернитесь и нажмите «Продолжить».'),
         btn('ПРОДОЛЖИТЬ', function () { offerUpdate(offered); }, 'pri'), btn('Позже', closeModal));
     }
     if (state === 'error') return modal(div('err', 'Не удалось обновить: ' + message), btn('ОК', closeModal));
@@ -355,32 +485,30 @@
         el('span', { class: cls }, el('span', { class: 'link' }, M.pad(s.num) + ' '), s.name),
         el('span', { class: 'dim' }, info.join(' · ')));
     });
-    screen(q.name + '.квест', [
-      prompt_('C:\\Квесты\\' + q.name, 'tree'),
-      grow(),
-      div('stack', rows),
+    screen(q.name, [
+            div('stack', rows),
       q.original ? div('accent', 'Импортированная игра ' + Engines.kinds[q.original] + ': «ИГРАТЬ» запускает оригинал со всеми скриптами. Правки в сценах видны в «МЕНЮ» → «Играть по сценам».') : null,
       btn('ПРЕДМЕТЫ И ОРУЖИЕ (' + q.items.length + ')', function () { go({ name: 'items', q: q.id }); }, 'dash'),
       btn('КАРТИНКИ (' + q.pictures.length + ')', function () { go({ name: 'pictures', q: q.id }); }, 'dash'),
       q.original ? null : problems.length ? div('box err', el('div', { class: 'err' }, 'ПРОВЕРКА:'), problems.slice(0, 12).map(function (p) { return div('err', p); }), problems.length > 12 ? div('err', 'и ещё ' + (problems.length - 12)) : null)
         : q.original ? null : div('accent', 'ПРОВЕРКА: ошибок нет.')
     ], [
-      btn('< НАЗАД', function () { go({ name: 'main' }); }),
+      btn('Назад', function () { go({ name: 'workshop' }); }),
       btn('+ СЦЕНА', function () { var s = M.scene(q.scenes.length + 1); q.scenes.push(s); touch(q); go({ name: 'editor', q: q.id, s: s.id }); }),
       btn('ЛОГИКА', function () { go({ name: 'board', q: q.id }); }),
-      btn('▶ ИГРАТЬ', function () { playQuest(q); }, 'pri'),
+      btn('ИГРАТЬ', function () { playQuest(q, 'scenes'); }, 'pri'),
       btn('МЕНЮ', function () { questMenu(q); })
     ]);
   }
   function questMenu(q) {
     modal(el('h3', {}, q.name),
-      q.original ? btn('Играть по сценам редактора', function () { closeModal(); openGame(q); }) : null,
+      q.original ? btn('Играть по сценам редактора', function () { closeModal(); openGame(q, 'scenes'); }) : null,
       btn('Переименовать', function () { askText('Название квеста', q.name, function (v) { q.name = v; touch(q); render(); }); }),
       btn('Экспорт в файл (.json)', function () { closeModal(); exportFile(q.name + '.json', JSON.stringify({ app: 'terminalkvest', quest: q }, null, 1)); }),
       btn('Экспорт в Twee (Twine)', function () { closeModal(); exportFile(q.name + '.twee', toTwee(q)); }),
       btn('Удалить квест', function () {
         ask('Удалить квест «' + q.name + '»? Вернуть его будет нельзя.', 'Удалить', function () {
-          putOriginal(q.id, null); Progress.clear(localStorage, q.id); data.quests = data.quests.filter(function (x) { return x !== q; }); data.del[q.id] = Math.max(Date.now(), q.updated + 1); persist(); scheduleSync(); go({ name: 'main' });
+          putOriginal(q.id, null); Progress.clear(localStorage, q.id); data.quests = data.quests.filter(function (x) { return x !== q; }); data.del[q.id] = Math.max(Date.now(), q.updated + 1); persist(); scheduleSync(); go({ name: 'workshop' });
         });
       }, 'danger'),
       btn('Закрыть', closeModal));
@@ -397,7 +525,7 @@
   }
   function exportFile(name, content) {
     name = name.replace(/[\\\/:*?"<>|]/g, '_');
-    if (window.Android) return Android.saveFile(name, content);
+    if (Host) return Host.saveFile(name, content);
     var a = el('a', { href: URL.createObjectURL(new Blob([content])), download: name }); a.click();
   }
 
@@ -419,7 +547,6 @@
     var q = quest(); if (!q) return go({ name: 'main' });
     var redraw = function () { var top = $('view').scrollTop; touch(q); render(); $('view').scrollTop = top; };
     screen('Предметы и оружие', [
-      prompt_('C:\\' + q.name, 'items'),
       div('dim', 'Опишите вещи квеста. Чтобы игрок получил вещь, впишите её название в сцене в поле «Даёт» или командой «дать».'),
       grow(),
       q.items.map(function (it, i) {
@@ -432,7 +559,7 @@
       }),
       btn('+ ПРЕДМЕТ', function () { q.items.push({ name: '', weapon: false, info: '' }); redraw(); }, 'dash'),
       btn('+ ОРУЖИЕ', function () { q.items.push({ name: '', weapon: true, info: '' }); redraw(); }, 'dash')
-    ], [btn('< СЦЕНЫ', function () { go({ name: 'scenes', q: q.id }); })]);
+    ], [btn('Сцены', function () { go({ name: 'scenes', q: q.id }); })]);
   }
 
   // ---------- картинки ----------
@@ -500,7 +627,6 @@
     var redraw = function () { var top = $('view').scrollTop; touch(q); render(); $('view').scrollTop = top; };
     var wide = viewWidth() - 40;
     screen('Картинки', [
-      prompt_('C:\\' + q.name, 'dir *.pic'),
       div('dim', 'Картинки хранятся внутри квеста. Поставить их в сцену можно в редакторе, в разделе «КАРТИНКИ».'),
       grow(),
       q.pictures.map(function (p, i) {
@@ -521,7 +647,7 @@
       }),
       sizeNote(q)
     ], [
-      btn('< СЦЕНЫ', function () { go({ name: 'scenes', q: q.id }); }),
+      btn('Сцены', function () { go({ name: 'scenes', q: q.id }); }),
       btn('ИЗ ГАЛЕРЕИ', function () { pickPhoto(''); }, 'pri')
     ]);
   }
@@ -570,14 +696,14 @@
           redraw();
         } }, options())),
         field('НУЖЕН ПРЕДМЕТ (необязательно)', el('input', { value: c.need, oninput: on(c, 'need') })),
-        fold('УСЛОВИЕ И СКРИПТ', c.if || c.script || c.flee,
+        fold('УСЛОВИЕ И СКРИПТ', c.if || c.script || c.flee || c.secret,
+          btn(c.secret ? 'Тайный вариант: игрок набирает его сам' : 'Обычный вариант: видна клавиша', function () { c.secret = !c.secret; redraw(); }),
           field('ПОКАЗЫВАТЬ, ЕСЛИ', el('input', { value: c.if, placeholder: 'золото >= 3 и нет меч', oninput: on(c, 'if') })),
           scriptBox('СКРИПТ ПРИ ВЫБОРЕ', c, q),
           s.enemy ? btn('Можно выбрать, пока враг жив: ' + (c.flee ? 'ДА' : 'НЕТ'), function () { c.flee = !c.flee; redraw(); }) : null),
         btn('Убрать выбор', function () { s.choices.splice(i, 1); redraw(); }, 'danger'));
     });
     screen('Редактор — сцена ' + M.pad(s.num), [
-      prompt_('C:\\' + q.name, 'edit ' + M.pad(s.num) + '.txt'),
       field('НАЗВАНИЕ СЦЕНЫ', el('input', { value: s.name, maxlength: 200, oninput: on(s, 'name') })),
       field('ТЕКСТ', el('textarea', { value: s.text, oninput: on(s, 'text') })),
       fold('КАРТИНКИ', s.bg || s.who, pictureSlot(q, s, 'bg', redraw), pictureSlot(q, s, 'who', redraw)),
@@ -589,30 +715,31 @@
         field('ЧЕМ ПОБЕДИТЬ (через запятую)', el('input', { value: s.weakness, placeholder: 'пусто: любое оружие', oninput: on(s, 'weakness') })),
         div('dim', 'Жизнь одна: верное оружие убивает врага, неверное или пустые руки губят героя.')),
       fold('СКРИПТ СЦЕНЫ', s.script, scriptBox('ВЫПОЛНЯЕТСЯ ПРИ ВХОДЕ', s, q)),
-      s.end ? null : [div('dim', 'ВЫБОРЫ ИГРОКА'), choices, btn('+ ДОБАВИТЬ ВЫБОР', function () { s.choices.push({ text: '', to: '', need: '', if: '', script: '', flee: false }); redraw(); }, 'dash')],
+      s.end ? null : [div('dim', 'ВЫБОРЫ ИГРОКА'), choices, btn('+ ДОБАВИТЬ ВЫБОР', function () { s.choices.push({ text: '', to: '', need: '', if: '', script: '', flee: false, secret: false }); redraw(); }, 'dash')],
       q.start === s.id ? div('accent', 'Это стартовая сцена.') : btn('Сделать стартовой', function () { q.start = s.id; redraw(); }),
       q.scenes.length > 1 ? btn('Удалить сцену', function () {
         ask('Удалить сцену «' + s.name + '»?', 'Удалить', function () { removeScene(q, s); go({ name: 'scenes', q: q.id }); });
       }, 'danger') : null
     ], [
-      btn('< СЦЕНЫ', function () { go({ name: 'scenes', q: q.id }); }),
+      btn('Сцены', function () { go({ name: 'scenes', q: q.id }); }),
       btn('СОХРАНИТЬ', function () { go({ name: 'scenes', q: q.id }); toast('Сохранено'); }, 'pri')
     ]);
   }
 
-  // ---------- прохождение по сценам ----------
-  function startGame(q) {
-    game = Script.state(); game.at = ''; game.over = ''; game.say = []; game.seen = [];
-    enter(q, q.start, 0); go({ name: 'play', q: q.id });
+  // ---------- прохождение ----------
+  var panel = '', current = [], alarm = '', typed = '', past = [], pastAt = 0;
+  function startGame(q, from) {
+    game = Script.state(); game.at = ''; game.over = ''; game.say = []; game.seen = []; game.path = []; game.log = []; alarm = ''; panel = ''; typed = '';
+    enter(q, q.start, 0); go({ name: 'play', q: q.id, from: from || '' });
   }
+  function resume(x, from) { game = x.run; alarm = ''; panel = ''; typed = ''; go({ name: 'play', q: x.q.id, from: from || '' }); }
   // есть сохранённое прохождение: игрок сам решает, продолжить или начать заново
-  function openGame(q) {
+  function openGame(q, from) {
     var run = Progress.load(localStorage, q);
-    if (!run) return startGame(q);
-    var s = sceneById(q, run.at);
-    modal(el('h3', {}, q.name), div('', 'Вы остановились здесь: «' + s.name + '».'),
-      btn('ПРОДОЛЖИТЬ', function () { game = run; go({ name: 'play', q: q.id }); }, 'pri'),
-      btn('Начать заново', function () { closeModal(); startGame(q); }), btn('Отмена', closeModal));
+    if (!run) return startGame(q, from);
+    modal(el('h3', {}, q.name), div('', 'Вы остановились здесь: «' + sceneById(q, run.at).name + '».'),
+      btn('Продолжить', function () { resume({ q: q, run: run }, from); }, 'pri'),
+      btn('Начать заново', function () { closeModal(); startGame(q, from); }), btn('Отмена', closeModal));
   }
   var saveFailed = false;
   function keepGame(q) {
@@ -622,6 +749,72 @@
     if (!ok && !saveFailed) toast('Прогресс не сохраняется: память заполнена');
     saveFailed = !ok;
   }
+  function note(t) { game.log.push(t); if (game.log.length > 300) game.log = game.log.slice(-300); }
+
+  // ---------- командная строка ----------
+  function choose(c) { $('line').value = ''; alarm = ''; if (c.note !== undefined || c.label) typed = c.label; c.run(); }
+  function match() {
+    var v = $('line').value, r = v.trim() ? Command.find(v, current) : {}, tip = Command.complete(v, current);
+    current.forEach(function (c, i) { if (c.node) c.node.classList.toggle('match', r.run === i || (r.many || []).indexOf(i) >= 0); });
+    $('hint').hidden = !tip; $('hint').textContent = tip;
+  }
+  function warn(t) { alarm = t; Sound.play('error'); $('alarm').hidden = false; $('alarm').lastChild.textContent = t; match(); }
+  var HELP = 'Наберите ответ своими словами или его номер. Ещё есть команды: вещи, карта, журнал, осмотреться, заново, выход. Клавиша Tab дополняет слово, стрелка вверх возвращает прошлый ввод.';
+  function submit() {
+    var v = $('line').value, r = Command.find(v, current);
+    if (r.empty) return;
+    past = past.filter(function (h) { return h !== v; }).concat(v).slice(-50); pastAt = 0;
+    $('line').value = ''; Sound.play('key');
+    if (r.run != null) return choose(current[r.run]);
+    if (r.many) return warn('Подходит несколько ответов: ' + r.many.map(function (i) { return '«' + current[i].label + '»'; }).join(', ') + '.');
+    if (r.system === 'help') { alarm = ''; panel = 'help'; return render(); }
+    if (r.system === 'items' || r.system === 'map' || r.system === 'log') { if (route.name === 'play') { show(r.system); return; } return warn('В этой игре вещи и действия показаны на клавишах.'); }
+    if (r.system === 'look') { panel = ''; alarm = ''; return render(); }
+    if (r.system === 'again') { var again = document.querySelector('[data-key=again]'); return again && again.click(); }
+    if (r.system === 'exit') return window.appBack();
+    var word = v.trim().slice(0, 40);
+    warn('«' + word + '» здесь не сработает.' + (r.hint ? ' Может быть, «' + r.hint + '»?' : current.some(function (c) { return !c.secret; }) ? ' Попробуйте слова с клавиш или «помощь».' : ''));
+  }
+  $('cmd').onsubmit = function (e) { e.preventDefault(); submit(); };
+  $('line').oninput = match;
+  $('line').onfocus = function () { document.body.classList.add('typing'); };
+  $('line').onblur = function () { document.body.classList.remove('typing'); };
+  $('hint').onclick = function () { $('line').value = this.textContent; match(); $('line').focus(); };
+  $('line').onkeydown = function (e) {
+    if (e.key === 'Tab' && !$('hint').hidden) { e.preventDefault(); this.value = $('hint').textContent; match(); }
+    if (e.key === 'ArrowUp' || e.key === 'ArrowDown') {
+      if (!past.length) return; e.preventDefault();
+      pastAt = Math.max(0, Math.min(past.length, pastAt + (e.key === 'ArrowUp' ? 1 : -1)));
+      this.value = pastAt ? past[past.length - pastAt] : ''; match();
+    }
+  };
+  // на компьютере можно сразу печатать, не целясь мышью в строку
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { if ($('line').value) { $('line').value = ''; match(); } else window.appBack(); return; }
+    if (e.ctrlKey || e.metaKey || e.altKey || !$('modal').hidden || /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.nodeName)) return;
+    if (!$('cmd').hidden && e.key.length === 1 && e.key !== ' ') { finishText(); $('line').focus(); }
+    if (route.name === 'main' && e.key === 'Enter' && document.activeElement === document.body) { var b = document.querySelector('.menu .pri'); if (b) { e.preventDefault(); b.click(); } }
+  });
+
+  // ---------- появление текста ----------
+  var typing = null, shownText = '';
+  function finishText() { if (typing) { cancelAnimationFrame(typing.id); typing.a.textContent = typing.text; typing.b.textContent = ''; typing = null; } }
+  function story(text, key) {
+    var a = el('span', {}), b = el('span', { class: 'later', 'aria-hidden': 'true' }), box = div('story pre', a, b);
+    var speed = (SPEEDS[settings.speed] || SPEEDS.fast)[1];
+    if (!speed || key === shownText || matchMedia('(prefers-reduced-motion: reduce)').matches) { a.textContent = text; shownText = key; return box; }
+    shownText = key; b.textContent = text; box.onclick = finishText;
+    var t = typing = { id: 0, a: a, b: b, text: text }, start = 0;
+    var step = function (now) {
+      if (typing !== t) return;
+      start = start || now; var n = Math.floor((now - start) * speed / 1000);
+      if (n >= text.length) return finishText();
+      a.textContent = text.slice(0, n); b.textContent = text.slice(n); t.id = requestAnimationFrame(step);
+    };
+    t.id = requestAnimationFrame(step);
+    return box;
+  }
+
   function sceneById(q, id) { return q.scenes.find(function (x) { return x.id === id; }); }
   function perform(q, src, depth) {
     var r = Script.run(src, game);
@@ -638,8 +831,10 @@
     var s = sceneById(q, id); if (!s) return;
     game.at = id;
     if (game.seen.indexOf(id) < 0) game.seen.push(id);
+    game.path.push(id); if (game.path.length > 200) game.path = game.path.slice(-200);
+    note(s.name);
     if (depth > 30) { game.say.push('Скрипты зациклили переходы.'); return; }
-    Script.list(s.give).forEach(function (i) { Script.give(game, i); });
+    Script.list(s.give).forEach(function (i) { if (!Script.has(game, i)) { game.say.push('Получено: ' + i + '.'); game.got = true; } Script.give(game, i); });
     if (!perform(q, s.script, depth) && s.end && !alive(s)) game.over = s.end;
   }
   function alive(s) { return !!s.enemy && !game.dead[s.id]; }
@@ -657,68 +852,88 @@
       game.over = 'lose';
     }
   }
-  function inventory(q) {
-    modal(el('h3', {}, 'Инвентарь'),
-      game.items.length ? game.items.map(function (n) {
-        var it = itemInfo(q, n);
-        return div('box', div('hi', (it && it.weapon ? '⚔ ' : '· ') + n), it && it.info ? div('dim', it.info) : null);
-      }) : div('dim', 'Пусто.'),
-      Object.keys(game.vars).filter(function (k) { return k[0] !== '_'; }).map(function (k) { return div('dim', k + ': ' + game.vars[k]); }),
-      btn('Закрыть', closeModal));
-  }
+  function show(name) { finishText(); panel = panel === name ? '' : name; alarm = ''; render(); $('view').scrollTop = name === 'log' ? $('view').scrollHeight : 0; }
+  function leaveGame() { finishText(); go(route.from ? { name: route.from, q: route.q } : { name: 'main' }); }
   function play() {
-    var q = quest(); if (!q) return go({ name: 'main' });
-    var s = sceneById(q, game.at) || sceneById(q, q.start);
-    var fight = !game.over && alive(s);
+    var q = quest(); if (!q || !game) return go({ name: 'main' });
+    var s = sceneById(q, game.at) || sceneById(q, q.start), wide = window.innerWidth >= 900;
+    var fight = !game.over && alive(s), choices = [];
     keepGame(q);
-    var choices = [];
-    var redraw = function () { render(); $('view').scrollTop = $('view').scrollHeight; };
+    if (game.over) {
+      var ends = load('tk.ends', {}); ends[q.id] = ends[q.id] || [];
+      if (s.end && ends[q.id].indexOf(s.id) < 0) { ends[q.id].push(s.id); save('tk.ends', ends); }
+    }
+    var move = function (label, fn) { return function () { finishText(); panel = ''; note('> ' + label); game.say = []; game.got = false; fn(); game.say.forEach(note); Sound.play(game.over || (game.got ? 'item' : 'scene')); render(); $('view').scrollTop = 0; }; };
     if (fight) {
-      game.items.forEach(function (n) { var it = itemInfo(q, n); if (it && it.weapon) choices.push(['⚔ Атаковать: ' + n, function () { attack(q, s, n); redraw(); }]); });
-      choices.push(['⚔ Напасть без оружия', function () { attack(q, s, ''); redraw(); }]);
+      game.items.forEach(function (n) { var it = itemInfo(q, n); if (it && it.weapon) choices.push({ label: 'Атаковать: ' + n, note: '', run: move('Атаковать: ' + n, function () { attack(q, s, n); }) }); });
+      choices.push({ label: 'Напасть без оружия', note: '', run: move('Напасть без оружия', function () { attack(q, s, ''); }) });
     }
     if (!game.over && !s.end) s.choices.forEach(function (c) {
       if (fight && !c.flee) return;
       if (!Script.list(c.need).every(function (i) { return Script.has(game, i); })) return;
       try { if (!Script.test(c.if, game)) return; } catch (e) { return; }
-      choices.push([Script.fill(c.text || 'Далее', game), function () {
-        game.say = [];
-        if (!perform(q, c.script, 0)) {
-          if (sceneById(q, c.to)) enter(q, c.to, 0);
-          else if (!c.script.trim()) return toast('Этот выход никуда не ведёт');
-        }
-        render(); $('view').scrollTop = 0;
-      }]);
+      var label = Script.fill(c.text || 'Далее', game), been = !!c.to && game.seen.indexOf(c.to) >= 0;
+      choices.push({ label: label, secret: c.secret, to: c.to, old: been, note: c.to ? (been ? 'Уже были' : 'Новый путь') : '', run: function () {
+        if (!sceneById(q, c.to) && !c.script.trim()) return toast('Этот выход никуда не ведёт');
+        move(label, function () { if (!perform(q, c.script, 0) && sceneById(q, c.to)) enter(q, c.to, 0); })();
+      } });
     });
-    screen('Прохождение — ' + q.name, [
-      prompt_('C:\\' + q.name, 'start квест.exe'),
-      el('h2', {}, s.name),
-      [s.bg, s.who].map(function (id, i) { var p = picture(q, id); return p ? Pictures.view(p, viewWidth(), window.innerHeight * (i ? 0.3 : 0.36)) : null; }),
-      div('hi pre', Script.fill(s.text, game)),
-      fight ? div('box err', 'ВРАГ: ' + s.enemy) : null,
-      game.say.map(function (t) { return div('accent', t); }),
-      grow(),
-      game.over ? div(game.over === 'win' ? 'prompt' : 'err', game.over === 'win' ? '*** ПОБЕДА ***' : '*** КОНЕЦ ИГРЫ ***') : null,
-      div('stack', choices.map(function (c, i) { return btn('> ' + (i + 1) + '. ' + c[0], c[1], 'left'); })),
-      !game.over && !choices.length ? div('err', 'Выходов нет.') : null,
-      game.over ? null : prompt_('Ваш выбор')
-    ], [
-      btn('× ВЫХОД', function () { go({ name: 'scenes', q: q.id }); }),
-      btn('ИНВЕНТАРЬ (' + game.items.length + ')', function () { inventory(q); }),
-      btn('↻ СНАЧАЛА', function () { if (game.over) return startGame(q); ask('Начать заново? Текущее прохождение будет стёрто.', 'Начать заново', function () { startGame(q); }); })
-    ]);
+    choices.sort(function (a, b) { return !!a.secret - !!b.secret; });
+    var doors = choices.filter(function (c) { return !c.secret; }).map(function (c, i) { return { n: i + 1, to: c.to }; });
+    var box = $('view'), room = box.clientWidth - (window.innerWidth >= 700 ? 80 : 40);
+    var body = [], side = null, info = Object.keys(game.vars).filter(function (k) { return k[0] !== '_'; }).map(function (k) { return k + ': ' + game.vars[k]; }).join('   ');
+    if (panel === 'map') {
+      document.body.dataset.screen = 'play';
+      body.push(div('mapbox', QuestMap.view(q, game, doors, 0, 0, true)), div('dim', 'Пунктиром показаны ходы, которые вы ещё не проверили.'));
+    } else if (panel === 'items') {
+      body.push(el('h2', {}, 'Вещи'), game.items.length ? div('stack col', game.items.map(function (n) { var it = itemInfo(q, n); return div('box', el('h3', {}, n[0].toUpperCase() + n.slice(1) + (it && it.weapon ? ' (оружие)' : '')), it && it.info ? div('dim', Script.fill(it.info, game)) : null); })) : div('dim', 'Карманы пусты.'));
+    } else if (panel === 'log') {
+      body.push(el('h2', {}, 'Журнал'), div('log', game.log.map(function (t, i, a) { var move = t.indexOf('> ') === 0; return div(move ? 'dim' : a[i - 1] && a[i - 1].indexOf('> ') === 0 || !i ? 'hi' : 'accent', t); })));
+    } else if (panel === 'help') {
+      body.push(el('h2', {}, 'Помощь'), div('story', HELP), s.choices.some(function (c) { return c.secret; }) ? div('accent', 'В этой сцене можно набрать кое-что, чего нет на клавишах.') : null);
+    } else {
+      var pics = [s.bg, s.who].map(function (id, i) { var p = picture(q, id); return p ? Pictures.view(p, wide ? room * .42 : room, window.innerHeight * (wide ? .34 : i ? .22 : .28)) : null; }).filter(Boolean);
+      side = div('side', s.art ? art(s.art) : null, pics);
+      var end = game.over && s.end;
+      body.push(div('play', side, div('words',
+        typed && wide ? div('past', '> ' + typed.toLowerCase()) : null,
+        el('h2', {}, s.name), story(Script.fill(s.text, game), q.id + s.id + game.path.length),
+        game.say.map(function (t) { return div('accent', t); }),
+        fight ? el('div', { class: 'alarm' }, 'Враг: ' + s.enemy) : null,
+        game.over ? div('final ' + game.over, el('h3', {}, game.over === 'win' ? 'Финал' : 'Игра окончена'), div('dim', 'Открыто сцен: ' + game.seen.length + ' из ' + q.scenes.length + (end ? ', ' + endings(q) : ''))) : null,
+        !game.over && !choices.length ? div('err', 'Выходов нет.') : null)));
+    }
+    var tool = function (label, name) { return el('button', { type: 'button', class: panel === name ? 'on' : '', 'aria-pressed': String(panel === name), onclick: function () { Sound.play('key'); show(name); } }, label); };
+    var again = el('button', { type: 'button', class: game.over ? 'pri' : 'spare', 'data-key': 'again', onclick: function () { if (game.over) return startGame(q, route.from); ask('Начать заново? Текущее прохождение будет стёрто.', 'Начать заново', function () { startGame(q, route.from); }); } }, 'Заново');
+    screen(q.name, body, [tool('Вещи: ' + game.items.length, 'items'), tool('Карта', 'map'), tool('Журнал', 'log'), again, btn('Меню', leaveGame)], choices, info);
+    if (panel === 'map') { var m = document.querySelector('.mapbox'), v = m.firstChild; m.scrollLeft = +v.dataset.x - m.clientWidth / 2; m.scrollTop = +v.dataset.y - m.clientHeight / 2; }
+    else if (side) fitSide(q, side, doors, wide, choices.length);
+  }
+  // картинка и карта делят место, которое осталось от клавиш
+  function fitSide(q, side, doors, wide, count) {
+    var h = $('view').clientHeight - 38, pic = side.querySelector('.art'), own = side.querySelector('canvas');
+    if (!wide) {
+      var tall = h > 700 && window.innerWidth >= 600, words = side.nextSibling;
+      if (pic) pic.style.height = Math.max(84, Math.min(tall ? 380 : 210, Math.round(h * (tall ? .36 : count > 3 ? .3 : .42)))) + 'px';
+      var rest = h - side.offsetHeight - words.offsetHeight - 40;
+      if (tall && rest > 200) side.parentNode.append(QuestMap.view(q, game, doors, side.clientWidth, Math.min(420, rest), false) || '');
+      return;
+    }
+    if (pic) pic.style.height = Math.max(120, Math.min(340, Math.round(h < 330 ? h : h * .54))) + 'px';
+    var left = h - (pic ? pic.offsetHeight + 14 : 0) - (own ? own.offsetHeight + 14 : 0);
+    if (left > 110) side.append(QuestMap.view(q, game, doors, side.clientWidth, Math.min(460, left), false) || '');
   }
 
   // ---------- игра «как в оригинале» ----------
   var live = null;
-  function playQuest(q) {
-    if (!q.original) return openGame(q);
+  function playQuest(q, from) {
+    if (!q.original) return openGame(q, from);
     getOriginal(q.id).then(function (o) {
-      if (!o) return modal(div('', 'Оригинала этой игры нет на этом телефоне. Импортируйте файл ещё раз или играйте по сценам.'),
-        btn('Играть по сценам', function () { closeModal(); openGame(q); }, 'pri'), btn('Отмена', closeModal));
+      if (!o) return modal(div('', 'Оригинала этой игры нет на этом устройстве. Импортируйте файл ещё раз или играйте по сценам.'),
+        btn('Играть по сценам', function () { closeModal(); openGame(q, from); }, 'pri'), btn('Отмена', closeModal));
       if (o.kind === 'twine') {
-        if (!window.Android) return toast('Игры Twine запускаются только в приложении на телефоне');
-        return Android.playHtml(q.id, new TextDecoder().decode(o.bytes));
+        if (!Host) return toast('Игры Twine запускаются только в приложении');
+        return Host.playHtml(q.id, new TextDecoder().decode(o.bytes));
       }
       stopLive();
       var ui = {
@@ -735,7 +950,7 @@
             btn('Закрыть', function () { closeModal(); select(-1); }));
         }
       };
-      live = { q: q.id, ui: ui, ready: false, error: '', engine: null };
+      live = { q: q.id, from: from, ui: ui, ready: false, error: '', engine: null };
       var mine = live;
       go({ name: 'engine', q: q.id });
       Promise.resolve().then(function () {
@@ -750,21 +965,20 @@
   function engineScreen() {
     var q = quest(); if (!q || !live || live.q !== q.id) return go({ name: q ? 'scenes' : 'main', q: route.q });
     var v = live.engine && !live.error && live.ready ? live.engine.view() : { body: [], choices: [], tools: [] };
-    var leave = function () { stopLive(); go({ name: 'scenes', q: q.id }); };
+    var leave = function () { var from = live.from; stopLive(); go(from ? { name: from, q: q.id } : { name: 'main' }); };
+    var choices = v.choices.map(function (c) { return { label: c.label, note: '', run: function () { Sound.play('scene'); c.run(); $('view').scrollTop = 0; } }; });
     screen(q.name, [
-      v.body,
+      panel === 'help' ? div('story', HELP) : v.body,
       live.error ? div('err', 'Игра не запустилась: ' + live.error) : null,
-      !live.ready && !live.error ? div('prompt', 'Запускаю…') : null,
-      grow(),
-      div('stack', v.choices.map(function (c, i) { return btn('> ' + (i + 1) + '. ' + c.label, c.run, 'left'); }))
+      !live.ready && !live.error ? div('prompt', 'Запускаю…') : null
     ], [
-      btn('× ВЫХОД', leave),
       v.tools.map(function (t) { return btn(t.label, t.run); }),
-      btn('↻ СНАЧАЛА', function () {
+      el('button', { type: 'button', 'data-key': 'again', onclick: function () {
         if (!live.ready) return;
-        Promise.resolve(live.engine.start()).then(function () { render(); $('view').scrollTop = 0; });
-      })
-    ].flat());
+        ask('Начать эту игру заново?', 'Начать заново', function () { Promise.resolve(live.engine.start(true)).then(function () { render(); $('view').scrollTop = 0; }); });
+      } }, 'Заново'),
+      btn('Меню', leave)
+    ].flat(), choices);
   }
 
   // ---------- настройки ----------
@@ -805,6 +1019,7 @@
       btn('Создать аккаунт', function () { run('register'); }),
       btn('Забыли пароль?', function () { run('reset'); }));
   }
+  function toggle(label, key) { return btn(label + ': ' + (settings[key] ? 'да' : 'нет'), function () { change(key, !settings[key]); }); }
   function settingsScreen() {
     var themes = div('grid', Object.keys(THEMES).map(function (k) {
       var b = btn('', function () { change('theme', k); }, 'theme' + (settings.theme === k ? ' on' : ''));
@@ -813,18 +1028,18 @@
       return b;
     }));
     screen('Настройки', [
-      prompt_('C:\\Настройки', 'config'),
-      grow(),
-      category('look', 'ОФОРМЛЕНИЕ', themes,
-        select('Шрифт', 'font', FONTS), select('Размер', 'size', SIZES), select('Стиль', 'style', STYLES),
-        btn('Строки монитора: ' + (settings.scan ? 'ВКЛ' : 'ВЫКЛ'), function () { change('scan', !settings.scan); })),
-      category('quests', 'КВЕСТЫ', btn('СКАЧАТЬ КВЕСТЫ С САЙТОВ', function () { go({ name: 'catalog' }); }, 'pri'), btn('ИМПОРТ ИЗ ФАЙЛА', importDialog)),
-      category('account', 'АККАУНТ FIREBASE', account()),
-      category('update', 'ОБНОВЛЕНИЕ',
-        btn('ПРОВЕРИТЬ ОБНОВЛЕНИЕ', function () { checkUpdate(true); }, 'pri'),
-        btn('Проверять при запуске: ' + (settings.autoUpdate === false ? 'ВЫКЛ' : 'ВКЛ'), function () { change('autoUpdate', settings.autoUpdate === false); })),
-      category('help', 'ПОМОЩЬ',
-        div('', '1. «+ КВЕСТ» создаёт квест с первой сценой.'),
+      category('text', 'Текст и звук',
+        select('Размер текста', 'size', SIZES), select('Появление текста', 'speed', SPEEDS), select('Звук', 'sound', SOUNDS), toggle('Мигание курсора', 'blink')),
+      category('look', 'Оформление', select('Корпус', 'shell', CASES), themes,
+        select('Шрифт', 'font', FONTS), select('Начертание', 'style', STYLES), toggle('Строки развёртки', 'scan')),
+      category('copy', 'Сохранения', div('dim', 'Копия хранит квесты и прохождения. Ею же можно перенести игру между телефоном и компьютером.'), btn('Сохранить копию в файл', exportAll), btn('Открыть копию или старый файл Windows', importDialog)),
+      category('account', 'Общий аккаунт', account()),
+      category('update', 'Обновление',
+        btn('Проверить обновление', function () { checkUpdate(true); }, 'pri'),
+        btn('Проверять при запуске: ' + (settings.autoUpdate === false ? 'нет' : 'да'), function () { change('autoUpdate', settings.autoUpdate === false); })),
+      category('play', 'Как играть', div('', HELP), div('', 'Игра сохраняется сама после каждого шага.')),
+      category('help', 'Как создать квест',
+        div('', '1. «Новый квест» в мастерской создаёт квест с первой сценой.'),
         div('', '2. В сцене напишите текст и добавьте выборы. Для каждого укажите, куда он ведёт.'),
         div('', '3. Предмет: сцена может его дать, а выбор требовать. Названия должны совпадать.'),
         div('', 'Оружие и вещи описываются в «ПРЕДМЕТЫ И ОРУЖИЕ». Враг задаётся в сцене. Жизнь одна.'),
@@ -837,23 +1052,27 @@
         div('', '5. «ИГРАТЬ» запускает прохождение. Ошибки показаны под списком сцен.'),
         div('', '6. Архивы .zip, .rar, .7z распаковываются сами, все игры из них добавляются в список.'),
         div('', 'Всё сохраняется само.')),
-      div('about', 'Терминал Квест · версия ' + VERSION)
-    ], [btn('< НАЗАД', function () { go({ name: 'main' }); })]);
+      div('about', 'Terminal Quest, версия ' + VERSION)
+    ].map(function (n) { n.classList.add('col'); return n; }), [btn('Назад', function () { go({ name: 'main' }); })]);
   }
 
-  function render() { Pictures.forget($('view')); ({ main: main, scenes: scenes, editor: editor, play: play, items: itemsScreen, pictures: picturesScreen, board: boardScreen, engine: engineScreen, settings: settingsScreen, catalog: catalog, site: site })[route.name](); }
+  function render() { Pictures.forget($('view')); ({ main: main, library: library, saves: saves, about: about, workshop: workshop, scenes: scenes, editor: editor, play: play, items: itemsScreen, pictures: picturesScreen, board: boardScreen, engine: engineScreen, settings: settingsScreen, catalog: catalog, site: site })[route.name](); }
 
   // Кнопка «Назад» на телефоне: true — обработали сами
   window.appBack = function () {
     if (!$('modal').hidden) {
-      if ($('modal').dataset.locked) { closeModal(); stopLive(); go({ name: 'scenes', q: route.q }); } else closeModal();
+      if ($('modal').dataset.locked) { closeModal(); stopLive(); go({ name: 'main' }); } else closeModal();
       return true;
     }
-    if (route.name === 'engine') stopLive();
     if (route.name === 'main') return false;
-    go(route.name === 'editor' || route.name === 'play' || route.name === 'items' || route.name === 'pictures' || route.name === 'board' || route.name === 'engine' ? { name: 'scenes', q: route.q } : { name: route.name === 'site' ? 'catalog' : route.name === 'catalog' ? 'settings' : 'main' });
+    if ((route.name === 'play' || route.name === 'engine') && (panel || alarm)) { panel = ''; alarm = ''; render(); return true; }
+    if (route.name === 'play') { leaveGame(); return true; }
+    if (route.name === 'engine') { var from = live && live.from; stopLive(); go(from ? { name: from, q: route.q } : { name: 'main' }); return true; }
+    go(/^(editor|items|pictures|board)$/.test(route.name) ? { name: 'scenes', q: route.q } : { name: route.name === 'site' ? 'catalog' : route.name === 'scenes' ? 'workshop' : 'main' });
     return true;
   };
+  var sized = 0;
+  window.addEventListener('resize', function () { clearTimeout(sized); sized = setTimeout(function () { if (route.name === 'play' && !document.body.classList.contains('typing')) { finishText(); render(); } }, 150); });
 
   applySettings();
   openDb().then(function (stored) {
@@ -865,7 +1084,9 @@
     // испорченный квест не должен оставлять пустой экран: откладываем его, не удаляя
     data.broken = data.broken || [];
     data.quests = data.quests.map(function (q) { try { return M.normalize(q); } catch (e) { data.broken.push(q); return null; } }).filter(Boolean);
+    var cave = byId('sample'); if (cave && !cave.updated) { var lake = sceneById(cave, 'c'); if (lake) lake.art = 'lake'; }
+    if (Host && Host.old && !settings.oldWin) takeOld(Host.old());
     flush(); render(); syncNow();
-    if (window.Android && settings.autoUpdate !== false) checkUpdate(false);
+    if (Host && settings.autoUpdate !== false) checkUpdate(false);
   });
 })();

@@ -39,7 +39,7 @@ public class MainActivity extends Activity {
     protected void onCreate(Bundle state) {
         super.onCreate(state);
         web = new WebView(this);
-        web.setBackgroundColor(Color.BLACK);
+        web.setBackgroundColor(Color.parseColor("#ABA695"));
         web.getSettings().setJavaScriptEnabled(true);
         web.getSettings().setDomStorageEnabled(true);
         web.getSettings().setAllowFileAccess(false);
@@ -54,7 +54,7 @@ public class MainActivity extends Activity {
                 if (path.startsWith("__dl/")) return downloader.open(getCacheDir(), path.substring(5));
                 try {
                     String type = path.endsWith(".html") ? "text/html" : path.endsWith(".js") ? "text/javascript"
-                            : path.endsWith(".css") ? "text/css" : path.endsWith(".wasm") ? "application/wasm" : path.endsWith(".woff2") ? "font/woff2" : "font/ttf";
+                            : path.endsWith(".css") ? "text/css" : path.endsWith(".wasm") ? "application/wasm" : path.endsWith(".png") ? "image/png" : path.endsWith(".woff2") ? "font/woff2" : "font/ttf";
                     return new WebResourceResponse(type, "utf-8", getAssets().open("www/" + path));
                 } catch (IOException e) {
                     return new WebResourceResponse("text/plain", "utf-8", new ByteArrayInputStream(new byte[0]));
