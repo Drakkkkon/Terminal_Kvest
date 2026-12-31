@@ -91,6 +91,8 @@ def keyboard():
     return 'mInputShown=true' in sh('dumpsys input_method')
 
 
+# на свежем эмуляторе сервисы Google перезапускаются и закрывают приложения, которые брали у них шрифты
+time.sleep(90)
 sh('wm dismiss-keyguard')
 sh('settings put secure show_ime_with_hard_keyboard 1')
 print('Android', sh('getprop ro.build.version.release').strip(), sh('wm size').strip(), re.findall(r'versionName=\S+', sh('dumpsys package com.google.android.webview'))[:1], flush=True)
