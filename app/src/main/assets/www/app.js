@@ -374,13 +374,13 @@
   }
   function questMenu(q) {
     modal(el('h3', {}, q.name),
-      q.original ? btn('Играть по сценам редактора', function () { closeModal(); startGame(q); }) : null,
+      q.original ? btn('Играть по сценам редактора', function () { closeModal(); openGame(q); }) : null,
       btn('Переименовать', function () { askText('Название квеста', q.name, function (v) { q.name = v; touch(q); render(); }); }),
       btn('Экспорт в файл (.json)', function () { closeModal(); exportFile(q.name + '.json', JSON.stringify({ app: 'terminalkvest', quest: q }, null, 1)); }),
       btn('Экспорт в Twee (Twine)', function () { closeModal(); exportFile(q.name + '.twee', toTwee(q)); }),
       btn('Удалить квест', function () {
         ask('Удалить квест «' + q.name + '»? Вернуть его будет нельзя.', 'Удалить', function () {
-          putOriginal(q.id, null); data.quests = data.quests.filter(function (x) { return x !== q; }); data.del[q.id] = Math.max(Date.now(), q.updated + 1); persist(); scheduleSync(); go({ name: 'main' });
+          putOriginal(q.id, null); Progress.clear(localStorage, q.id); data.quests = data.quests.filter(function (x) { return x !== q; }); data.del[q.id] = Math.max(Date.now(), q.updated + 1); persist(); scheduleSync(); go({ name: 'main' });
         });
       }, 'danger'),
       btn('Закрыть', closeModal));
@@ -602,8 +602,25 @@
 
   // ---------- прохождение по сценам ----------
   function startGame(q) {
-    game = Script.state(); game.at = ''; game.over = ''; game.say = [];
+    game = Script.state(); game.at = ''; game.over = ''; game.say = []; game.seen = [];
     enter(q, q.start, 0); go({ name: 'play', q: q.id });
+  }
+  // есть сохранённое прохождение: игрок сам решает, продолжить или начать заново
+  function openGame(q) {
+    var run = Progress.load(localStorage, q);
+    if (!run) return startGame(q);
+    var s = sceneById(q, run.at);
+    modal(el('h3', {}, q.name), div('', 'Вы остановились здесь: «' + s.name + '».'),
+      btn('ПРОДОЛЖИТЬ', function () { game = run; go({ name: 'play', q: q.id }); }, 'pri'),
+      btn('Начать заново', function () { closeModal(); startGame(q); }), btn('Отмена', closeModal));
+  }
+  var saveFailed = false;
+  function keepGame(q) {
+    if (game.over) return Progress.clear(localStorage, q.id);
+    game.saved = Date.now();
+    var ok = Progress.save(localStorage, q.id, game);
+    if (!ok && !saveFailed) toast('Прогресс не сохраняется: память заполнена');
+    saveFailed = !ok;
   }
   function sceneById(q, id) { return q.scenes.find(function (x) { return x.id === id; }); }
   function perform(q, src, depth) {
@@ -620,6 +637,7 @@
   function enter(q, id, depth) {
     var s = sceneById(q, id); if (!s) return;
     game.at = id;
+    if (game.seen.indexOf(id) < 0) game.seen.push(id);
     if (depth > 30) { game.say.push('Скрипты зациклили переходы.'); return; }
     Script.list(s.give).forEach(function (i) { Script.give(game, i); });
     if (!perform(q, s.script, depth) && s.end && !alive(s)) game.over = s.end;
@@ -652,6 +670,7 @@
     var q = quest(); if (!q) return go({ name: 'main' });
     var s = sceneById(q, game.at) || sceneById(q, q.start);
     var fight = !game.over && alive(s);
+    keepGame(q);
     var choices = [];
     var redraw = function () { render(); $('view').scrollTop = $('view').scrollHeight; };
     if (fight) {
@@ -686,17 +705,17 @@
     ], [
       btn('× ВЫХОД', function () { go({ name: 'scenes', q: q.id }); }),
       btn('ИНВЕНТАРЬ (' + game.items.length + ')', function () { inventory(q); }),
-      btn('↻ СНАЧАЛА', function () { startGame(q); })
+      btn('↻ СНАЧАЛА', function () { if (game.over) return startGame(q); ask('Начать заново? Текущее прохождение будет стёрто.', 'Начать заново', function () { startGame(q); }); })
     ]);
   }
 
   // ---------- игра «как в оригинале» ----------
   var live = null;
   function playQuest(q) {
-    if (!q.original) return startGame(q);
+    if (!q.original) return openGame(q);
     getOriginal(q.id).then(function (o) {
       if (!o) return modal(div('', 'Оригинала этой игры нет на этом телефоне. Импортируйте файл ещё раз или играйте по сценам.'),
-        btn('Играть по сценам', function () { closeModal(); startGame(q); }, 'pri'), btn('Отмена', closeModal));
+        btn('Играть по сценам', function () { closeModal(); openGame(q); }, 'pri'), btn('Отмена', closeModal));
       if (o.kind === 'twine') {
         if (!window.Android) return toast('Игры Twine запускаются только в приложении на телефоне');
         return Android.playHtml(q.id, new TextDecoder().decode(o.bytes));
