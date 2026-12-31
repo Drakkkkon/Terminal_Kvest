@@ -166,6 +166,16 @@
     this.inventory = function () { return Array.from(inv.values()).map(function (x) { return { name: x.name, n: x.n, usable: q.labels.has('use_' + low(x.name)) }; }); };
     this.use = function (name) { if (q.labels.has('use_' + low(name))) turn(function () { jump('use_' + name); }); };
     this.vars = function () { return vars; };
+    // состояние между ходами: переменные, вещи, текст, кнопки и место в квесте
+    this.save = function () { return self.error ? null : JSON.stringify({ vars: Array.from(vars), inv: Array.from(inv), pc: pc, queue: queue, stack: stack, text: self.text, buttons: self.buttons, stopped: self.stopped, wait: self.wait }); };
+    this.load = function (s) {
+      try {
+        var o = JSON.parse(s); if (!(o.pc >= 0 && o.pc <= q.lines.length) || !Array.isArray(o.buttons)) return false;
+        vars = new Map(o.vars); inv = new Map(o.inv); pc = o.pc; queue = o.queue; stack = o.stack; steps = 0;
+        self.text = String(o.text); self.buttons = o.buttons.map(function (b) { return { label: String(b.label), to: String(b.to) }; }); self.stopped = !!o.stopped; self.wait = o.wait || null; self.error = '';
+        return true;
+      } catch (e) { return false; }
+    };
   }
   g.Urq = { Game: Game };
 })(typeof window !== 'undefined' ? window : globalThis);

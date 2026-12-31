@@ -121,7 +121,25 @@
   function putOriginal(id, value) {
     if (!db) return;
     var store = db.transaction('kv', 'readwrite').objectStore('kv');
-    if (value) store.put(value, 'orig:' + id); else store.delete('orig:' + id);
+    if (value) store.put(value, 'orig:' + id); else { store.delete('orig:' + id); store.delete('run:' + id); markLive(id, 0); }
+  }
+  // прохождение игры на родном движке; в localStorage только отметка для меню
+  function markLive(id, t) { var all = load('tk.live', {}); if (t) all[id] = t; else delete all[id]; save('tk.live', all); }
+  function putLive(id, value) {
+    if (!db) return;
+    var t = db.transaction('kv', 'readwrite'); t.objectStore('kv').put(value, 'run:' + id); t.oncomplete = function () { markLive(id, Date.now()); };
+  }
+  function getLive(id) {
+    return new Promise(function (res) {
+      if (!db || !load('tk.live', {})[id]) return res(null);
+      var r = db.transaction('kv').objectStore('kv').get('run:' + id);
+      r.onsuccess = function () { res(r.result || null); }; r.onerror = function () { res(null); };
+    });
+  }
+  var liveTimer = null;
+  function keepLive() {
+    clearTimeout(liveTimer); var mine = live;
+    liveTimer = setTimeout(function () { if (live !== mine || !mine.ready || mine.error) return; mine.engine.save().then(function (d) { if (d && live === mine) putLive(mine.q, d); }, function () {}); }, 300);
   }
   function getOriginal(id) {
     return new Promise(function (res) {
@@ -179,7 +197,8 @@
   // ---------- главное меню ----------
   function art(name, cls) { return el('div', { class: 'art ' + (cls || ''), 'aria-hidden': 'true', style: '--img:url(art/' + name + '.png)' }); }
   function runs() {
-    return everything().map(function (q) { return { q: q, run: Progress.load(localStorage, q) }; }).filter(function (x) { return x.run; })
+    var marks = load('tk.live', {});
+    return everything().map(function (q) { return { q: q, run: q.original && marks[q.id] ? { live: true, saved: marks[q.id] } : Progress.load(localStorage, q) }; }).filter(function (x) { return x.run; })
       .sort(function (a, b) { return b.run.saved - a.run.saved; });
   }
   function when(t) {
@@ -195,13 +214,11 @@
       btn('Каталог', function () { go({ name: 'catalog' }); }),
       btn('Мастерская', function () { go({ name: 'workshop' }); }),
       btn('Настройки', function () { go({ name: 'settings' }); }),
-      btn('Об игре', function () { go({ name: 'about' }); }),
-      Host && Host.quit ? btn('Выход', function () { Host.quit(); }) : null);
+      Host && Host.quit ? div('pair', btn('Об игре', function () { go({ name: 'about' }); }), btn('Выход', function () { Host.quit(); })) : btn('Об игре', function () { go({ name: 'about' }); }));
     screen('Terminal Quest', [
       div('hero', art('lake'),
         el('h2', { class: 'logo' }, 'Terminal', el('br'), 'Quest'),
-        div('last', window.OLD_WEBVIEW ? div('err', OLD_WEBVIEW) : null,
-          last ? [div('dim', 'Последняя игра'), div('', last.q.name + ': «' + sceneById(last.q, last.run.at).name + '»'), div('', 'Сохранено ' + when(last.run.saved) + ' ', el('span', { class: 'cursor' }, '█'))]
+        div('last', last ? [div('dim', 'Последняя игра'), div('', last.q.name + (last.run.live ? '' : ': «' + sceneById(last.q, last.run.at).name + '»')), div('', 'Сохранено ' + when(last.run.saved) + ' ', el('span', { class: 'cursor' }, '█'))]
             : [div('dim', 'Кампания «Двенадцатая смена»'), div('', 'Полярная станция ждёт смену. ', el('span', { class: 'cursor' }, '█'))]))
     ], [menu]);
   }
@@ -225,13 +242,13 @@
     screen('Загрузить', [
       list.length ? div('stack col', list.map(function (x) {
         return el('button', { type: 'button', class: 'row', onclick: function () { resume(x); } }, el('h3', {}, x.q.name),
-          el('span', {}, sceneById(x.q, x.run.at).name), el('span', { class: 'dim' }, 'Сохранено ' + when(x.run.saved) + ', открыто сцен: ' + x.run.seen.length + ' из ' + x.q.scenes.length));
+          x.run.live ? null : el('span', {}, sceneById(x.q, x.run.at).name), el('span', { class: 'dim' }, 'Сохранено ' + when(x.run.saved) + (x.run.live ? '' : ', открыто сцен: ' + x.run.seen.length + ' из ' + x.q.scenes.length)));
       })) : div('dim', 'Начатых игр пока нет. Игра сохраняется сама после каждого шага.'),
       div('dim col', 'Копия в файле хранит квесты и прохождения. Её можно открыть на другом телефоне или компьютере.')
     ], [btn('Назад', function () { go({ name: 'main' }); }), btn('Сохранить копию', exportAll), btn('Открыть копию', importDialog)]);
   }
   function exportAll() {
-    var out = {}; runs().forEach(function (x) { out[x.q.id] = x.run; });
+    var out = {}; runs().forEach(function (x) { if (!x.run.live) out[x.q.id] = x.run; });
     exportFile('Terminal Quest ' + new Date().toISOString().slice(0, 10) + '.json', JSON.stringify({ app: 'terminalkvest', copy: 1, quests: data.quests, runs: out, ends: load('tk.ends', {}) }));
   }
   // копия добавляется к тому, что есть: более новое не затирается
@@ -256,7 +273,7 @@
   function about() {
     screen('Об игре', [
       div('stack col', el('h2', {}, 'Terminal Quest'), div('', 'Версия ' + VERSION), div('', 'Текстовые квесты с командной строкой, каталогом и мастерской для своих историй.'),
-        div('dim', 'Команды набираются только внутри игры. На устройстве они ничего не запускают.')),
+        div('dim', 'Команды набираются только внутри игры. На устройстве они ничего не запускают.'), window.OLD_WEBVIEW ? div('box err', OLD_WEBVIEW) : null),
       div('stack col', el('h3', {}, 'Сторонние части'),
         ['Шрифты IBM Plex Mono, Handjet, Pixelify Sans, Press Start 2P: SIL Open Font License', 'Шрифт Fixedsys Excelsior: общественное достояние', 'Движок QSP и конвертеры: MIT', 'inkjs: MIT', '7-Zip (7z-wasm): LGPL и условия unRAR', 'Картинки и звуки созданы для игры'].map(function (t) { return div('dim', t); }))
     ], [btn('Назад', function () { go({ name: 'main' }); })]);
@@ -359,7 +376,7 @@
   function state(id) { return sites[id] = sites[id] || { page: 0, next: '', query: '', platform: null, items: [], more: false, loading: false, error: '', shown: 60, token: 0 }; }
   function catalog() {
     screen('Каталог', [
-            div('dim', 'Игры скачиваются прямо здесь. Права на них принадлежат авторам.'),
+            div('dim', 'Игры скачиваются прямо здесь. Права на них принадлежат авторам.'), window.OLD_WEBVIEW ? div('box err', OLD_WEBVIEW) : null,
       grow(),
       [['ru', 'На русском'], ['en', 'На английском']].map(function (grp) {
         return div('stack col', div('dim', grp[1]), Catalog.sources.filter(function (x) { return x.group === grp[0]; }).map(function (x) {
@@ -732,7 +749,7 @@
     game = Script.state(); game.at = ''; game.over = ''; game.say = []; game.seen = []; game.path = []; game.log = []; alarm = ''; panel = ''; typed = '';
     enter(q, q.start, 0); go({ name: 'play', q: q.id, from: from || '' });
   }
-  function resume(x, from) { game = x.run; alarm = ''; panel = ''; typed = ''; go({ name: 'play', q: x.q.id, from: from || '' }); }
+  function resume(x, from) { if (x.run.live) return playQuest(x.q, from, true); game = x.run; alarm = ''; panel = ''; typed = ''; go({ name: 'play', q: x.q.id, from: from || '' }); }
   // есть сохранённое прохождение: игрок сам решает, продолжить или начать заново
   function openGame(q, from) {
     var run = Progress.load(localStorage, q);
@@ -915,6 +932,8 @@
     if (!wide) {
       var tall = h > 700 && window.innerWidth >= 600, words = side.nextSibling;
       if (pic) pic.style.height = Math.max(84, Math.min(tall ? 380 : 210, Math.round(h * (tall ? .36 : count > 3 ? .3 : .42)))) + 'px';
+      // на маленьком экране с множеством ответов важнее текст
+      if (pic && h < 210) side.hidden = true;
       var rest = h - side.offsetHeight - words.offsetHeight - 40;
       if (tall && rest > 200) side.parentNode.append(QuestMap.view(q, game, doors, side.clientWidth, Math.min(420, rest), false) || '');
       return;
@@ -926,7 +945,7 @@
 
   // ---------- игра «как в оригинале» ----------
   var live = null;
-  function playQuest(q, from) {
+  function playQuest(q, from, go_) {
     if (!q.original) return openGame(q, from);
     getOriginal(q.id).then(function (o) {
       if (!o) return modal(div('', 'Оригинала этой игры нет на этом устройстве. Импортируйте файл ещё раз или играйте по сценам.'),
@@ -935,6 +954,7 @@
         if (!Host) return toast('Игры Twine запускаются только в приложении');
         return Host.playHtml(q.id, new TextDecoder().decode(o.bytes));
       }
+      if (go_ == null && load('tk.live', {})[q.id]) return modal(el('h3', {}, q.name), div('', 'Эта игра уже начата.'), btn('Продолжить', function () { closeModal(); playQuest(q, from, true); }, 'pri'), btn('Начать заново', function () { closeModal(); playQuest(q, from, false); }), btn('Отмена', closeModal));
       stopLive();
       var ui = {
         update: function () { if (live && live.ui === ui && route.name === 'engine') { var top = $('view').scrollTop; render(); $('view').scrollTop = top; } },
@@ -955,8 +975,8 @@
       go({ name: 'engine', q: q.id });
       Promise.resolve().then(function () {
         mine.engine = Engines.create(o.kind, o.bytes, o.name, ui);
-        return mine.engine.start();
-      }).then(function () { mine.ready = true; ui.update(); }, function (e) { mine.error = String(e && e.message || e); ui.update(); });
+        return go_ ? getLive(q.id) : null;
+      }).then(function (saved) { return mine.engine.start(!saved, saved); }).then(function () { mine.ready = true; ui.update(); }, function (e) { mine.error = String(e && e.message || e); ui.update(); });
     });
   }
   // окно, которое ждёт ответа игры
@@ -964,6 +984,7 @@
   function stopLive() { if (live && live.engine) live.engine.stop(); live = null; }
   function engineScreen() {
     var q = quest(); if (!q || !live || live.q !== q.id) return go({ name: q ? 'scenes' : 'main', q: route.q });
+    if (live.ready) keepLive();
     var v = live.engine && !live.error && live.ready ? live.engine.view() : { body: [], choices: [], tools: [] };
     var leave = function () { var from = live.from; stopLive(); go(from ? { name: from, q: q.id } : { name: 'main' }); };
     var choices = v.choices.map(function (c) { return { label: c.label, note: '', run: function () { Sound.play('scene'); c.run(); $('view').scrollTop = 0; } }; });
@@ -975,7 +996,7 @@
       v.tools.map(function (t) { return btn(t.label, t.run); }),
       el('button', { type: 'button', 'data-key': 'again', onclick: function () {
         if (!live.ready) return;
-        ask('Начать эту игру заново?', 'Начать заново', function () { Promise.resolve(live.engine.start(true)).then(function () { render(); $('view').scrollTop = 0; }); });
+        ask('Начать эту игру заново?', 'Начать заново', function () { Promise.resolve(live.engine.start(true)).then(function () { render(); $('view').scrollTop = 0; }, function (e) { live.error = String(e && e.message || e); render(); }); });
       } }, 'Заново'),
       btn('Меню', leave)
     ].flat(), choices);

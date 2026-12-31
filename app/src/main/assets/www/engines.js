@@ -26,70 +26,82 @@
     return box;
   }
 
+  var LIMIT = 8000;   // столько миллисекунд ход может считаться без ответа
   function qsp(bytes, name, ui) {
-    var api, dead = false, timer = null, busy = false, interval = 500;
+    var worker = null, dead = false, timer = null, busy = 0, interval = 500, asked = 0, n = 0, calls = {}, html = false;
     var v = { main: '', stats: '', actions: [], objects: [], error: '' };
-    var isHtml = function () { try { return !!api.readVariable('USEHTML'); } catch (e) { return false; } };
-    var safe = function (p) { if (p && p.catch) p.catch(function (e) { v.error = String(e && e.message || e); ui.update(); }); };
-    var tick = function () {
-      clearTimeout(timer);
-      if (dead) return;
-      timer = setTimeout(function () {
-        if (!busy) { busy = true; Promise.resolve(api.execCounter()).catch(function () {}).then(function () { busy = false; }); }
-        tick();
-      }, Math.max(200, interval));
+    // пока игра ждёт ответа игрока, часы стоят
+    var watch = function (c) { clearTimeout(c.clock); if (!asked) c.clock = setTimeout(function () { hang(); }, c.limit); };
+    var hang = function () { kill('Квест зациклился и остановлен. Нажмите «Заново».'); ui.update(); };
+    var kill = function (why) {
+      if (worker) worker.terminate(); worker = null; clearTimeout(timer); asked = 0; busy = 0; var all = calls; calls = {};
+      Object.keys(all).forEach(function (k) { clearTimeout(all[k].clock); all[k].rej(new Error(why)); });
+      if (why) { v.error = why; v.actions = []; }
     };
-    var self = {
-      start: function () {
+    var call = function (what, more, limit) {
+      return new Promise(function (res, rej) {
+        if (!worker) return rej(new Error('игра остановлена'));
+        var id = ++n, c = calls[id] = { res: res, rej: rej, limit: limit || LIMIT }; busy++; watch(c);
+        worker.postMessage(Object.assign({ do: what, n: id }, more));
+      });
+    };
+    var ask = function (type, data, answer) {
+      asked++; Object.keys(calls).forEach(function (k) { clearTimeout(calls[k].clock); });
+      var back = function (x) { asked--; if (!worker) return; answer(x); Object.keys(calls).forEach(function (k) { watch(calls[k]); }); };
+      if (type === 'msg') ui.msg(rich(String(data[0]), html, function () {}), back);
+      else if (type === 'input') ui.input(data[0], back);
+      else if (type === 'menu') ui.menu(data[0], back);
+      else setTimeout(back, Math.min(data[0], 5000));
+    };
+    var hear = function (e) {
+      var m = e.data;
+      if (m.html != null) html = m.html;
+      if (m.ask) return ask(m.ask, m.data, function (x) { worker.postMessage({ answer: m.id, value: x }); });
+      if (m.event === 'timer') { interval = m.value; return tick(); }
+      if (m.event) {
+        if (m.event === 'error') v.error = 'Ошибка игры: ' + m.value.description + ' (локация «' + m.value.location + '», строка ' + m.value.line + ')';
+        else v[m.event.split('_')[0]] = m.value;
+        return ui.update();
+      }
+      var c = calls[m.done]; if (!c) return; delete calls[m.done]; clearTimeout(c.clock); busy--;
+      if (m.error) c.rej(new Error(m.error)); else c.res(m.value);
+    };
+    var safe = function (p) { p.catch(function (e) { if (worker) { v.error = e.message; ui.update(); } }); };
+    var tick = function () {
+      clearTimeout(timer); if (dead || !worker) return;
+      timer = setTimeout(function () { if (!busy && !document.hidden) call('tick').catch(function () {}); tick(); }, Math.max(200, interval));
+    };
+    return {
+      start: function (fresh, saved) {
         if (g.OLD_WEBVIEW) return Promise.reject(new Error(g.OLD_WEBVIEW));
-        if (api) { safe(api.restartGame()); return Promise.resolve(); }
+        kill(''); v = { main: '', stats: '', actions: [], objects: [], error: '' };
         var compiled = /^QSPGAME/.test(new TextDecoder('utf-16le').decode(bytes.subarray(0, 14)));
-        return Promise.all([import('./qsp/wasm-engine.modern.js'), compiled ? null : import('./qsp/converters.js'),
-          fetch('qsp/qsp-engine.wasm').then(function (r) { return r.arrayBuffer(); })]).then(function (r) {
-          var data = compiled ? bytes.slice().buffer : r[1].writeQsp(r[1].readQsps(g.Importers.decode(bytes)));
-          return r[0].initQspEngine(r[2]).then(function (a) {
-            api = a;
-            api.on('main_changed', function (t) { v.main = t; ui.update(); });
-            api.on('stats_changed', function (t) { v.stats = t; ui.update(); });
-            api.on('actions_changed', function (x) { v.actions = x; ui.update(); });
-            api.on('objects_changed', function (x) { v.objects = x; ui.update(); });
-            api.on('error', function (e) { v.error = 'Ошибка игры: ' + e.description + ' (локация «' + e.location + '», строка ' + e.line + ')'; ui.update(); });
-            api.on('msg', function (t, done) { ui.msg(rich(t, isHtml(), function () {}), done); });
-            api.on('input', function (t, done) { ui.input(t, done); });
-            api.on('menu', function (items, select) { ui.menu(items.map(function (i) { return i.name; }), select); });
-            api.on('wait', function (ms, done) { setTimeout(done, Math.min(ms, 5000)); });
-            api.on('timer', function (ms) { interval = ms; tick(); });
-            api.on('version', function (t, done) { done(''); });
-            api.on('is_play', function (f, done) { done(false); });
-            api.on('play_file', function (f, vol, done) { done(); });
-            api.on('close_file', function (f, done) { done(); });
-            api.on('open_game', function (p, isNew, done) { done(); });
-            api.on('save_game', function (p, done) { done(); });
-            api.on('load_save', function (p, done) { done(); });
-            return api.openGame(data, true).then(function () { return api.restartGame(); }).then(tick);
-          });
-        });
+        return fetch('qsp/qsp-engine.wasm').then(function (r) { return r.arrayBuffer(); }).then(function (wasm) {
+          worker = new Worker('qsp/worker.js', { type: 'module' }); worker.onmessage = hear;
+          worker.onerror = function (e) { kill('Движок QSP не загрузился: ' + (e.message || 'нет поддержки')); ui.update(); };
+          return call('init', { wasm: wasm, compiled: compiled, game: compiled ? bytes.slice().buffer : null, source: compiled ? '' : g.Importers.decode(bytes), save: saved || null }, 20000);
+        }).then(tick);
       },
+      save: function () { return busy || asked || !worker || v.error ? Promise.resolve(null) : call('save'); },
       view: function () {
-        var html = api && isHtml();
-        var exec = function (code) { safe(api.execCode(code)); };
+        var exec = function (code) { safe(call('code', { code: code })); };
         return {
           body: [v.main ? rich(v.main, html, exec) : null, v.stats ? node('box dim') : null].map(function (e, i) { if (i === 1 && e) e.appendChild(rich(v.stats, html, exec)); return e; }).concat(v.error ? [node('err', v.error)] : []),
-          choices: v.actions.map(function (a, i) { return { label: rich(a.name, html, exec).textContent, run: function () { v.error = ''; safe(api.selectAction(i).then(function () { return api.execSelectedAction(); })); } }; }),
-          tools: v.objects.length ? [{ label: 'ИНВЕНТАРЬ (' + v.objects.length + ')', run: function () {
-            ui.menu(v.objects.map(function (o) { return rich(o.title || o.name, html, exec).textContent; }), function (i) { if (i >= 0) safe(api.selectObject(i)); }, 'Инвентарь');
+          choices: v.actions.map(function (a, i) { return { label: rich(a.name, html, exec).textContent, run: function () { v.error = ''; safe(call('action', { i: i })); } }; }),
+          tools: v.objects.length ? [{ label: 'Вещи: ' + v.objects.length, run: function () {
+            ui.menu(v.objects.map(function (o) { return rich(o.title || o.name, html, exec).textContent; }), function (i) { if (i >= 0) safe(call('object', { i: i })); }, 'Вещи');
           } }] : []
         };
       },
-      stop: function () { dead = true; clearTimeout(timer); try { if (api) api.dispose(); } catch (e) { /* движок уже закрыт */ } }
+      stop: function () { dead = true; kill(''); }
     };
-    return self;
   }
 
   function urq(bytes, name, ui) {
     var game = new g.Urq.Game(g.Importers.decodeQuest(name, bytes));
     return {
-      start: function () { game.start(); return Promise.resolve(); },
+      start: function (fresh, saved) { if (fresh || !saved || !game.load(saved)) game.start(); return Promise.resolve(); },
+      save: function () { return Promise.resolve(game.save()); },
       view: function () {
         var body = [node('hi pre', game.text.replace(/\n+$/, ''))];
         if (game.error) body.push(node('err', game.error));
@@ -99,8 +111,8 @@
         if (w && w.type === 'input') choices = [{ label: 'Ввести ответ', run: function () { ui.input('Ваш ответ', function (t) { game.answer(t); ui.update(); }); } }];
         if (!choices.length) body.push(node('prompt', '*** КОНЕЦ ***'));
         var inv = game.inventory();
-        return { body: body, choices: choices, tools: inv.length ? [{ label: 'ИНВЕНТАРЬ (' + inv.length + ')', run: function () {
-          ui.menu(inv.map(function (x) { return x.name + (x.n > 1 ? ' × ' + x.n : '') + (x.usable ? ' · использовать' : ''); }), function (i) { if (i >= 0 && inv[i].usable) { game.use(inv[i].name); ui.update(); } }, 'Инвентарь');
+        return { body: body, choices: choices, tools: inv.length ? [{ label: 'Вещи: ' + inv.length, run: function () {
+          ui.menu(inv.map(function (x) { return x.name + (x.n > 1 ? ' × ' + x.n : '') + (x.usable ? ' · использовать' : ''); }), function (i) { if (i >= 0 && inv[i].usable) { game.use(inv[i].name); ui.update(); } }, 'Вещи');
         } }] : [] };
       },
       stop: function () {}
@@ -130,7 +142,7 @@
       stuck = false;
     };
     return {
-      start: function () {
+      start: function (fresh, saved) {
         if (story) { if (stuck) create(); else story.ResetState(); advance(); return Promise.resolve(); }
         load = load || new Promise(function (res, rej) {
           if (g.inkjs) return res();
@@ -139,9 +151,11 @@
         return load.then(function () {
           source = g.Importers.decode(bytes);
           create();
+          if (!fresh && saved) try { var was = JSON.parse(saved); story.state.LoadJson(was.state); log = String(was.log); return; } catch (e) { create(); }
           advance();
         });
       },
+      save: function () { return Promise.resolve(story && !stuck && !error ? JSON.stringify({ state: story.state.ToJson(), log: log }) : null); },
       view: function () {
         var body = [node('hi pre', log.replace(/\n+$/, ''))];
         if (error) body.push(node('err', error));

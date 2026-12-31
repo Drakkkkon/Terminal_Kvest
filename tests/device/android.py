@@ -94,8 +94,17 @@ print('Android', sh('getprop ro.build.version.release').strip(), sh('wm size').s
 @step('1.5.1 ставится, в ней создан квест')
 def _():
     adb('install', '-r', 'old.apk', t=180)
-    start(); wait('Подземелье', 90); tap('+ КВЕСТ'); time.sleep(1.5)
-    sh('input text UPGRADE'); time.sleep(1); tap('ОК'); wait('UPGRADE'); time.sleep(2)
+    start(); wait('НАСТРОЙКИ', 120); time.sleep(3)
+    for _ in range(4):
+        tap('+ КВЕСТ'); time.sleep(1.5)
+        if 'Отмена' in screen():
+            break
+    sh('input text UPGRADE'); time.sleep(1.5)
+    if keyboard():
+        sh('input keyevent 66')
+    else:
+        tap('ОК')
+    wait('UPGRADE'); time.sleep(2)
     sh('input keyevent 3'); time.sleep(1); sh(f'am force-stop {PKG}')
 
 
@@ -103,7 +112,7 @@ def _():
 def _():
     r = adb('install', '-r', 'new.apk', t=180)
     assert 'Success' in r, r
-    start(); wait('Начать кампанию', 90); shot('01-menu'); tap('Мастерская'); wait('UPGRADE'); shot('02-workshop'); tap('Назад')
+    start(); wait('Начать кампанию', 120); time.sleep(2); shot('01-menu'); tap('Мастерская'); x = wait('Новый квест'); shot('02-workshop'); tap('Назад'); assert 'UPGRADE' in x, x[:300]
 
 
 @step('Кампания касаниями')
@@ -157,7 +166,7 @@ def _():
 @step('Поворот экрана')
 def _():
     sh('settings put system accelerometer_rotation 0')
-    was = int(sh('settings get system user_rotation').strip() or 0)
+    was = int((re.findall(r'\d', sh('settings get system user_rotation')) or ['0'])[0])
     sh(f'settings put system user_rotation {(was + 1) % 2}'); time.sleep(3)
     x = screen(); shot('09-rotated')
     sh(f'settings put system user_rotation {was}'); time.sleep(3)

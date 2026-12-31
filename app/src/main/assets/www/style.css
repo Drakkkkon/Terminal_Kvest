@@ -51,6 +51,7 @@ body{margin:0;height:100vh;height:100dvh;display:flex;flex-direction:column;back
 .choices button.old{background:var(--key-dim)}
 .menu{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 12px}
 .menu button{min-height:50px!important}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .menu button.pri{grid-column:span 2;order:9;min-height:68px!important;font-size:1.25rem!important}
 /* ===== Командная строка ===== */
 #cmd{flex-shrink:0;display:flex;align-items:center;gap:10px;margin:0 20px;padding:0 0 6px;border-top:2px solid var(--line);min-height:54px}
@@ -282,3 +283,19 @@ body{flex-direction:row;gap:14px;padding:8px 12px}
 .logo{font-size:4rem}
 .hero{padding:20px 24px}
 }
+/* ===== Старые WebView без gap у flex ===== */
+.nogap .choices .t,.nogap .alarm span{margin-left:14px}
+.nogap .choices .s{margin-left:10px}
+.nogap #cmd input{margin-left:10px}
+.nogap #info{margin-left:16px}
+.nogap #view>*+*,.nogap .play>*+*,.nogap .side>*+*,.nogap #modal .win>*+*{margin-top:14px}
+.nogap #view>.grow{margin-top:0}
+.nogap .words>*+*{margin-top:12px}
+.nogap .stack>*+*,.nogap .box>*+*{margin-top:8px}
+.nogap label>*+*{margin-top:4px}
+.nogap label.inline>*+*{margin-top:0;margin-left:8px}
+.nogap .line>*,.nogap .chips>*{margin:0 8px 8px 0}
+.nogap .theme>*+*{margin-left:8px}
+.nogap .swatch i+i{margin-left:3px}
+.nogap .words>.past+h2{margin-top:6px}
+@media (min-width:900px){.nogap .play>*+*{margin-top:0}}

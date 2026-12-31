@@ -45,7 +45,9 @@ namespace TerminalQuest
         {
             try
             {
-                var options = new CoreWebView2EnvironmentOptions { AreBrowserExtensionsEnabled = false };
+                // порт отладки открывается только на стенде, где задана эта переменная
+                var port = Environment.GetEnvironmentVariable("TERMINAL_QUEST_TEST_PORT");
+                var options = new CoreWebView2EnvironmentOptions(int.TryParse(port, out int number) ? "--remote-debugging-port=" + number : null) { AreBrowserExtensionsEnabled = false };
                 var env = await CoreWebView2Environment.CreateAsync(null, Path.Combine(Program.Data, "web"), options);
                 await web.EnsureCoreWebView2Async(env);
             }

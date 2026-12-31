@@ -13,7 +13,7 @@ const step = async (name, f) => {
 };
 let port = 9222, app, browser, page;
 async function start(exe) {
-  page = null; const t = Date.now(); app = spawn(exe, [], { env: { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: '--remote-debugging-port=' + ++port }, detached: true, stdio: 'ignore' }); app.unref();
+  page = null; const t = Date.now(); app = spawn(exe, [], { env: { ...process.env, TERMINAL_QUEST_TEST_PORT: String(++port) }, detached: true, stdio: 'ignore' }); app.unref();
   let last = '';
   for (let i = 0; i < 120; i++) {
     try { browser = await chromium.connectOverCDP('http://127.0.0.1:' + port, { timeout: 2000 }); page = browser.contexts()[0].pages().find(p => p.url().includes('terminalquest.example')); if (page && await page.locator('.menu').count()) return Date.now() - t; } catch (e) { last = String(e.message).split('\n')[0]; }
